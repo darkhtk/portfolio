@@ -4,16 +4,16 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>고덕강일 3단지 3D 커뮤니티 · 케이스 스터디 | 홍대기</title>
-<meta name="description" content="공식 입주 자료를 25종 세대 모델, 1,305세대 단지 3D, 가구 배치, 메타버스와 교통 가정 실험으로 연결해 실제 운영한 주민 정보 서비스."/>
+<meta name="description" content="25타입·1,305세대 단지 3D, 가구·가전 105종, WebAssembly 기류·온도 계산과 교통 대안 비교를 만들고 NAS에서 운영하는 주민 정보 서비스."/>
 <meta property="og:title" content="고덕강일 3단지 3D 커뮤니티 · 케이스 스터디"/>
-<meta property="og:description" content="17개 동·1,305세대를 탐색하고 입주 준비 도구를 함께 쓰는 실제 운영 3D 커뮤니티."/>
+<meta property="og:description" content="17개 동·1,305세대를 둘러보고, 가구·가전 105종을 배치하며 기류·온도·일조를 비교하는 3D 커뮤니티."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok-live-complex-focused.jpg"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/projects/godeok-gangil-3d/"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="고덕강일 3단지 3D 커뮤니티"/>
-<meta name="twitter:description" content="공식 자료, 단지 3D, 가구 배치와 시뮬레이션을 연결한 입주 준비 서비스."/>
+<meta name="twitter:description" content="단지 3D와 가구·가전 105종, 실시간 기류·온도 계산을 연결한 입주 준비 서비스."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok-live-complex-focused.jpg"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/projects/godeok-gangil-3d/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/godeok-gangil-3d/"/>
@@ -85,16 +85,17 @@
           <h1 class="display-hero text-text-primary kr-balance">고덕강일 3단지.<br/><span class="text-accent-cyan">입주 준비를 위한 3D 커뮤니티.</span></h1>
           <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">17 buildings · 1,305 homes · 25 unit types · self-hosted</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            공고문과 도면을 읽는 데서 끝내지 않고, <strong class="text-text-primary font-semibold">단지 전체를 걸어 보고 내 집에 가구를 놓아 보는 서비스</strong>로 만들었습니다. 자료 정리, 3D 모델 파이프라인, 브라우저 기능, 서버와 NAS 운영을 직접 맡았습니다.
+            공고문과 도면을 <strong class="text-text-primary font-semibold">단지를 걸어 보고, 가구를 놓고, 바람과 온도까지 살펴보는 서비스</strong>로 만들었습니다. 25타입 세대 모델과 가구·가전 105종을 편집기에 연결하고, 자료 정리부터 계산 기능·서버 개발·NAS 운영까지 직접 맡고 있습니다.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://xn--3-9y5e2u86qrpal18gcld.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan">고덕강일3단지.com <span>↗</span></a>
             <a href="#video" class="btn-ghost">영상 보기 <span>↓</span></a>
+            <a href="#airflow" class="btn-ghost">기류·온도 계산</a>
           </div>
           <div class="ticker mt-2">
             <span class="dot"></span><span>Node.js 24 + SQLite</span>
             <span class="dot"></span><span>Three.js / GLB</span>
-            <span class="dot"></span><span>WebSocket / Worker</span>
+            <span class="dot"></span><span>WebAssembly / Worker</span>
             <span class="dot"></span><span>Synology NAS</span>
           </div>
         </div>
@@ -111,7 +112,7 @@
           <div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">1,305</div><div class="kicker mt-1">세대 인스턴스</div></div>
           <div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">25</div><div class="kicker mt-1">세부 평면</div></div>
           <div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">50</div><div class="kicker mt-1">생활 배치</div></div>
-          <div class="bg-bg-primary p-4 col-span-2 md:col-span-1"><div class="font-display text-2xl font-bold text-accent-cyan">269</div><div class="kicker mt-1">FAQ</div></div>
+          <div class="bg-bg-primary p-4 col-span-2 md:col-span-1"><div class="font-display text-2xl font-bold text-accent-cyan">105</div><div class="kicker mt-1">가구·가전 GLB</div></div>
         </div>
         <p class="mt-4 border-l-2 border-accent-amber/50 pl-4 text-[12px] leading-relaxed text-text-muted kr-balance">입주예정자 커뮤니티가 만든 참고 서비스입니다. SH 공식 사이트·공식 견본주택·준공 BIM이 아니며, 단지 규모 1,305세대는 서비스 이용자 수를 뜻하지 않습니다.</p>
       </div>
@@ -141,6 +142,10 @@
           <article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>LOD 02</span><span class="text-text-muted">FLOOR / UNIT</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../assets/images/godeok-04-floor-cutaway-historical-qa.png" alt="동 층 호수를 선택해 세대 내부를 단면으로 표시한 화면"/></div><div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary">동·층·호에서 세대 내부까지</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary kr-balance">동·층·호수를 고르면 해당 위치의 세대 내부를 불러옵니다. 외관, 층 단면, 세대 상세 사이를 옮겨도 선택과 카메라가 유지됩니다.</p></div></article>
         </div>
         <div class="mt-6">
+          <div class="border-y border-hairline py-6">
+            <h3 class="font-display text-xl font-bold text-text-primary">현관과 보행 동선도 같은 도면을 씁니다.</h3>
+            <p class="mt-3 max-w-4xl text-base leading-8 text-text-secondary kr-balance">승인도면에서 17개 동의 보행 접근 경로 45개를 확인하고, 공동현관의 벽·문·개구부를 단지 3D와 메타버스에서 함께 사용하도록 맞췄습니다. 12월에는 캐노피·경사로·점자블록과 어린이집 주변 바닥을 보강했습니다. 문 높이와 마감처럼 도면에서 확인되지 않은 값은 표시용 참고값으로 구분합니다.</p>
+          </div>
           <article class="min-w-0 border-y border-hairline py-8">
             <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
               <div class="lg:col-span-8"><div class="kicker kicker-cyan">// sunlight simulation</div><h3 class="mt-2 font-display text-2xl font-bold text-text-primary kr-balance">날짜를 움직이고, 하루 누적값과 한 지점을 따로 확인합니다.</h3><p class="mt-3 max-w-3xl text-[14px] leading-[1.8] text-text-secondary kr-balance">날짜와 시간을 바꾸면 단지와 주변 건물의 그림자가 바로 달라집니다. 하루 누적 히트맵으로 외벽·지면의 직사광선 시간을 비교하고, 원하는 지점을 찍으면 10분 단위 시간표와 최장 연속 시간을 확인할 수 있습니다.</p></div>
@@ -190,6 +195,7 @@
               <div class="lg:col-span-4 lg:text-right"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner" target="_blank" rel="noopener noreferrer" class="btn-ghost">가구 배치 열기 <span class="material-symbols-outlined text-base">open_in_new</span></a></div>
             </div>
             <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="내 가구 배치 화면 앨범">
+              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" target="_blank" rel="noopener noreferrer" title="원본 이미지 확대"><img loading="lazy" width="1440" height="900" src="../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" alt="59A 평면 옆 의자 카탈로그에 캔틸레버 의자 회전 사무용 의자 라운지 의자와 컴팩트 라운지 의자가 표시된 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h4 class="font-display text-lg font-bold text-text-primary">가구·가전 105종을 실제 모델로 연결</h4><p class="mt-2 text-base leading-7 text-text-secondary kr-balance">왼쪽 의자 목록에서 모델을 골라 평면에 추가합니다. 화면에는 의자 카테고리 일부가 보이며, 105종은 가구·가전 전체 GLB 수량입니다. 전체 파일의 브라우저 디코딩과 운영 파일 대조를 확인했습니다.</p><p class="mt-3 text-sm leading-6 text-text-muted">2026-12-04 로컬 모델 통합 검수 화면.</p></figcaption></figure>
               <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-planner-editor-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="3D 편집 화면 원본 확대" title="원본 이미지 확대"><img loading="lazy" width="1248" height="720" src="../../assets/images/godeok-planner-editor-retake.jpg" alt="49A 전체 평면에 침대 소파 식탁 책상 옷장을 배치하고 거실 소파를 선택한 입체 편집 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">01 / 전체 배치</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary kr-balance">침실의 침대·옷장, 거실의 소파, 작은방의 책상을 한 화면에서 확인합니다. 선택한 소파의 테두리와 우측 치수 입력을 함께 보며 위치와 크기를 조정합니다.</p></figcaption></figure>
               <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-planner-properties-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="치수 편집 화면 원본 확대" title="원본 이미지 확대"><img loading="lazy" width="1248" height="720" src="../../assets/images/godeok-planner-properties-retake.jpg" alt="위에서 본 전체 평면과 선택한 소파의 가로 2100 세로 900 높이 850mm를 함께 표시한 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">02 / 평면과 치수</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary kr-balance">위에서 본 평면에서 가구와 벽 사이 간격을 살핍니다. 이 소파는 2,100 × 900 × 850mm로 설정했고, 우측 속성에서 실제 제품 치수와 위치를 입력합니다.</p></figcaption></figure>
               <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-planner-finishes-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="거실 마감 변경 화면 원본 확대" title="원본 이미지 확대"><img loading="lazy" width="1248" height="720" src="../../assets/images/godeok-planner-finishes-retake.jpg" alt="거실만 선택해 월넛 나무 무늬를 적용하고 바닥 변화와 색상 팔레트를 함께 확인하는 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">03 / 거실 마감 변경</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary kr-balance">거실 한 공간에 월넛 나무 무늬를 적용한 모습입니다. 다른 방의 마감은 유지하면서 선택한 바닥의 무늬와 색상을 바꾸고, 층 또는 집 전체로 적용 범위를 넓힐 수 있습니다.</p></figcaption></figure>
@@ -208,13 +214,35 @@
       </div>
     </section>
 
+    <section id="airflow" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ AIRFLOW ]</span><span class="kicker text-text-secondary">THREE.JS / WEBASSEMBLY / WORKER</span><span class="line"></span></div>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8"><h2 class="display-section text-text-primary kr-balance">가구를 놓은 그 공간에서<br/>바람과 온도를 계산합니다.</h2><p class="mt-5 max-w-3xl text-base leading-8 text-text-secondary kr-balance">배치 편집기의 3D 장면을 계산 격자로 옮기고, Web Worker 안의 WebAssembly 계산기를 연결했습니다. 에어컨과 실링팬의 운전 조건, 문·창의 개방 상태를 실행 중에 바꾸면 변경 시점부터 계산에 반영됩니다. 별도 분석 화면으로 옮기지 않고 같은 카메라와 층에서 결과를 살펴봅니다.</p></div>
+        <div class="lg:col-span-4 lg:text-right"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner?tool=airflow" target="_blank" rel="noopener noreferrer" class="btn-ghost">기류·온도 계산 열기 <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span></a></div>
+      </div>
+      <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="기류와 온도 계산 화면 앨범">
+        <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-airflow-ac-local-qa.png" target="_blank" rel="noopener noreferrer" title="원본 이미지 확대"><img loading="lazy" width="1536" height="960" src="../../assets/images/godeok-airflow-ac-local-qa.png" alt="59A 전체에 사각형과 원형 천장 에어컨을 가동하고 온도 수평 단면과 공기 입자를 표시한 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">에어컨 두 대와 수평 단면</h3><p class="mt-2 text-base leading-7 text-text-secondary kr-balance">천장 에어컨 두 대 주변에 공기 입자가 흐릅니다. 오른쪽에서 온도 표시, 수평 단면 높이 1.1m와 입자 표시를 함께 설정한 상태입니다.</p></figcaption></figure>
+        <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-airflow-fan-local-qa.png" target="_blank" rel="noopener noreferrer" title="원본 이미지 확대"><img loading="lazy" width="1536" height="960" src="../../assets/images/godeok-airflow-fan-local-qa.png" alt="선택한 실링팬의 상향 강 설정과 팬 주변 기류 입자가 함께 표시된 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">실링팬의 방향과 풍속 변경</h3><p class="mt-2 text-base leading-7 text-text-secondary kr-balance">실링팬을 선택해 ‘상향·강’으로 운전한 장면입니다. 모델 위 표시와 오른쪽 속성값을 함께 보며 팬 주변 흐름을 확인합니다. 팬은 공기를 순환시키며 냉난방 출력을 더하지 않습니다.</p></figcaption></figure>
+      </div>
+      <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="모바일 기기 설정과 계산 결과 화면 앨범">
+        <figure class="planner-portrait border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-airflow-mobile-settings-local-qa.png" target="_blank" rel="noopener noreferrer" title="원본 이미지 확대"><img loading="lazy" width="1080" height="2340" src="../../assets/images/godeok-airflow-mobile-settings-local-qa.png" alt="모바일에서 선택한 4방향 에어컨의 토출 화살표와 냉방 26도 풍량 중 설정이 보이는 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">모바일 기기별 운전 설정</h3><p class="mt-2 text-base leading-7 text-text-secondary kr-balance">선택한 4방향 시스템 에어컨의 토출 방향과 속성창이 함께 보입니다. 이 장면은 냉방 26°C·풍량 중 840m³/h로 설정한 예시입니다.</p></figcaption></figure>
+        <figure class="planner-portrait border border-hairline bg-bg-primary"><a class="planner-capture" href="../../assets/images/godeok-airflow-mobile-results-local-qa.png" target="_blank" rel="noopener noreferrer" title="원본 이미지 확대"><img loading="lazy" width="1080" height="2340" src="../../assets/images/godeok-airflow-mobile-results-local-qa.png" alt="모바일 공기 흐름 모드에서 4배속 계산과 평균 28.4도 온도 범위 최대 풍속 결과가 표시된 화면"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">계산 경과와 결과 확인</h3><p class="mt-2 text-base leading-7 text-text-secondary kr-balance">4× 빠르게 모드에서 평균 온도·온도 범위·최대 풍속을 표시합니다. 화면의 28.4°C와 2.39m/s는 이 배치의 예시 계산값이며 실측값이나 예측 정확도가 아닙니다.</p></figcaption></figure>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-text-muted">PC 화면은 2026-11-24 로컬 배포 후보, 모바일 화면은 2026-12-04 모델 통합 검수에서 촬영했습니다. PC 이미지는 계산 동작을, 12월 이미지는 교체된 자산과 모바일 조작을 보여줍니다.</p>
+      <div class="mt-8 grid gap-6 border-y border-hairline py-6 md:grid-cols-3">
+        <div><h3 class="font-display text-lg font-bold text-text-primary">편집 장면과 계산 조건 연결</h3><p class="mt-3 text-base leading-7 text-text-secondary kr-balance">가구와 개구부 상태를 같은 배치 문서에 저장합니다. 실행 중 변경은 Worker의 적용 확인 뒤 반영하고, 새 격자가 필요한 변경은 별도 재계산으로 구분합니다.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-text-primary">배속을 바꿔도 이어지는 상태</h3><p class="mt-3 text-base leading-7 text-text-secondary kr-balance">1× 정밀과 4× 빠르게를 바꿔도 모의 시간과 계산 중인 온도장이 이어집니다. 가구 배치로 돌아가면 일시정지하고, 조건이 같으면 다음 진입 때 계속합니다.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-text-primary">생활 배치를 비교하는 참고 계산</h3><p class="mt-3 text-base leading-7 text-text-secondary kr-balance">입력한 공간과 기기 조건을 비교하는 기능입니다. 실제 실내 측정으로 온도 예측 정확도를 검증한 것은 아니며, 제품 성능 보증이나 설비 설계를 대신하지 않습니다.</p></div>
+      </div>
+    </section>
+
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ SIMULATION ]</span><span class="kicker text-text-secondary">GATE / VEHICLE / PEDESTRIAN</span><span class="line"></span></div>
       <div class="grid gap-8 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>B0 vs G1</span><span class="text-text-muted">10 PAIRED RUNS</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../assets/images/godeok-live-simulation-comparison.jpg" alt="정문 차량과 보행 흐름의 B0 기준안과 G1 차단기 후퇴안을 나란히 비교한 화면"/></div><div class="p-5 text-[12px] leading-relaxed text-text-muted">동일한 가상 수요표로 기준안과 대안을 반복 계산한 검수 화면입니다. 실제 교통량 예측이나 현장 개선 효과를 뜻하지 않습니다.</div></div>
         <div class="lg:col-span-5">
           <div class="kicker mb-4">// 독립 브라우저 실험</div><h2 class="display-section text-text-primary kr-balance">정문 동선을 보고<br/>가정을 바꿔 봤습니다.</h2>
-          <p class="mt-5 text-[15px] leading-[1.85] text-text-secondary kr-balance">실제 차도와 보도 위에 차량·보행 경로를 놓고 차단기, 합류, 상충, 잔여 대기를 Web Worker에서 계산합니다. B0 기준, O1 사전등록, G1 차단기 후퇴, G2 입차 분리, G3 보행 접근 정리를 같은 수요로 10회·30회 비교할 수 있습니다.</p>
+          <p class="mt-5 text-[15px] leading-[1.85] text-text-secondary kr-balance">도면의 차도와 보도 위에 차량·보행 경로를 놓고 차단기 처리, 합류, 상충과 잔여 대기를 Web Worker에서 계산합니다. B0 기준안과 O1 사전등록·G1 차단기 후퇴·G2 입차 분리 세 대안을 같은 수요로 10회·30회 반복 비교합니다. G3 보행 접근 정리안은 개념 장면으로만 제공하고 정량 비교에서는 제외합니다.</p>
           <div class="mt-6 border border-accent-amber/30 bg-accent-amber/5 p-5"><div class="kicker kicker-amber">// scope</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary kr-balance">설계자료를 바탕으로 만든 설명용 가정 실험입니다. 실제 정체·신호·사고 확률·안전 등급을 판정하지 않습니다.</p></div>
         </div>
       </div>
@@ -226,6 +254,11 @@
 
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="mb-12 border-y border-hairline py-6">
+          <h2 class="font-display text-xl font-bold text-text-primary">12월 7일 확인: 누적 9,935 browser-days</h2>
+          <p class="mt-3 max-w-4xl text-base leading-8 text-text-secondary kr-balance">공개 방문 집계 API에서 2026-10-26~12-07 누적 9,935를 확인했습니다. 같은 브라우저를 하루에 한 번 세는 일별 합계이며, 누적 고유 방문자나 기능별 이용자 수가 아닙니다. 아래 기능별 통계는 11월 9일 집계 시점을 그대로 유지했습니다.</p>
+          <a href="https://xn--3-9y5e2u86qrpal18gcld.com/api/visitors" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm text-accent-cyan underline underline-offset-4">공개 방문 집계 API</a>
+        </div>
         <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ OPERATING DATA ]</span><span class="kicker text-accent-cyan">READ-ONLY AUDIT · 2026-11-09</span><span class="line"></span></div>
         <div class="grid gap-8 lg:grid-cols-12">
           <div class="lg:col-span-4"><div class="kicker mb-4">// 실제 운영 DB 집계</div><h2 class="display-section text-text-primary kr-balance">사람 수와 이벤트 수를<br/>섞지 않았습니다.</h2><p class="mt-5 text-[14px] leading-[1.8] text-text-secondary kr-balance">아래 수치는 2026-11-09 20:10 KST 기준 읽기 전용 집계입니다. 서로 기간과 단위가 달라 전환율이나 주민 침투율로 계산하지 않았습니다.</p></div>

@@ -34,7 +34,7 @@
           <h1 class="display-name">실제 운영 3D 커뮤니티, AI 프로젝트와 산업 Unity 작업</h1>
           <p class="display-title">고덕강일 3D 커뮤니티와 AI 도구를 운영하고, Unity·제조 시스템은 전시·공장·건설 현장에 납품했습니다.</p>
           <p class="lead">
-            <strong>고덕강일 3단지 3D 커뮤니티</strong>에서는 25타입 모델과 1,305세대 단지를 가구 배치·메타버스·시뮬레이션으로 연결했습니다. 최근에는 <strong>DeskRelay</strong>, <strong>Oracluna Tarot</strong>, <strong>Ops-Cure</strong>, <strong>GenWorld + Ollama</strong>도 만들었습니다.
+            <strong>고덕강일 3단지 3D 커뮤니티</strong>에서는 25타입·1,305세대 단지에 가구·가전 105종과 기류·온도 계산을 연결했습니다. 최근에는 <strong>DeskRelay</strong>, <strong>Oracluna Tarot</strong>, <strong>Ops-Cure</strong>, <strong>GenWorld + Ollama</strong>도 만들었습니다.
           </p>
           <div class="token-list">
             <span class="token token--accent">AI Systems × 4</span>
@@ -252,32 +252,32 @@
           <img src="../../assets/images/godeok-live-complex-focused.jpg" alt="고덕강일 3단지 전체 3D 화면"/>
         </div>
         <div class="project-copy">
-          <div class="project-kicker">Three.js · Node.js · Self-host</div>
+          <div class="project-kicker">Three.js · WebAssembly · Node.js · NAS</div>
           <h3 class="project-title">17개 동 · 1,305세대 · 25타입</h3>
-          <p class="project-summary">공식 공고와 도면을 단지 3D, 사이버 모델하우스, 내 가구 배치와 정문 교통 가정 실험으로 연결해 실제 NAS에서 운영했습니다.</p>
+          <p class="project-summary">공식 도면을 단지 3D와 가구 배치로 옮기고, 같은 편집기에서 기류·온도를 계산하도록 만들었습니다. 서버 개발과 NAS 운영도 직접 맡습니다.</p>
           <ul class="project-list">
-            <li>Python 검증 파이프라인으로 25타입 GLB를 만들고 site / floor / unit LOD에 배치했습니다.</li>
-            <li>1인칭·드론, 일조 참고 계산, 50가지 생활 배치, WebSocket 광장과 269개 FAQ를 구현했습니다.</li>
-            <li>2026-11-09 기준 방문합계 3,581 browser-days, 가구배치 화면 857회·저장 revision 8,715회가 계측됐습니다.</li>
+            <li>Python 검증 파이프라인으로 25타입 GLB를 만들고 가구·가전 105종을 배치 편집기에 연결했습니다.</li>
+            <li>Worker 안의 WebAssembly 계산기에 에어컨·실링팬·문·창 조건을 실행 중 반영합니다.</li>
+            <li>일조 히트맵, 교통 대안 반복 비교와 17개 동·45개 보행 접근 경로를 구현·검토했습니다.</li>
           </ul>
         </div>
       </article>
 
       <div class="snapshot-grid">
-        <article class="snapshot">
-          <img src="../../assets/images/godeok-live-showroom-49a-family.jpg" alt="49A 가족형 사이버 모델하우스"/>
-          <div class="snapshot__body"><div class="snapshot__label">사이버 모델하우스</div><p class="snapshot__copy">25타입에 가족형·2인형 배치를 준비한 50가지 생활 예시.</p></div>
+        <article class="snapshot snapshot--contain">
+          <img src="../../assets/images/godeok-airflow-ac-local-qa.png" width="1536" height="960" style="height:auto;filter:none" alt="에어컨 두 대 주변의 기류와 온도 단면 설정"/>
+          <div class="snapshot__body"><div class="snapshot__label">기류·온도 계산</div><p class="snapshot__copy">에어컨 두 대와 수평 단면 1.1m 설정. 11/24 로컬 후보 검수이며 실측 온도는 아닙니다.</p></div>
         </article>
-        <article class="snapshot">
-          <img src="../../assets/images/godeok-live-simulation-comparison.jpg" alt="정문 교통 B0와 G1 가정 비교"/>
-          <div class="snapshot__body"><div class="snapshot__label">교통 가정 실험</div><p class="snapshot__copy">같은 가상 수요로 기준안과 대안을 반복 비교합니다. 실제 정체 예측은 아닙니다.</p></div>
+        <article class="snapshot snapshot--contain">
+          <img src="../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" width="1440" height="900" style="height:auto;filter:none" alt="평면 옆에 여러 의자 모델을 표시한 가구 카탈로그"/>
+          <div class="snapshot__body"><div class="snapshot__label">105종 가구·가전</div><p class="snapshot__copy">의자 카테고리의 일부입니다. 전체 105개 GLB의 디코딩 확인. 12/04 로컬 통합 검수.</p></div>
         </article>
       </div>
 
       <div class="program-grid">
-        <article class="program-card"><div class="proof-card__eyebrow">운영 방문</div><h3 class="program-card__title">3,581 browser-days</h3><p class="program-card__copy">10/26~11/09 일별 브라우저 중복 제외 합계. 고유 방문자 수가 아닙니다.</p></article>
-        <article class="program-card"><div class="proof-card__eyebrow">가구 배치</div><h3 class="program-card__title">857 visits · 225 opens</h3><p class="program-card__copy">저장 8,715회는 자동·로컬 저장을 포함한 revision 이벤트입니다.</p></article>
-        <article class="program-card"><div class="proof-card__eyebrow">소개 영상</div><h3 class="program-card__title">YouTube 1,110 views</h3><p class="program-card__copy">2026-11-09 공개 페이지 확인. 12분 38초 실제 기능 영상.</p></article>
+        <article class="program-card"><div class="proof-card__eyebrow">운영 방문</div><h3 class="program-card__title">9,935 browser-days</h3><p class="program-card__copy">10/26~12/07 API 조회값. 일별 브라우저 중복 제외 합계이며 고유 이용자 수가 아닙니다.</p></article>
+        <article class="program-card"><div class="proof-card__eyebrow">가구 배치</div><h3 class="program-card__title">857 visits · 225 opens</h3><p class="program-card__copy">11/04~11/09 화면 방문·편집기 열기 이벤트. 최신 방문 합계와 기간이 다릅니다.</p></article>
+        <article class="program-card"><div class="proof-card__eyebrow">교통 대안 비교</div><h3 class="program-card__title">10 / 30 paired runs</h3><p class="program-card__copy">세 대안을 같은 가상 수요의 기준안과 비교합니다. 실제 정체 예측은 아닙니다.</p></article>
       </div>
 
       <div class="note-strip">입주예정자 커뮤니티의 참고 서비스이며 SH 공식 서비스·공식 견본주택·준공 BIM이 아닙니다.</div>
