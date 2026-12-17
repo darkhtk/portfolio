@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
+  <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
   <style>
     .screen-toolbar__notice {
       color: var(--accent);
@@ -338,23 +339,50 @@
       {
         key: "sems-erp",
         title: "SEMS ERP",
-        kicker: "모바일 우선 ERP / Fastify TypeScript / MySQL / GCP",
-        summary: "중소 제조업 현장의 수주, BOM, 자재, 생산, 외주, 재고, 승인과 출고를 역할별 화면에서 처리하는 ERP입니다. 각 담당자는 휴대폰에서 오늘 할 일과 다음 작업을 확인하고 바로 처리합니다.",
+        kicker: "모터 제조 MRP / Vanilla JS / Node.js / PostgreSQL / GCP",
+        summary: "수주 사양과 BOM에서 부족한 부품·소재를 계산하고 생산·구매·외주·실적·입출고로 연결했습니다. 아래 가상 주문은 모터 두 대가 조립 가능 0대에서 부품 생산과 조립을 거쳐 출하 완료 2/2가 되는 과정입니다.",
         contribution: [
-          "관리자, 자재관리자, 생산관리자, 파트장, 작업자와 영업 담당자의 업무를 역할별 화면으로 나눴습니다.",
-          "각 역할의 작업 화면에서 지금 가능한 행동이 먼저 보이도록 모바일 화면을 만들었습니다.",
-          "Fastify/TypeScript, MySQL/Kysely, Zod, Identity Platform, Cloud Run, Cloud SQL과 Cloud Storage를 사용했고 테스트와 모바일·PC 화면 검수까지 맡았습니다."
+          "업무 규칙과 소요 계산, PC·모바일 화면, API, 데이터 저장과 시연·시험 환경 배포를 맡았습니다.",
+          "계획과 현재고, 부분 입고와 부분 출고를 구분했습니다. 서버는 권한·버전을 확인하고 변경·감사 이력·요청 결과를 PostgreSQL 트랜잭션 하나로 저장합니다.",
+          "Vanilla JS·Node.js·PostgreSQL(JSONB)·Cloud Run/Cloud SQL. 2026-12-17 격리 로컬 시연의 가명 자료이며, 모바일은 브라우저 뷰포트로 확인했습니다."
         ],
         images: [
-          ["sems-00-demo-role-login-mobile.png", "관리자, 자재, 생산, 파트장, 작업자와 영업 담당자가 각자 다른 작업대로 들어가는 역할 선택 화면."],
-          ["sems-01-admin-dashboard-mobile.png", "관리자 모바일 홈. 매출 현황, 출고 대기, 납기 위험, 생산 위험, 구매 대기, 자재 출고 작업을 역할별 판단으로 묶었습니다."],
-          ["sems-03-material-dashboard-mobile.png", "자재관리자 홈. 불필요한 메뉴를 줄이고 입고 대기와 자재 출고 작업에 집중하게 했습니다."],
-          ["sems-05-production-dashboard-mobile.png", "생산관리자 홈. 수주 진행률과 생산 납기 위험을 먼저 보여주고 작업, 생산, 재고 업무로 이어지게 했습니다."],
-          ["sems-09-sales-dashboard-mobile.png", "영업 홈. 수주 등록, 생산, 재고, 출고 현황, 고객 납기 위험을 한 화면에서 확인합니다."],
-          ["sems-10-sales-shipping-mobile.png", "모바일 출고 목록. 출고 가능 주문, 지연 배지, 바로 실행 버튼을 보여주어 데스크톱 표 없이도 처리할 수 있게 했습니다."],
-          ["sems-11-sales-dashboard-desktop.png", "영업 데스크톱 대시보드. 넓은 화면에서는 출고 대기, 재고 정합성, 작업 현황, 자재 부족, 재고 이동 추이를 분석용으로 배치했습니다."],
-          ["sems-12-sales-shipping-desktop.png", "데스크톱 출고 화면. 기간, 상태, 출고 가능 필터, 검색, D+ 지연 표시, 출고 실행을 배치 작업에 맞게 묶었습니다."],
-          ["sems-13-admin-dashboard-desktop.png", "부족 알림, 미입고 구매, 구매·매출 요약, 재고 정합성, 작업 현황과 권한별 메뉴를 확인하는 관리자 대시보드."]
+          ["erp-v4-01-planning-overview.png","수주별 계획 목록 · 납기와 부족량, 지시 예정과 이미 발행한 지시를 함께 보는 전체 목록입니다. 여러 가상 수주가 있는 독립 역할 시연 화면입니다."],
+          ["erp-v4-23-order-entry.png","수주 등록 전 사양 입력 · 가상 거래처 샘플유압의 모터 두 대를 등록하기 전입니다. 출력·전압·주파수·상수와 납기를 입력합니다."],
+          ["erp-v4-02-sales-order.png","등록된 수주와 현재 출고 판정 · 수주 SD260903-1의 사양과 두 대의 소요를 확인합니다. 등록 시점의 구성과 부족 부품이 함께 보입니다."],
+          ["erp-v4-03-bom-tree.png","모터 한 대의 BOM · 같은 모터 M2040-4P-7.5의 부품 역할과 단위당 수량입니다. 부품별 소요량을 초안 BOM에서 확인합니다."],
+          ["erp-v4-04-order-planning.png","조립 가능 0대에서 시작 · 프레임은 재고로 충당하지만 스테이터와 로터는 각각 두 개씩 부족합니다. 완제품 두 대의 조립 가능 수량은 아직 0대입니다."],
+          ["erp-v4-05-item-planning.png","샤프트 두 개의 부품 계획 · 샤프트를 가공하기로 정하고, 어느 수주와 로터에 들어가는지 확인합니다. 이미 담긴 계획량과 추가로 정할 수량을 나눕니다."],
+          ["erp-v4-06-scheduled-orders.png","생산 세 줄과 구매 한 줄 · 부품 생산 세 줄과 환봉 구매 한 줄을 지시 예정에 담은 상태입니다. 일정과 이번 발행 수량을 확인합니다."],
+          ["erp-v4-22-review.png","발행하기 전에 영향 확인 · 작업과 자재, 발행 뒤 달라질 수주 상태를 검토하는 확인창입니다. 아직 확정하기 전 상태입니다."],
+          ["erp-v4-07-released-work.png","확정한 작업의 종이 지시서 · 발행한 부품 작업을 반별 작업지시서로 묶은 인쇄 미리보기입니다. 발행과 인쇄를 같은 동작으로 취급하지 않습니다."],
+          ["erp-v4-08-purchasing.png","환봉 구매의 공급처와 일정 · 대표 수주의 샤프트 가공에 필요한 환봉 두 개입니다. 구매청구에서 공급처와 입고 예정일을 정한 뒤 발주를 확정합니다."],
+          ["erp-v4-13-receiving.png","환봉 두 개의 입고 확인 · 같은 구매의 잔량과 이번 입고 수량, 보관 위치를 확인한 상태입니다. 아직 입고를 확정하기 전입니다."],
+          ["erp-v4-12-actual-production.png","먼저 부품 실적을 기록 · 샤프트·로터·스테이터의 양품을 각각 두 개 입력한 상태입니다. 샤프트를 먼저 처리해 로터 작업에 사용하며 이 화면은 저장 전입니다."],
+          ["erp-v4-27-completed-parts.png","같은 수주의 부품 세 작업 완료 · 수주번호로 나간 지시를 찾아 로터·스테이터·샤프트가 각각 두 개씩 완료됐는지 확인합니다."],
+          ["erp-v4-17-assembly-ready.png","조립 가능 수량이 0대에서 2대로 · 앞선 조립 계획과 같은 수주입니다. 부품 실적을 반영한 뒤 두 대를 조립할 수 있게 됐고, 아직 조립 지시를 발행하기 전입니다."],
+          ["erp-v4-25-assembly-paper.png","조립 지시와 내줄 부품 목록 · 모터 두 대의 조립 지시를 발행한 뒤 연 종이 양식입니다. 창고에서 내줄 부품 목록을 함께 인쇄합니다."],
+          ["erp-v4-11-material-issue.png","조립 자재 일곱 줄 확인 · 조립 소형반 지시의 자재 일곱 줄을 놓고 출발 위치와 이번 불출 수량을 확인합니다. 아직 불출 확정 전입니다."],
+          ["erp-v4-28-assembly-results.png","완제품 두 대의 조립 실적 · 완제품 작업지시를 불러와 양품 두 대를 입력한 상태입니다. 조립 실적을 저장하기 전의 수량 확인 화면입니다."],
+          ["erp-v4-15-shipping.png","조립을 마친 두 대의 출고 확인 · 대표 수주를 선택해 이번에 보낼 두 대와 출고 가능 수량을 확인합니다. 출고 처리 전입니다."],
+          ["erp-v4-26-shipment-paper.png","확정한 출고증 · 두 대의 출고를 확정한 뒤 연 출고증 SH260903-1입니다. 받는 곳과 모터 사양, 보낸 수량을 확인합니다."],
+          ["erp-v4-16-shipped-order.png","출하완료 2/2 · 대표 수주 두 대의 출고가 완료된 뒤입니다. 수주 상태와 출고 누계 2/2를 확인합니다."],
+          ["erp-v4-29-linked-documents.png","같은 수주로 이어지는 여섯 문서 · 수주 상세를 아래로 스크롤한 장면입니다. 부품 작업 세 건, 조립 한 건, 환봉 구매 한 건과 출고 한 건의 수량·처리 상태를 같은 주문에서 확인합니다."],
+          ["erp-v4-09-outsourcing.png","별도 외주 발주: 프레임 12개 · 가상 외주 발주 PO260824-2의 예시입니다. 가공 프레임 12개에 필요한 주물과 업체 보유 자재를 대조합니다. 모터 두 대의 대표 수주와는 별개입니다."],
+          ["erp-v4-19-outsource-issue.png","외주 업체로 추가 반출할 자재 · 업체별 추가 반출 필요량과 창고에서 보낼 수량을 확인합니다. 앞선 프레임 발주와는 다른 두 품목의 독립 예시입니다."],
+          ["erp-v4-10-outsource-issue-return.png","외주에서 받을 양품과 불량 · 외주 입고 대상의 잔량과 예정일을 확인합니다. 맨 위 M3114-M은 프레임 12개 발주의 품목이며, 아직 저장하기 전입니다."],
+          ["erp-v4-20-stock.png","현재고·예약·가용 재고 · 품목별 현재 수량과 출고 예약, 실제 사용할 수 있는 몫을 비교하는 독립 재고 조회입니다."],
+          ["erp-v4-14-inventory-ledger.png","재고를 바꾼 문서 추적 · 어느 문서가 어느 위치의 재고를 얼마나 바꿨는지 확인하는 관리자 조회 예시입니다."],
+          ["erp-v4-21-count.png","센 수량과 장부 수량의 차이 · 위치별 수량을 실제 센 수량·불량과 대조하는 실사 입력 화면입니다. 아직 저장하지 않은 상태입니다."],
+          ["erp-v4-18-recovery-validation.png","실적 이력과 정정 대상 · 독립 작업지시 WO260831-7의 20개 중 10개를 마친 기록입니다. 원래 실적과 정정·취소 동작을 보여주며, 이 장면에서 정정을 실행하지는 않았습니다."],
+          ["erp-v4-24-roles.png","기본 역할과 개별 허용·차단 · 관리자가 역할 기본값 위에 개별 권한을 지정하는 독립 시연입니다. 실제 계정을 변경한 기록이 아닙니다."],
+          ["erp-v4-m05-sent.png","대표 수주의 로터 지시 확인 · 사무실에서 발행한 같은 수주의 로터 두 개 작업을 작업자가 휴대폰에서 확인합니다. 부품 생산 전의 시점입니다."],
+          ["erp-v4-m01-worker-work.png","업무 권한을 부여한 현장 홈 · 실적·불출·입고·출고를 선택할 수 있게 개별 업무 권한을 부여한 시연 계정입니다. 기본 작업자 권한과는 다릅니다."],
+          ["erp-v4-m02-worker-actual.png","양품 입력과 저장 전 확인 · 별도 작업자 예시에서 실적 한 줄을 입력합니다. 집계와 자재 부족을 확인한 저장 전 상태입니다."],
+          ["erp-v4-m03-material-issue.png","불출 잔량과 이번 수량 · 보관 위치를 고르고 이번 불출 수량 13개를 입력한 독립 시연입니다. 아직 저장하지 않았습니다."],
+          ["erp-v4-m06-receiving.png","모바일 구매 입고 · 별도 구매의 베어링 50개를 받을 위치와 수량을 정한 예시입니다."],
+          ["erp-v4-m07-shipment.png","모바일 출고 확인 · 별도 수주 SD260730-1 한 대의 잔량과 이번 수량, 창고 위치를 확인한 출고 전 화면입니다."],
+          ["erp-v4-m04-office-planning.png","사무실 모바일 수주 조회 · 수주를 검색해 납기와 현재 출고 가능량, 재고 경합을 확인합니다. 개별 수주를 선택하기 전 상태입니다."]
         ]
       },
       {
@@ -518,12 +546,18 @@
     let pageNumber = 3;
     const totalImageCount = projects.reduce((total, project) => total + project.images.length, 0);
 
-    const imagePath = (file) => `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
+    const imagePath = (file) => file.startsWith("erp-v4-")
+      ? `../../assets/images/sems-v4/${file}`
+      : `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
 
     function renderShot([file, caption]) {
+      const image = `<img src="${imagePath(file)}" alt="${caption}" loading="eager"/>`;
+      const media = file.startsWith("erp-v4-")
+        ? `<a href="${imagePath(file)}" target="_blank" rel="noopener noreferrer">${image}</a>`
+        : image;
       return `
         <figure class="screenshot-card">
-          <img src="${imagePath(file)}" alt="${caption}" loading="eager"/>
+          ${media}
           <figcaption class="screenshot-card__body">
             <span class="screenshot-card__label">스크린샷</span>
             <p class="screenshot-card__name">${caption}</p>
@@ -569,8 +603,9 @@
     }
 
     function renderProjectContinuation(project, images, page, totalPages, part) {
+      const mobilePage = project.key === "sems-erp" && images.every(([file]) => file.startsWith("erp-v4-m"));
       return `
-        <section class="page page--project" data-project="${project.key}">
+        <section class="page page--project${mobilePage ? " page--sems-mobile" : ""}" data-project="${project.key}">
           <div class="stack-lg">
             <div class="screenshot-page-title">
               <div>
@@ -590,8 +625,23 @@
       `;
     }
 
+    function continuationGroups(project) {
+      const remaining = project.images.slice(5);
+      const groupCount = Math.ceil(remaining.length / 6);
+      const groups = [];
+      let offset = 0;
+      for (let index = 0; index < groupCount; index += 1) {
+        const size = project.key === "sems-erp"
+          ? Math.floor((remaining.length - offset) / (groupCount - index))
+          : Math.min(6, remaining.length - offset);
+        groups.push({ images: remaining.slice(offset, offset + size), offset, total: remaining.length });
+        offset += size;
+      }
+      return groups;
+    }
+
     function projectPageCount(project) {
-      return 1 + Math.ceil(Math.max(project.images.length - 5, 0) / 6);
+      return 1 + continuationGroups(project).length;
     }
 
     const totalPages = 2 + projects.reduce((total, project) => total + projectPageCount(project), 0);
@@ -600,10 +650,9 @@
       appendixRoot.insertAdjacentHTML("beforeend", renderProjectIntro(project, pageNumber, totalPages));
       pageNumber += 1;
 
-      const remaining = project.images.slice(5);
-      for (let offset = 0; offset < remaining.length; offset += 6) {
-        const part = `${offset + 1}-${Math.min(offset + 6, remaining.length)} / ${remaining.length}`;
-        appendixRoot.insertAdjacentHTML("beforeend", renderProjectContinuation(project, remaining.slice(offset, offset + 6), pageNumber, totalPages, part));
+      for (const group of continuationGroups(project)) {
+        const part = `${group.offset + 1}-${group.offset + group.images.length} / ${group.total}`;
+        appendixRoot.insertAdjacentHTML("beforeend", renderProjectContinuation(project, group.images, pageNumber, totalPages, part));
         pageNumber += 1;
       }
     }

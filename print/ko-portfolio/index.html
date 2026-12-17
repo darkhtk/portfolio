@@ -10,8 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
+  <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
 </head>
-<body>
+<body class="print-portfolio">
   <div class="screen-toolbar">
     <div>
       <div class="screen-toolbar__title">인쇄용 포트폴리오 (KO)</div>
@@ -32,7 +33,7 @@
         <div class="stack-lg">
           <div class="eyebrow">인쇄용 포트폴리오</div>
           <h1 class="display-name">실제 운영 3D 커뮤니티, AI 프로젝트와 산업 Unity 작업</h1>
-          <p class="display-title">고덕강일 3D 커뮤니티와 AI 도구를 운영하고, Unity·제조 시스템은 전시·공장·건설 현장에 납품했습니다.</p>
+          <p class="display-title">고덕강일 3D 커뮤니티와 AI 도구를 운영하고, 산업 Unity와 모터 제조 MRP를 개발합니다.</p>
           <p class="lead">
             <strong>고덕강일 3단지 3D 커뮤니티</strong>에서는 25타입·1,305세대 단지에 가구·가전 105종과 기류·온도 계산을 연결했습니다. 최근에는 <strong>DeskRelay</strong>, <strong>Oracluna Tarot</strong>, <strong>Ops-Cure</strong>, <strong>GenWorld + Ollama</strong>도 만들었습니다.
           </p>
@@ -110,7 +111,7 @@
           <article class="proof-card">
             <div class="proof-card__eyebrow">Manufacturing Software</div>
             <h3 class="proof-card__title">SEMS ERP</h3>
-            <p class="proof-card__copy">수주, 자재, 생산, 승인, 재고, 출고를 역할별 화면으로 나눈 제조 현장 ERP.</p>
+            <p class="proof-card__copy">모터 수주·BOM에서 부족량을 계산하고 생산·구매·외주·출고로 연결한 제조 MRP. 가상 수주 시연.</p>
           </article>
         </div>
       </section>
@@ -121,7 +122,7 @@
 
       <div class="page__foot">
         <span>홍대기 · Portfolio</span>
-        <span>Page 1 / 6</span>
+        <span>Page 1 / 7</span>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
 
       <div class="page__foot">
         <span>케이스 — /ai-systems/ops-cure/ · /ai-systems/deskrelay/</span>
-        <span>Page 2 / 6</span>
+        <span>Page 2 / 7</span>
       </div>
     </section>
 
@@ -236,7 +237,7 @@
 
       <div class="page__foot">
         <span>케이스 — /ai-systems/genworld-ollama/ · /ai-systems/oracluna-tarot/ · oracluna.com</span>
-        <span>Page 3 / 6</span>
+        <span>Page 3 / 7</span>
       </div>
     </section>
 
@@ -281,7 +282,7 @@
       </div>
 
       <div class="note-strip">통계 조회: 2026-12-08 00:07 KST, 당일 일부 포함. 입주예정자 커뮤니티의 참고 서비스이며 SH 공식 서비스·공식 견본주택·준공 BIM이 아닙니다.</div>
-      <div class="page__foot"><span>케이스 — /projects/godeok-gangil-3d/ · 고덕강일3단지.com</span><span>Page 4 / 6</span></div>
+      <div class="page__foot"><span>케이스 — /projects/godeok-gangil-3d/ · 고덕강일3단지.com</span><span>Page 4 / 7</span></div>
     </section>
 
     <!-- PAGE 5 — INDUSTRIAL UNITY · VR ROBOT + DXCENTER -->
@@ -328,16 +329,47 @@
       </article>
 
       <div class="note-strip">
-        로봇 제어, BIM 단면, EditorWindow 도구, 제조 ERP를 실제 운영자와 함께 설치하고 검수해 인계한 작업입니다.
+        로봇 제어, BIM 단면과 EditorWindow 도구를 개발하고 현장 설치·검수·운영자 인계를 맡았습니다.
       </div>
 
       <div class="page__foot">
         <span>케이스 — /projects/vr-robot/ · /projects/dxcenter/</span>
-        <span>Page 5 / 6</span>
+        <span>Page 5 / 7</span>
       </div>
     </section>
 
-    <!-- PAGE 6 — INDUSTRIAL UNITY · WATCHBIM + FIELD DELIVERY -->
+
+    <!-- PAGE 6: MOTOR MANUFACTURING MRP -->
+    <section class="page page--sems">
+      <div class="stack-lg">
+        <div class="eyebrow">Manufacturing MRP · Full-stack</div>
+        <h2 class="section-title">SEMS ERP · 모터 두 대의 수주부터 출고까지</h2>
+        <p class="lead">BOM에서 부족한 부품과 소재를 계산하고 생산·구매·외주를 정합니다. 부품 실적을 반영하면 조립 가능 수량이 0대에서 2대로 바뀌고, 완제품 출고 후 수주와 처리 문서를 함께 확인합니다.</p>
+      </div>
+      <figure class="sems-print-shot sems-print-shot--wide">
+        <a href="../../assets/images/sems-v4/erp-v4-01-planning-overview.png"><img src="../../assets/images/sems-v4/erp-v4-01-planning-overview.png" width="2160" height="1500" alt="납기와 부족량, 지시 예정과 발행한 작업을 함께 보는 계획 목록"/></a>
+        <figcaption><strong>수주별 계획</strong> · 여러 가상 수주의 납기, 부족량과 지시 상태를 한 목록에서 확인합니다.</figcaption>
+      </figure>
+      <div class="sems-print-pair">
+        <figure class="sems-print-shot">
+          <a href="../../assets/images/sems-v4/erp-v4-17-assembly-ready.png"><img src="../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" width="2160" height="1500" alt="부품 생산 후 같은 수주의 조립 가능 수량 2대"/></a>
+          <figcaption><strong>부품 생산 → 조립 가능 2대</strong><br/>스테이터·로터·샤프트 생산 후 조립 계획을 다시 확인한 상태입니다. 조립 지시 전입니다.</figcaption>
+        </figure>
+        <figure class="sems-print-shot">
+          <a href="../../assets/images/sems-v4/erp-v4-29-linked-documents.png"><img src="../../assets/images/sems-v4/erp-v4-29-linked-documents.png" width="2160" height="1500" alt="같은 수주의 부품 작업 조립 구매 출고 여섯 문서"/></a>
+          <figcaption><strong>출고 후 연결 문서 여섯 건</strong><br/>부품 작업 3건, 조립 1건, 구매 1건과 출고 1건의 수량·상태를 수주에서 추적합니다.</figcaption>
+        </figure>
+      </div>
+      <div class="sems-print-details">
+        <p><strong>직접 구현</strong> · 업무 규칙·소요 계산, PC·모바일 화면, API, 데이터 저장과 시연·시험 환경 배포. 계획과 현재고를 나누고, 부분 입고와 부분 출고의 잔량 규칙을 구분했습니다.</p>
+        <p><strong>저장과 재시도</strong> · 서버에서 권한·버전을 확인하고 업무 변경, 감사 이력과 요청 결과를 PostgreSQL 트랜잭션 하나로 저장합니다. 같은 요청의 재시도에는 저장한 결과를 반환합니다.</p>
+        <p><strong>구성</strong> · Vanilla JS · Node.js · PostgreSQL (JSONB) · Cloud Run / Cloud SQL</p>
+        <p class="sems-print-source">2026-12-17 로컬 시연 · 가상 주문·가명 자료 · 기능판 a2b40403<br/><a href="../../projects/sems-erp/">기능별 PC 29장·모바일 7장: darkhtk.github.io/portfolio/projects/sems-erp/</a></p>
+      </div>
+      <div class="page__foot"><span>SEMS ERP · 제조 MRP · 가상 주문 시연</span><span>Page 6 / 7</span></div>
+    </section>
+
+    <!-- PAGE 7 — INDUSTRIAL UNITY · WATCHBIM + FIELD DELIVERY -->
     <section class="page">
       <div class="stack-lg">
         <div class="eyebrow">Industrial Unity · 2/2</div>
@@ -396,14 +428,14 @@
 
         <section class="closing-card">
           <p>
-            AI 프로젝트도 제가 직접 설치하고 실패 로그와 복구 절차를 확인한 뒤 인계합니다. Unity와 제조 소프트웨어를 현장에 납품하면서 해 온 방식 그대로입니다.
+            AI 프로젝트도 제가 직접 설치하고 실패 로그와 복구 절차를 확인한 뒤 인계합니다. Unity 소프트웨어를 현장에 납품하면서 해 온 방식 그대로입니다.
           </p>
         </section>
       </div>
 
       <div class="page__foot">
         <span>Portfolio — https://darkhtk.github.io/portfolio/</span>
-        <span>Page 6 / 6</span>
+        <span>Page 7 / 7</span>
       </div>
     </section>
   </div>

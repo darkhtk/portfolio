@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
+  <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
   <style>
     .screen-toolbar__notice {
       color: var(--accent);
@@ -338,23 +339,50 @@
       {
         key: "sems-erp",
         title: "SEMS ERP",
-        kicker: "Mobile-first ERP / Fastify TypeScript / MySQL / GCP",
-        summary: "A role-based ERP for small manufacturing teams. Sales orders, BOM, materials, production, outsourcing, inventory, approvals, and shipping are handled in role-specific screens, and shop-floor users can finish today's tasks from a phone.",
+        kicker: "Motor manufacturing MRP / Vanilla JS / Node.js / PostgreSQL / GCP",
+        summary: "I built the rules and screens that connect order specifications and BOM shortages to production, purchasing, outsourcing, actuals, and stock movements. The fictional two-motor order progresses from zero ready for assembly to two shipped.",
         contribution: [
-          "Mapped the work of admin, material manager, production manager, part leader, shop-floor user, and sales into separate task screens.",
-          "Built mobile task screens that show each role its next action first.",
-          "Implemented the system around Fastify/TypeScript, MySQL/Kysely, Zod validation, Identity Platform auth, Cloud Run, Cloud SQL, Cloud Storage, tests, and mobile/desktop screenshot checks."
+          "I developed the business rules, demand calculations, desktop/mobile UI, API, persistence, and demo/test deployment.",
+          "I separated planned quantities from physical stock and partial-receipt rules from partial-shipment rules. The server checks permission and version, then commits changes, audit events, and retry results in one PostgreSQL transaction.",
+          "Vanilla JS, Node.js, PostgreSQL (JSONB), Cloud Run/Cloud SQL. Captured on 2026-12-17 using fictional local demo data; mobile captures use browser viewports."
         ],
         images: [
-          ["sems-00-demo-role-login-mobile.png", "Role selection screen for admin, materials, production, part leader, shop-floor user, and sales workbenches."],
-          ["sems-01-admin-dashboard-mobile.png", "Admin mobile home gathers sales status, shipping wait, due-date risk, production risk, pending purchases, and material issue work into role-specific decisions."],
-          ["sems-03-material-dashboard-mobile.png", "Material manager home removes unrelated menus and focuses on pending receipts and material issue work."],
-          ["sems-05-production-dashboard-mobile.png", "Production manager home showing order progress and due-date risk before work, production, and inventory tasks."],
-          ["sems-09-sales-dashboard-mobile.png", "Sales home connects order registration with production, inventory, shipping status, and customer due-date risk."],
-          ["sems-10-sales-shipping-mobile.png", "Mobile shipping list shows shippable orders, delay badges, and direct action buttons without forcing a desktop-style table."],
-          ["sems-11-sales-dashboard-desktop.png", "Sales desktop dashboard uses the wider screen for analysis: shipping wait, inventory reconciliation, work status, material shortages, and stock movement trends."],
-          ["sems-12-sales-shipping-desktop.png", "Desktop shipping view combines date range, status, shippable filter, search, D+ delay indicators, and direct shipping actions for batch work."],
-          ["sems-13-admin-dashboard-desktop.png", "Admin desktop dashboard integrates shortage alerts, unreceived purchases, purchase/sales summaries, inventory reconciliation, work status, and role-authorized menus."]
+          ["erp-v4-01-planning-overview.png","Order-based planning overview · An independent role example with multiple fictional orders, showing due dates, shortages, the planning queue, and issued work together."],
+          ["erp-v4-23-order-entry.png","Enter the order specification · Two motors for the fictional customer Sample Hydraulics, before registration. Output, voltage, frequency, phase, and due date are entered."],
+          ["erp-v4-02-sales-order.png","The registered order and current shipment status · Order SD260903-1 shows the specification and demand for two motors alongside the configuration and missing components at registration."],
+          ["erp-v4-03-bom-tree.png","The BOM for one motor · Component roles and quantities per M2040-4P-7.5 motor. The draft BOM lists the required quantity of each component."],
+          ["erp-v4-04-order-planning.png","Start with zero motors ready to assemble · Frames are available, but two stators and two rotors are missing. The order still has zero motors ready for assembly."],
+          ["erp-v4-05-item-planning.png","Plan two shafts · The part view chooses machining for two shafts and shows the order and rotors that need them. Queued quantities remain separate from additional decisions."],
+          ["erp-v4-06-scheduled-orders.png","Three production lines and one purchase line · Three part-production lines and a bar-stock purchase line are queued. Dates and quantities are reviewed before issue."],
+          ["erp-v4-22-review.png","Review the effect before issuing · The review dialog shows work, materials, and the resulting order state before confirmation."],
+          ["erp-v4-07-released-work.png","Print the issued team work orders · A print preview groups confirmed part work by production team. Printing remains separate from issuing work."],
+          ["erp-v4-08-purchasing.png","Supplier and schedule for bar stock · Two pieces of bar stock for the shafts in the example order. The buyer selects supplier and receipt date before confirming the purchase."],
+          ["erp-v4-13-receiving.png","Check the two-piece receipt · Remaining purchase quantity, actual receipt quantity, and storage location for the same purchase, before confirmation."],
+          ["erp-v4-12-actual-production.png","Record part-production actuals first · Two good shafts, rotors, and stators are entered. Shaft work is processed before it is consumed by rotor work. This screen is before saving."],
+          ["erp-v4-27-completed-parts.png","All three part jobs complete for the order · Issued work filtered by the order confirms two completed rotors, stators, and shafts."],
+          ["erp-v4-17-assembly-ready.png","Assembly availability changes from zero to two · The same order as the earlier assembly plan, after part actuals. Two motors can now be assembled; the assembly order has not yet been issued."],
+          ["erp-v4-25-assembly-paper.png","Assembly instructions and component issue list · A paper preview after issuing assembly work for two motors, including the warehouse component list."],
+          ["erp-v4-11-material-issue.png","Check seven component lines for assembly · Source location and quantity for the seven component lines in the assembly-team order, before confirming material issue."],
+          ["erp-v4-28-assembly-results.png","Enter actuals for two finished motors · The finished-goods work order is loaded with two good motors entered. This is the check before saving assembly actuals."],
+          ["erp-v4-15-shipping.png","Check the shipment after assembly · The example order is selected to verify two motors and the current shippable quantity, before processing shipment."],
+          ["erp-v4-26-shipment-paper.png","The confirmed shipment slip · Shipment slip SH260903-1 after confirming two motors, showing recipient, specification, and quantity."],
+          ["erp-v4-16-shipped-order.png","Shipped: two of two · The example order after shipment of both motors, showing completed status and a cumulative quantity of 2/2."],
+          ["erp-v4-29-linked-documents.png","Six documents linked to the same order · The order detail scrolled to its document list. Three part jobs, one assembly job, the bar-stock purchase, and one shipment retain their quantities and processing status under the same order."],
+          ["erp-v4-09-outsourcing.png","Separate outsourcing example: twelve frames · Fictional purchase PO260824-2 compares castings needed for twelve machined frames with supplier-held material. This is not part of the two-motor order."],
+          ["erp-v4-19-outsource-issue.png","Additional material to send outside · Required dispatch and available warehouse quantities by supplier. The two items here are separate from the preceding frame purchase."],
+          ["erp-v4-10-outsource-issue-return.png","Good and defective outside receipts · Remaining quantity and due date before saving an outsourced receipt. The first M3114-M item belongs to the twelve-frame purchase."],
+          ["erp-v4-20-stock.png","Current, reserved, and available stock · An independent inventory view comparing physical quantity with shipment reservations and usable stock."],
+          ["erp-v4-14-inventory-ledger.png","Trace the document behind a stock movement · An administrator's independent view of which document changed the quantity at each location."],
+          ["erp-v4-21-count.png","Compare counted and recorded quantities · A stock-count entry comparing quantities and defects by location, before saving."],
+          ["erp-v4-18-recovery-validation.png","The original actual and its correction actions · An independent history for WO260831-7 with ten of twenty completed. Correction and cancellation controls are visible but were not executed in this capture."],
+          ["erp-v4-24-roles.png","Role defaults and individual permissions · An independent administrator example of per-user allow/deny settings over role defaults, not a change to a real account."],
+          ["erp-v4-m05-sent.png","The example order's rotor work on a phone · The operator checks the two-rotor order issued by the office, before part production."],
+          ["erp-v4-m01-worker-work.png","A field home with explicitly granted actions · This demo account has individual permissions for actuals, issue, receipt, and shipment. It is not the default worker permission set."],
+          ["erp-v4-m02-worker-actual.png","Check a good-quantity entry before saving · An independent operator example with one actuals line, totals, and material-shortage checks before save."],
+          ["erp-v4-m03-material-issue.png","Remaining issue and this quantity · An independent example with storage location and thirteen units entered for issue, before save."],
+          ["erp-v4-m06-receiving.png","A purchase receipt on mobile · A separate example selecting receipt location and quantity for fifty bearings."],
+          ["erp-v4-m07-shipment.png","Confirm a mobile shipment · A separate one-motor order SD260730-1, before shipment, showing remaining quantity and storage location."],
+          ["erp-v4-m04-office-planning.png","Office sales-order lookup on mobile · Search orders to check due dates, shippable quantity, and competing stock demand before selecting an order."]
         ]
       },
       {
@@ -518,12 +546,18 @@
     let pageNumber = 3;
     const totalImageCount = projects.reduce((total, project) => total + project.images.length, 0);
 
-    const imagePath = (file) => `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
+    const imagePath = (file) => file.startsWith("erp-v4-")
+      ? `../../assets/images/sems-v4/${file}`
+      : `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
 
     function renderShot([file, caption]) {
+      const image = `<img src="${imagePath(file)}" alt="${caption}" loading="eager"/>`;
+      const media = file.startsWith("erp-v4-")
+        ? `<a href="${imagePath(file)}" target="_blank" rel="noopener noreferrer">${image}</a>`
+        : image;
       return `
         <figure class="screenshot-card">
-          <img src="${imagePath(file)}" alt="${caption}" loading="eager"/>
+          ${media}
           <figcaption class="screenshot-card__body">
             <span class="screenshot-card__label">Screenshot</span>
             <p class="screenshot-card__name">${caption}</p>
@@ -569,8 +603,9 @@
     }
 
     function renderProjectContinuation(project, images, page, totalPages, part) {
+      const mobilePage = project.key === "sems-erp" && images.every(([file]) => file.startsWith("erp-v4-m"));
       return `
-        <section class="page page--project" data-project="${project.key}">
+        <section class="page page--project${mobilePage ? " page--sems-mobile" : ""}" data-project="${project.key}">
           <div class="stack-lg">
             <div class="screenshot-page-title">
               <div>
@@ -590,8 +625,23 @@
       `;
     }
 
+    function continuationGroups(project) {
+      const remaining = project.images.slice(5);
+      const groupCount = Math.ceil(remaining.length / 6);
+      const groups = [];
+      let offset = 0;
+      for (let index = 0; index < groupCount; index += 1) {
+        const size = project.key === "sems-erp"
+          ? Math.floor((remaining.length - offset) / (groupCount - index))
+          : Math.min(6, remaining.length - offset);
+        groups.push({ images: remaining.slice(offset, offset + size), offset, total: remaining.length });
+        offset += size;
+      }
+      return groups;
+    }
+
     function projectPageCount(project) {
-      return 1 + Math.ceil(Math.max(project.images.length - 5, 0) / 6);
+      return 1 + continuationGroups(project).length;
     }
 
     const totalPages = 2 + projects.reduce((total, project) => total + projectPageCount(project), 0);
@@ -600,10 +650,9 @@
       appendixRoot.insertAdjacentHTML("beforeend", renderProjectIntro(project, pageNumber, totalPages));
       pageNumber += 1;
 
-      const remaining = project.images.slice(5);
-      for (let offset = 0; offset < remaining.length; offset += 6) {
-        const part = `${offset + 1}-${Math.min(offset + 6, remaining.length)} of ${remaining.length}`;
-        appendixRoot.insertAdjacentHTML("beforeend", renderProjectContinuation(project, remaining.slice(offset, offset + 6), pageNumber, totalPages, part));
+      for (const group of continuationGroups(project)) {
+        const part = `${group.offset + 1}-${group.offset + group.images.length} of ${group.total}`;
+        appendixRoot.insertAdjacentHTML("beforeend", renderProjectContinuation(project, group.images, pageNumber, totalPages, part));
         pageNumber += 1;
       }
     }

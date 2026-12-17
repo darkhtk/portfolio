@@ -10,8 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
+  <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
 </head>
-<body>
+<body class="print-portfolio">
   <div class="screen-toolbar">
     <div>
       <div class="screen-toolbar__title">Print Portfolio (EN)</div>
@@ -32,7 +33,7 @@
         <div class="stack-lg">
           <div class="eyebrow">Print Portfolio</div>
           <h1 class="display-name">A live 3D community, four AI projects, and industrial software work</h1>
-          <p class="display-title">I operate the Godeok Gangil 3D Community and AI tools, and deliver Unity and manufacturing systems to real sites.</p>
+          <p class="display-title">I build industrial Unity systems and motor manufacturing MRP, and run a 3D community and AI tools.</p>
           <p class="lead">
             In the <strong>Godeok Gangil 3D Community</strong>, I connected 25 unit models and a 1,305-home complex to 105 furniture/appliance assets and airflow and temperature calculations. My recent work also includes <strong>DeskRelay</strong>, <strong>Oracluna Tarot</strong>, <strong>Ops-Cure</strong>, and <strong>GenWorld + Ollama</strong>.
           </p>
@@ -111,7 +112,7 @@
           <article class="proof-card">
             <div class="proof-card__eyebrow">Manufacturing Software</div>
             <h3 class="proof-card__title">SEMS ERP</h3>
-            <p class="proof-card__copy">Role-based order, material, production, approval, inventory, and shipping screens for factory work.</p>
+            <p class="proof-card__copy">Motor manufacturing MRP: BOM shortages, production, purchasing, and shipment. Fictional-order demo.</p>
           </article>
         </div>
       </section>
@@ -122,7 +123,7 @@
 
       <div class="page__foot">
         <span>Daeki Hong · Portfolio</span>
-        <span>Page 1 / 6</span>
+        <span>Page 1 / 7</span>
       </div>
     </section>
 
@@ -171,7 +172,7 @@
 
       <div class="page__foot">
         <span>Case studies — /en/ai-systems/ops-cure/ · /en/ai-systems/deskrelay/</span>
-        <span>Page 2 / 6</span>
+        <span>Page 2 / 7</span>
       </div>
     </section>
 
@@ -237,7 +238,7 @@
 
       <div class="page__foot">
         <span>Case studies — /en/ai-systems/genworld-ollama/ · /en/ai-systems/oracluna-tarot/ · oracluna.com</span>
-        <span>Page 3 / 6</span>
+        <span>Page 3 / 7</span>
       </div>
     </section>
 
@@ -271,7 +272,7 @@
       </div>
 
       <div class="note-strip">Statistics queried Dec 8, 2026, 00:07 KST; the final day is partial. A resident-community reference service, not an official SH site, official showroom, or as-built BIM.</div>
-      <div class="page__foot"><span>Case — /en/projects/godeok-gangil-3d/ · 고덕강일3단지.com</span><span>Page 4 / 6</span></div>
+      <div class="page__foot"><span>Case — /en/projects/godeok-gangil-3d/ · 고덕강일3단지.com</span><span>Page 4 / 7</span></div>
     </section>
 
     <!-- PAGE 5 — INDUSTRIAL SOFTWARE · VR ROBOT + DXCENTER -->
@@ -318,22 +319,53 @@
       </article>
 
       <div class="note-strip">
-        These projects cover robot control, BIM section tools, EditorWindow tooling, and manufacturing ERP installed, checked, and handed over to operators.
+        I developed robot control, BIM section tools, and EditorWindow tooling, including field installation, checks, and operator handoff.
       </div>
 
       <div class="page__foot">
         <span>Case studies — /en/projects/vr-robot/ · /en/projects/dxcenter/</span>
-        <span>Page 5 / 6</span>
+        <span>Page 5 / 7</span>
       </div>
     </section>
 
-    <!-- PAGE 6 — INDUSTRIAL SOFTWARE · WATCHBIM + FIELD DELIVERY -->
+
+    <!-- PAGE 6: MOTOR MANUFACTURING MRP -->
+    <section class="page page--sems">
+      <div class="stack-lg">
+        <div class="eyebrow">Manufacturing MRP · Full-stack</div>
+        <h2 class="section-title">SEMS ERP · Two motors, from order to shipment</h2>
+        <p class="lead">I calculate missing parts and materials from the BOM, then plan production, purchasing, and outsourcing. Component actuals move assembly readiness from zero to two. The completed shipment remains traceable to its sales order and work documents.</p>
+      </div>
+      <figure class="sems-print-shot sems-print-shot--wide">
+        <a href="../../assets/images/sems-v4/erp-v4-01-planning-overview.png"><img src="../../assets/images/sems-v4/erp-v4-01-planning-overview.png" width="2160" height="1500" alt="Planning overview with due dates, shortages, queued decisions, and issued work"/></a>
+        <figcaption><strong>Order-based planning</strong> · Due dates, shortages, queued decisions, and issued work across several fictional orders.</figcaption>
+      </figure>
+      <div class="sems-print-pair">
+        <figure class="sems-print-shot">
+          <a href="../../assets/images/sems-v4/erp-v4-17-assembly-ready.png"><img src="../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" width="2160" height="1500" alt="The same order now has two motors ready for assembly"/></a>
+          <figcaption><strong>Parts complete → two ready to assemble</strong><br/>After stator, rotor, and shaft production, before issuing assembly work.</figcaption>
+        </figure>
+        <figure class="sems-print-shot">
+          <a href="../../assets/images/sems-v4/erp-v4-29-linked-documents.png"><img src="../../assets/images/sems-v4/erp-v4-29-linked-documents.png" width="2160" height="1500" alt="Six linked production, purchase, and shipment documents on the same order"/></a>
+          <figcaption><strong>Six linked documents after shipment</strong><br/>Three component jobs, one assembly job, one purchase, and one shipment, with quantities and status.</figcaption>
+        </figure>
+      </div>
+      <div class="sems-print-details">
+        <p><strong>My work</strong> · Business rules and demand calculations, desktop/mobile UI, API, persistence, and demo/test deployment. Planned quantities stay separate from physical stock; partial receipts and shipments follow different outstanding-quantity rules.</p>
+        <p><strong>Writes and retries</strong> · The server checks permission and version, then commits the change, audit event, and request result in one PostgreSQL transaction. A retry returns the saved result.</p>
+        <p><strong>Stack</strong> · Vanilla JS · Node.js · PostgreSQL (JSONB) · Cloud Run / Cloud SQL</p>
+        <p class="sems-print-source">2026-12-17 local demo · fictional orders and aliases · functional build a2b40403<br/><a href="../../en/projects/sems-erp/">29 desktop + 7 mobile screens: darkhtk.github.io/portfolio/en/projects/sems-erp/</a></p>
+      </div>
+      <div class="page__foot"><span>SEMS ERP · Manufacturing MRP · Fictional-order demo</span><span>Page 6 / 7</span></div>
+    </section>
+
+    <!-- PAGE 7 — INDUSTRIAL SOFTWARE · WATCHBIM + FIELD DELIVERY -->
     <section class="page">
       <div class="stack-lg">
         <div class="eyebrow">Industrial Software · 2/2</div>
-        <h2 class="section-title">BIM geometry · ERP workflow · field delivery habits</h2>
+        <h2 class="section-title">BIM geometry · field delivery</h2>
         <p class="lead">
-          Over the past ten years, I have built and installed large-model geometry tools, VR simulators, hardware setups, manufacturing software, and operator-facing Unity tools.
+          Over the past ten years, I have built and installed large-model geometry tools, VR simulators, hardware setups, and operator-facing Unity tools.
         </p>
       </div>
 
@@ -356,11 +388,6 @@
       </article>
 
       <div class="program-grid">
-        <article class="program-card">
-          <div class="proof-card__eyebrow">Manufacturing ERP</div>
-          <h3 class="program-card__title">SEMS ERP</h3>
-          <p class="program-card__copy">Mobile-first role workbenches connecting orders, BOM, materials, production, approval, inventory, and shipping.</p>
-        </article>
         <article class="program-card">
           <div class="proof-card__eyebrow">Naval training</div>
           <h3 class="program-card__title">VR Ship Control Simulator</h3>
@@ -391,14 +418,14 @@
 
         <section class="closing-card">
           <p>
-            I also install the AI projects myself, inspect failure logs and recovery steps, and document the handoff. It is the same routine I use for Unity and manufacturing software in the field.
+            I also install the AI projects myself, inspect failure logs and recovery steps, and document the handoff. It is the same routine I use for Unity software in the field.
           </p>
         </section>
       </div>
 
       <div class="page__foot">
         <span>Portfolio — https://darkhtk.github.io/portfolio/</span>
-        <span>Page 6 / 6</span>
+        <span>Page 7 / 7</span>
       </div>
     </section>
   </div>

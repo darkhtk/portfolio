@@ -1,0 +1,35 @@
+.page--sems .section-title { line-height: 1.3; letter-spacing: 0; }
+.sems-print-shot { min-width: 0; margin: 0; }
+.sems-print-shot img { width: 100%; height: auto; filter: none; }
+.sems-print-shot figcaption { margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.sems-print-shot strong { color: var(--ink); }
+.sems-print-shot--wide { width: min(100%, 106.56mm); margin: 16px auto 0; }
+.sems-print-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.sems-print-details { display: grid; gap: 8px; margin-top: 16px; }
+.sems-print-details p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.7; }
+.sems-print-details strong { color: var(--ink); }
+.sems-print-details .sems-print-source { font-size: 9px; overflow-wrap: anywhere; }
+.sems-print-source a { text-decoration: underline; text-underline-offset: 2px; }
+.page[data-project="sems-erp"] h2 { line-height: 1.3; letter-spacing: 0; }
+.page[data-project="sems-erp"] figure { margin: 0; border-radius: 4px; }
+.page[data-project="sems-erp"] .project-hero__image img,
+.page[data-project="sems-erp"] .screenshot-card img { object-fit: contain; filter: none; background: #101419; }
+.page[data-project="sems-erp"] .screenshot-card__body { padding: 7px 9px; }
+.page[data-project="sems-erp"] .screenshot-card__label { display: none; }
+.page[data-project="sems-erp"].page--sems-mobile .screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page[data-project="sems-erp"].page--sems-mobile .screenshot-card img { height: 78mm; }
+@media screen {
+  .print-portfolio .page--cover .panel { gap: 6px; padding: 12px; }
+  .print-portfolio .page--cover .panel__copy { font-size: 10.5px; line-height: 1.6; }
+}
+@media screen and (max-width: 900px) {
+  .sems-print-pair { grid-template-columns: minmax(0, 1fr); }
+  .page[data-project="sems-erp"] .project-hero { grid-template-columns: minmax(0, 1fr); }
+  .page[data-project="sems-erp"].page--sems-mobile .screenshot-grid { grid-template-columns: minmax(0, 1fr); }
+  .page[data-project="sems-erp"].page--sems-mobile .screenshot-card img { height: auto; max-height: 600px; }
+}
+@media print {
+  .sems-print-shot--wide { width: min(100%, 97.92mm); }
+  .sems-print-shot--wide, .sems-print-pair, .sems-print-details { margin-top: 12px; }
+  .sems-print-details { gap: 6px; }
+}
