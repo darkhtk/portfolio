@@ -2,7 +2,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY server.js /app/server.js
+COPY server.js dashboard.css /app/
 
 RUN apk add --no-cache sqlite && mkdir -p /app/data
 

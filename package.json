@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "scripts": {
     "test": "playwright test",
-    "test:tracker": "playwright test tests/tracker-live.spec.js"
+    "test:tracker": "playwright test tests/tracker-live.spec.js",
+    "test:tracker:local": "node --test tests/tracker-local.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0"

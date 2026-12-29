@@ -10,7 +10,7 @@ test("live page sends a tracker request", async () => {
   const page = await browser.newPage({ locale: "ko-KR" });
 
   const responsePromise = page.waitForResponse(
-    (response) => response.url().startsWith(trackerEndpoint),
+    (response) => response.url() === trackerEndpoint && response.request().method() === "POST",
     { timeout: 15_000 }
   );
 
@@ -24,7 +24,8 @@ test("live page sends a tracker request", async () => {
 
   expect(response.status()).toBe(200);
   expect(payload.ok).toBe(true);
-  expect(payload.version).toBe("server-v2");
+  expect(payload.version).toBe("server-v3");
+  expect(response.request().postDataJSON().eventType).toBe("page_view");
 
   if (process.env.TRACKER_EXPECT_COUNTED === "1") {
     expect(payload.excluded).not.toBe(true);

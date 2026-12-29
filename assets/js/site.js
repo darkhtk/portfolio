@@ -182,123 +182,92 @@
 
 // === 포트폴리오 방문 추적 ===
 (function () {
-  var endpoint = "https://semirain.synology.me/track";
-  var productionHost = "darkhtk.github.io";
-  var params = new URLSearchParams(window.location.search || "");
-  var debug = params.get("tracker_debug") === "1";
-  var force = params.get("tracker_force") === "1";
+  const endpoint = "https://semirain.synology.me/track";
+  const params = new URLSearchParams(location.search);
+  const force = params.get("tracker_force") === "1";
+  if (!force && location.hostname !== "darkhtk.github.io") return;
 
-  if (!force && window.location.hostname !== productionHost) return;
+  const pathname = location.pathname.replace(/\/index\.html$/, "/");
+  if (!force && !/^\/portfolio(?:\/|$)/.test(pathname)) return;
+  const pagePath = "/portfolio" + pathname.replace(/^\/portfolio(?=\/|$)/, "").replace(/\/*$/, "/");
+  const debug = params.get("tracker_debug") === "1";
+  const storageKey = "portfolio_tracker_visitor_id";
+  const excludeKey = "portfolio_tracker_exclude";
+  let pageRequest;
 
-  var storageKey = "portfolio_tracker_visitor_id";
-  var excludeKey = "portfolio_tracker_exclude";
-  var testId = params.get("tracker_test") || "";
-  var trackedPath = "/portfolio";
-  var sessionKey = [
-    "portfolio_tracker_sent_v2",
-    trackedPath,
-    testId
-  ].join(":");
-
-  function log() {
-    if (!debug || !window.console) return;
-    console.log.apply(console, ["[portfolio-tracker]"].concat([].slice.call(arguments)));
+  function log(...args) {
+    if (debug) console.log("[portfolio-tracker]", ...args);
   }
 
-  if (params.get("tracker_exclude") === "1") {
-    window.localStorage.setItem(excludeKey, "true");
-    log("현재 브라우저 추적 제외");
-    return;
-  }
-
-  if (params.get("tracker_exclude") === "0") {
-    window.localStorage.removeItem(excludeKey);
-    log("현재 브라우저 추적 재개");
-  }
-
-  if (window.localStorage.getItem(excludeKey) === "true") {
-    log("건너뜀: 현재 브라우저가 제외됨");
-    return;
-  }
-
-  if (window.sessionStorage.getItem(sessionKey) === "1") {
-    log("건너뜀: 이 세션에서 이미 전송됨");
+  try {
+    if (params.get("tracker_exclude") === "1") localStorage.setItem(excludeKey, "true");
+    if (params.get("tracker_exclude") === "0") localStorage.removeItem(excludeKey);
+    if (localStorage.getItem(excludeKey) === "true") return;
+  } catch {
     return;
   }
 
   function getVisitorId() {
-    var visitorId = window.localStorage.getItem(storageKey);
-    if (visitorId) return visitorId;
-    visitorId = window.crypto && window.crypto.randomUUID
-      ? window.crypto.randomUUID()
-      : "visitor-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-    window.localStorage.setItem(storageKey, visitorId);
-    return visitorId;
+    let id = localStorage.getItem(storageKey);
+    if (!id) {
+      id = window.crypto?.randomUUID?.() || "visitor-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+      localStorage.setItem(storageKey, id);
+    }
+    return id;
   }
 
-  function makePayload(reason) {
-    return {
-      path: trackedPath,
-      title: "Portfolio",
-      referrer: document.referrer || "",
-      visitorId: getVisitorId(),
-      screen: window.screen ? window.screen.width + "x" + window.screen.height : "",
-      language: navigator.language || "",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-      testId: testId,
-      reason: reason || "페이지 로드",
-      clientVersion: "site-v2"
-    };
+  async function record(eventType, albumId, reason) {
+    try {
+      if (localStorage.getItem(excludeKey) === "true") return;
+      const previous = document.referrer ? new URL(document.referrer) : null;
+      const payload = {
+        eventType,
+        albumId,
+        path: pagePath,
+        title: document.title,
+        referrer: previous ? previous.origin + (previous.origin === location.origin ? previous.pathname : "") : "",
+        visitorId: getVisitorId(),
+        screen: window.screen ? screen.width + "x" + screen.height : "",
+        language: navigator.language || "",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        testId: params.get("tracker_test") || "",
+        reason,
+        clientVersion: "site-v3"
+      };
+      const response = await fetch(endpoint, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const body = await response.json();
+      if (!body.ok) throw new Error("추적 서버가 요청을 거부함");
+      log(body.excluded ? "집계 제외" : "기록 완료", eventType, pagePath, albumId);
+    } catch (error) {
+      log("기록 실패", error.message);
+    }
   }
 
-  function markSent() {
-    window.sessionStorage.setItem(sessionKey, "1");
-  }
-
+  // 같은 문서에서 여러 번 호출해도 한 번만 전송한다. 다른 페이지와 새로고침은 새 조회다.
   function send(reason) {
-    if (window.sessionStorage.getItem(sessionKey) === "1") return Promise.resolve();
-    var payload = makePayload(reason);
-    log("전송 중", payload);
-
-    return window.fetch(endpoint, {
-      method: "POST",
-      mode: "cors",
-      credentials: "omit",
-      keepalive: true,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (response) {
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status);
-      }
-      return response.json().catch(function () { return { ok: true }; });
-    }).then(function (body) {
-      if (!body || body.ok !== true) {
-        throw new Error("추적 서버가 요청을 거부함");
-      }
-      markSent();
-      log("기록 완료", body);
-    }).catch(function (error) {
-      log("기록 실패", error && error.message ? error.message : error);
-    });
+    if (!pageRequest) pageRequest = record("page_view", "", reason || "페이지 로드");
+    return pageRequest;
   }
 
-  function schedule() {
-    window.setTimeout(function () { send("페이지 로드"); }, 400);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  } else {
-    schedule();
-  }
+  document.addEventListener("portfolio:album-select", event => {
+    record("album_select", event.detail, "프로젝트 앨범 선택");
+  });
 
   window.PORTFOLIO_TRACKER = {
-    send: send,
-    getVisitorId: function () { return window.localStorage.getItem(storageKey); },
-    excludeThisBrowser: function () { window.localStorage.setItem(excludeKey, "true"); },
-    includeThisBrowser: function () { window.localStorage.removeItem(excludeKey); }
+    send,
+    getVisitorId: () => localStorage.getItem(storageKey),
+    excludeThisBrowser: () => localStorage.setItem(excludeKey, "true"),
+    includeThisBrowser: () => localStorage.removeItem(excludeKey)
   };
+  send();
 })();
 
 // === Engineering 페이지 — Overview / Deep 모드 토글 ===

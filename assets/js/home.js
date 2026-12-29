@@ -4,9 +4,15 @@
   const panels = document.querySelectorAll('[data-album-panel]');
   const platforms = document.querySelectorAll('[data-platform]');
 
-  function selectProject(key) {
+  function selectProject(key, fromUser = false) {
+    const changed = Array.from(projects).some(button =>
+      button.dataset.project === key && button.getAttribute('aria-pressed') !== 'true'
+    );
     projects.forEach(button => button.setAttribute('aria-pressed', button.dataset.project === key));
     panels.forEach(panel => { panel.hidden = panel.dataset.albumPanel !== key; });
+    if (fromUser && changed) {
+      document.dispatchEvent(new CustomEvent('portfolio:album-select', { detail: key }));
+    }
   }
 
   function showStory() {
@@ -19,14 +25,14 @@
 
   stories.forEach(story => {
     story.addEventListener('toggle', () => {
-      if (story.open) selectProject(story.dataset.story);
+      if (story.open) selectProject(story.dataset.story, true);
     });
   });
   projects.forEach(button => {
-    button.addEventListener('click', () => selectProject(button.dataset.project));
+    button.addEventListener('click', () => selectProject(button.dataset.project, true));
   });
   document.querySelectorAll('[data-jump]').forEach(link => {
-    link.addEventListener('click', () => selectProject(link.dataset.jump));
+    link.addEventListener('click', () => selectProject(link.dataset.jump, true));
   });
   platforms.forEach(button => {
     button.addEventListener('click', () => {

@@ -16,7 +16,6 @@ const ORIGIN_ALLOWLIST = (process.env.ALLOWED_ORIGINS || "https://darkhtk.github
   .split(",")
   .map((value) => value.trim())
   .filter(Boolean);
-const TRACKER_BASE_URL = process.env.TRACKER_BASE_URL || "";
 const DASHBOARD_USER = process.env.DASHBOARD_USER || "admin";
 const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || "";
 const TRUST_PROXY = (process.env.TRUST_PROXY || "true").toLowerCase() === "true";
@@ -25,7 +24,8 @@ const HTTP_PORT = Number(process.env.HTTP_PORT || "3080");
 const ENABLE_HTTP = (process.env.ENABLE_HTTP || "true").toLowerCase() === "true";
 const SSL_KEY_PATH = process.env.SSL_KEY_PATH || "/certs/privkey.pem";
 const SSL_CERT_PATH = process.env.SSL_CERT_PATH || "/certs/fullchain.pem";
-const TRACKER_VERSION = "server-v2";
+const TRACKER_BASE_URL = process.env.TRACKER_BASE_URL || "";
+const TRACKER_VERSION = "server-v3";
 const NO_VISIT_ALERT_HOURS = Number(process.env.NO_VISIT_ALERT_HOURS || "24");
 const ALERT_WEBHOOK_URL = process.env.ALERT_WEBHOOK_URL || "";
 
@@ -256,7 +256,7 @@ function initializeDatabase() {
     CREATE INDEX IF NOT EXISTS idx_excluded_createdAt ON excluded_requests(createdAt DESC);
   `);
 
-  ["rawIp", "forwardedFor", "socketIp", "testId", "reason", "clientVersion"].forEach((column) => {
+  ["rawIp", "forwardedFor", "socketIp", "testId", "reason", "clientVersion", "eventType", "albumId"].forEach((column) => {
     ensureColumn("visits", column, "TEXT");
     ensureColumn("excluded_requests", column, "TEXT");
   });
@@ -267,9 +267,12 @@ function initializeDatabase() {
 }
 
 function insertInto(tableName, entry) {
-  const columns = tableName === "visits"
-    ? ["id", "createdAt", "ip", "rawIp", "forwardedFor", "socketIp", "path", "title", "referrer", "userAgent", "visitorId", "screen", "language", "timezone", "testId", "reason", "clientVersion"]
-    : ["id", "createdAt", "ip", "rawIp", "forwardedFor", "socketIp", "path", "title", "referrer", "userAgent", "visitorId", "screen", "language", "timezone", "testId", "reason", "clientVersion", "excludedBy", "excludedValue"];
+  const columns = [
+    "id", "createdAt", "ip", "rawIp", "forwardedFor", "socketIp", "path", "title", "referrer",
+    "userAgent", "visitorId", "screen", "language", "timezone", "testId", "reason", "clientVersion",
+    "eventType", "albumId"
+  ];
+  if (tableName === "excluded_requests") columns.push("excludedBy", "excludedValue");
   const values = columns.map((column) => sqlValue(entry[column] || ""));
   runSql(`INSERT OR IGNORE INTO ${tableName} (${columns.join(",")}) VALUES (${values.join(",")});`);
 }
@@ -286,10 +289,6 @@ function migrateJsonLinesToSqlite() {
   }
 }
 
-function loadVisits() {
-  return querySql("SELECT * FROM visits ORDER BY datetime(createdAt) DESC, rowid DESC;");
-}
-
 function loadExcludedRequests() {
   return querySql("SELECT * FROM excluded_requests ORDER BY datetime(createdAt) DESC, rowid DESC LIMIT 50;");
 }
@@ -300,7 +299,7 @@ function getVisitStats() {
       COUNT(*) AS visits,
       MAX(createdAt) AS lastVisitAt,
       CAST((julianday('now') - julianday(MAX(createdAt))) * 24 AS REAL) AS hoursSinceLastVisit
-    FROM visits;
+    FROM visits WHERE COALESCE(eventType, '') <> 'album_select';
   `)[0] || {};
   const visits = Number(row.visits || 0);
   const hoursSinceLastVisit = row.hoursSinceLastVisit === null || row.hoursSinceLastVisit === undefined
@@ -557,76 +556,114 @@ async function runEnrichmentWorker() {
   }
 }
 
-async function summarizeVisits(visits) {
-  const pageCounts = new Map();
-  const ipCounts = new Map();
-  const visitorCounts = new Map();
-  const dailyCounts = new Map();
-  const uniqueIps = new Set();
-  const uniqueVisitors = new Set();
-  const ipSet = new Set();
+const ALBUMS = new Map([
+  ["bim", "WatchBIM"],
+  ["godeok", "고덕강일 3단지"],
+  ["erp", "모터 제조 ERP"],
+  ["luna", "Oracluna"]
+]);
 
-  for (const visit of visits) {
-    const normalizedPath = normalizeTrackedPath(visit.path);
-    pageCounts.set(normalizedPath, (pageCounts.get(normalizedPath) || 0) + 1);
-    ipCounts.set(visit.ip, (ipCounts.get(visit.ip) || 0) + 1);
-    visitorCounts.set(visit.visitorId, (visitorCounts.get(visit.visitorId) || 0) + 1);
-    const day = String(visit.createdAt || "").slice(0, 10);
-    if (day) {
-      dailyCounts.set(day, (dailyCounts.get(day) || 0) + 1);
-    }
-    if (visit.ip) uniqueIps.add(visit.ip);
-    if (visit.visitorId) uniqueVisitors.add(visit.visitorId);
-    if (visit.ip) ipSet.add(visit.ip);
+const PAGES = new Map();
+function addPage(slug, name, lang) {
+  PAGES.set("/portfolio/" + slug, { name, lang });
+}
+for (const [slug, name] of Object.entries({
+  "": "홈",
+  "projects/": "프로젝트",
+  "projects/watchbim/": "WatchBIM",
+  "projects/godeok-gangil-3d/": "고덕강일 3단지",
+  "projects/sems-erp/": "모터 제조 ERP",
+  "projects/neostalgia/": "Neostalgia",
+  "projects/dxcenter/": "DXCenter",
+  "projects/vr-robot/": "VR 로봇",
+  "projects/vr-simulators/": "VR 시뮬레이터",
+  "ai-systems/": "AI",
+  "ai-systems/deskrelay/": "DeskRelay",
+  "ai-systems/genworld-ollama/": "GenWorld + Ollama",
+  "ai-systems/ops-cure/": "Ops-Cure",
+  "ai-systems/oracluna-tarot/": "Oracluna",
+  "engineering/": "기술 노트",
+  "about/": "프로필"
+})) {
+  addPage(slug, name, "ko");
+  addPage("en/" + slug, name, "en");
+}
+addPage("print/resume/", "이력서", "ko");
+addPage("print/resume-en/", "이력서", "en");
+addPage("print/ko-portfolio/", "인쇄용 포트폴리오", "ko");
+addPage("print/portfolio/", "인쇄용 포트폴리오", "en");
+
+function trackingFields(payload) {
+  // site-v2 sent the same path for every document. It is not a home page view.
+  if (payload.eventType == null) return { eventType: "legacy", path: "/portfolio", albumId: "" };
+  const path = String(payload.path || "").split(/[?#]/, 1)[0]
+    .replace(/\/index\.html$/, "/").replace(/\/*$/, "/");
+  if (!PAGES.has(path)) throw new Error("Unknown portfolio page");
+  if (payload.eventType === "page_view") return { eventType: "page_view", path, albumId: "" };
+  if (payload.eventType === "album_select" && ALBUMS.has(payload.albumId)
+      && (path === "/portfolio/" || path === "/portfolio/en/")) {
+    return { eventType: "album_select", path, albumId: payload.albumId };
   }
+  throw new Error("Unknown portfolio event");
+}
 
-  const enrichments = {};
-  for (const ip of ipSet) {
-    enrichments[ip] = getCachedEnrichment(ip);
-    if (!enrichments[ip].asn && !enrichments[ip].isp && !enrichments[ip].organization && !enrichments[ip].country && !enrichments[ip].reverseDns) {
-      queueEnrichment(ip);
-    }
+function summarizeVisits() {
+  // Aggregate in SQLite so the dashboard never loads the complete visit history into Node.
+  const totals = querySql(`
+    SELECT COUNT(*) FILTER (WHERE eventType = 'page_view') AS views,
+           COUNT(*) FILTER (WHERE eventType = 'album_select') AS albumSelections,
+           COUNT(*) FILTER (WHERE COALESCE(eventType, '') NOT IN ('page_view', 'album_select')) AS legacyVisits,
+           COUNT(DISTINCT NULLIF(ip, '')) FILTER (WHERE eventType = 'page_view') AS uniqueIps,
+           COUNT(DISTINCT NULLIF(visitorId, '')) FILTER (WHERE eventType = 'page_view') AS uniqueVisitors
+    FROM visits;`)[0];
+  const topPages = querySql(`
+    SELECT path, COUNT(*) AS views FROM visits WHERE eventType = 'page_view'
+    GROUP BY path ORDER BY views DESC, path;`).map(row => ({ ...row, ...PAGES.get(row.path) }));
+  const counts = querySql(`
+    SELECT albumId, COUNT(*) AS selections,
+           COUNT(*) FILTER (WHERE path = '/portfolio/') AS ko,
+           COUNT(*) FILTER (WHERE path = '/portfolio/en/') AS en
+    FROM visits WHERE eventType = 'album_select' GROUP BY albumId;`);
+  const albums = Array.from(ALBUMS, ([albumId, name]) => ({
+    albumId, name, selections: 0, ko: 0, en: 0, ...counts.find(row => row.albumId === albumId)
+  })).sort((a, b) => b.selections - a.selections);
+  const dailySeries = querySql(`
+    WITH RECURSIVE days(day) AS (
+      SELECT date('now', '+9 hours', '-13 days')
+      UNION ALL SELECT date(day, '+1 day') FROM days WHERE day < date('now', '+9 hours')
+    ), activity AS (
+      SELECT date(createdAt, '+9 hours') AS day,
+             COUNT(*) FILTER (WHERE eventType = 'page_view') AS views,
+             COUNT(*) FILTER (WHERE eventType = 'album_select') AS albumSelections
+      FROM visits WHERE createdAt >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '+9 hours', 'start of day', '-13 days', '-9 hours')
+      GROUP BY day
+    )
+    SELECT day AS date, COALESCE(views, 0) AS views, COALESCE(albumSelections, 0) AS albumSelections
+    FROM days LEFT JOIN activity USING (day) ORDER BY day;`);
+
+  const topIps = querySql(`
+    SELECT ip, COUNT(*) AS views FROM visits WHERE eventType = 'page_view' AND ip <> ''
+    GROUP BY ip ORDER BY views DESC LIMIT 20;`);
+  const topVisitors = querySql(`
+    SELECT visitorId, COUNT(*) AS views FROM visits WHERE eventType = 'page_view' AND visitorId <> ''
+    GROUP BY visitorId ORDER BY views DESC LIMIT 20;`);
+  const recent = querySql("SELECT * FROM visits ORDER BY createdAt DESC, rowid DESC LIMIT 50;");
+  const enrichments = new Map();
+  for (const { ip } of [...topIps, ...recent]) {
+    if (!ip || enrichments.has(ip)) continue;
+    const data = getCachedEnrichment(ip);
+    enrichments.set(ip, data);
+    if (!data.asn && !data.isp && !data.organization && !data.country && !data.reverseDns) queueEnrichment(ip);
   }
-
-  const topPages = [...pageCounts.entries()]
-    .map(([pathValue, views]) => ({ path: pathValue, views }))
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 15);
-
-  const topIps = [...ipCounts.entries()]
-    .map(([ip, views]) => ({ ip, views, enrichment: enrichments[ip] || {} }))
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 20);
-
-  const topVisitors = [...visitorCounts.entries()]
-    .map(([visitorId, views]) => ({ visitorId, views }))
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 20);
-
-  const dailySeries = [...dailyCounts.entries()]
-    .map(([date, views]) => ({ date, views }))
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(-14);
-
-  const exclusions = loadExclusions();
-  const excludedRecent = loadExcludedRequests();
-
+  function withNetwork(row) {
+    return { ...row, enrichment: enrichments.get(row.ip) || {} };
+  }
   return {
-    totals: {
-      views: visits.length,
-      uniqueIps: uniqueIps.size,
-      uniqueVisitors: uniqueVisitors.size
-    },
-    topPages,
-    topIps,
-    topVisitors,
-    dailySeries,
-    recent: visits.slice(0, 50).map((visit) => ({
-      ...visit,
-      enrichment: enrichments[visit.ip] || {}
-    })),
-    excludedRecent,
-    exclusions
+    totals, topPages, albums, dailySeries, topVisitors,
+    topIps: topIps.map(withNetwork),
+    recent: recent.map(withNetwork),
+    excludedRecent: loadExcludedRequests(),
+    exclusions: loadExclusions()
   };
 }
 
@@ -650,14 +687,8 @@ function classifyNetwork(enrichment) {
   return { label: "기타", tone: "neutral" };
 }
 
-function normalizeTrackedPath(pathValue) {
-  const value = String(pathValue || "").trim();
-  if (!value) return "/portfolio";
-  return "/portfolio";
-}
-
 function escapeHtml(value) {
-  return String(value || "")
+  return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -665,551 +696,111 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+const dashboardCss = fs.readFileSync(path.join(__dirname, "dashboard.css"), "utf8");
+const koreaTime = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit"
+});
+
 function dashboardTemplate(summary) {
-  const metricCard = (key, label, value) => `
-    <article class="metric-inline" data-metric="${escapeHtml(key)}">
-      <div class="metric-label">${escapeHtml(label)}</div>
-      <div class="metric-value">${escapeHtml(value)}</div>
-    </article>
-  `;
-
+  const fmt = value => value.toLocaleString("ko-KR");
+  const metric = (key, label) => `
+    <div data-metric="${key}"><dt>${label}</dt><dd>${fmt(summary.totals[key])}</dd></div>`;
   const listRows = (items, render, colspan = 3) =>
-    items.length
-      ? items.map(render).join("")
-      : `<tr><td colspan="${colspan}" class="empty-cell">아직 데이터가 없습니다.</td></tr>`;
+    items.length ? items.map(render).join("") :
+      `<tr><td colspan="${colspan}" class="empty-cell">아직 기록이 없습니다.</td></tr>`;
+  function time(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "-" : koreaTime.format(date);
+  }
+  function describe(item) {
+    const page = PAGES.get(item.path);
+    if (!page || !["album_select", "page_view"].includes(item.eventType)) return "이전 방문 기록";
+    const label = item.eventType === "album_select" ? "앨범 선택 · " + ALBUMS.get(item.albumId) : "조회 · " + page.name;
+    return `<span class="lang">${page.lang.toUpperCase()}</span> ${escapeHtml(label)}`;
+  }
 
-  const maxDailyViews = Math.max(...summary.dailySeries.map((item) => item.views), 1);
-  const dailyPoints = summary.dailySeries.map((item, index) => {
-    const x = 48 + (index * 96);
-    const y = 220 - Math.round((item.views / maxDailyViews) * 176);
-    return { item, x, y };
-  });
-  const chartWidth = Math.max(720, dailyPoints.length > 1 ? ((dailyPoints.length - 1) * 96) + 96 : 720);
-  const chartPath = dailyPoints.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
-  const dailyLineChart = summary.dailySeries.length
-    ? `
-        <div class="daily-chart-scroll">
-          <div class="daily-chart-stage" style="width:${chartWidth}px">
-            <div class="daily-chart-grid"><span></span><span></span><span></span><span></span></div>
-            <svg class="daily-chart-svg" viewBox="0 0 ${chartWidth} 248" preserveAspectRatio="none" aria-hidden="true">
-              <path class="daily-chart-area" d="${chartPath} L ${dailyPoints[dailyPoints.length - 1].x} 220 L 48 220 Z"></path>
-              <path class="daily-chart-line" d="${chartPath}"></path>
-              ${dailyPoints.map((point) => `<circle class="daily-chart-dot" cx="${point.x}" cy="${point.y}" r="5"></circle>`).join("")}
-            </svg>
-            <div class="daily-chart-points">
-              ${dailyPoints.map((point) => `
-                <div class="daily-point" style="left:${point.x}px; top:${point.y}px;">
-                  <div class="daily-point-value">${escapeHtml(point.item.views)}</div>
-                  <div class="daily-point-label">${escapeHtml(point.item.date.slice(5))}</div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-      `
-    : '<div class="empty-cell">아직 일별 방문 기록이 없습니다.</div>';
+  const peak = Math.max(1, ...summary.dailySeries.flatMap(day => [day.views, day.albumSelections]));
+  const bar = value => `<i style="height:${value / peak * 100}%">${value ? `<b>${fmt(value)}</b>` : ""}</i>`;
+  const graph = summary.dailySeries.map(({date, views, albumSelections}) => {
+    const hint = `${date} · 조회 ${fmt(views)}회 · 앨범 선택 ${fmt(albumSelections)}회`;
+    return `<li><button type="button" aria-label="${hint}" aria-pressed="false">
+      <span class="bars" aria-hidden="true">${bar(views)}${bar(albumSelections)}</span>
+      <time datetime="${date}">${date.slice(5).replace("-", "/")}</time>
+    </button></li>`;
+  }).join("");
+  const albumRows = summary.albums.map(({albumId, name, ko, en, selections}) => `
+    <li data-album="${albumId}">
+      <div class="album-title"><strong>${name}</strong><b>${fmt(selections)}회</b></div>
+      <div class="album-detail">
+        <span class="meter"><i style="width:${100 * selections / (summary.totals.albumSelections || 1)}%"></i></span>
+        <span>KO ${fmt(ko)} <span class="divider">/</span> EN ${fmt(en)}</span>
+      </div>
+    </li>`).join("");
 
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>포트폴리오 방문 추적</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --line: #d8e2ef;
-      --text: #162033;
-      --muted: #5a6880;
-      --accent: #1f63a9;
-      --danger: #b42318;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .shell {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 32px 20px 48px;
-    }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    h1 {
-      margin: 12px 0 0;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.08;
-    }
-    .sub {
-      max-width: 860px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 14px 0 0;
-    }
-    .hint {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: 0 18px 42px rgba(25, 96, 163, 0.06);
-    }
-    .metric-stack {
-      display: grid;
-      gap: 16px;
-      align-content: start;
-    }
-    .metric-inline {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 4px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .metric-inline:last-child {
-      border-bottom: 0;
-    }
-    .metric-label {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .metric-value {
-      margin-top: 0;
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1;
-      text-align: right;
-    }
-    .panel-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .panel {
-      padding: 22px 24px;
-    }
-    .panel h2 {
-      margin: 0 0 16px;
-      font-size: 22px;
-      line-height: 1.2;
-    }
-    .panel h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-    }
-    .log-details {
-      padding: 0;
-    }
-    .panel-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 22px 24px;
-      cursor: pointer;
-      list-style: none;
-    }
-    .panel-summary::-webkit-details-marker {
-      display: none;
-    }
-    .summary-title {
-      display: block;
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .summary-subtitle {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .summary-chevron::after {
-      content: "펼치기";
-      display: inline-flex;
-      align-items: center;
-      min-width: 64px;
-      justify-content: center;
-      border-radius: 999px;
-      background: #e8eef7;
-      color: var(--text);
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    details[open] .summary-chevron::after {
-      content: "접기";
-    }
-    .details-body {
-      padding: 0 24px 22px;
-    }
-    .span-6 { grid-column: span 6; }
-    .span-12 { grid-column: span 12; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th, td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      text-align: left;
-    }
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      word-break: break-all;
-    }
-    .empty-cell {
-      color: var(--muted);
-      text-align: center;
-      padding: 20px;
-    }
-    .footer {
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    .actions {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .field {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font: inherit;
-      color: var(--text);
-      background: #fff;
-    }
-    .button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-    }
-    .button.secondary {
-      background: #e8eef7;
-      color: var(--text);
-    }
-    .button.danger {
-      background: var(--danger);
-      color: #fff;
-    }
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: #eef3f8;
-      color: var(--text);
-      font-size: 13px;
-      margin: 0 8px 8px 0;
-    }
-    .inline-button {
-      border: 0;
-      background: transparent;
-      color: var(--danger);
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .toolbar.tight {
-      margin-top: 0;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .tab-button {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 14px;
-      background: #fff;
-      color: var(--muted);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-    .tab-panel.active.tab-panel-grid {
-      display: grid;
-    }
-    .daily-summary-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: 16px;
-      align-items: stretch;
-    }
-    .daily-chart-panel {
-      min-width: 0;
-    }
-    .daily-chart-scroll {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding-bottom: 6px;
-    }
-    .daily-chart-stage {
-      position: relative;
-      min-height: 248px;
-      padding: 12px 24px 0;
-    }
-    .daily-chart-grid {
-      position: absolute;
-      inset: 24px 24px 28px 24px;
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
-      pointer-events: none;
-    }
-    .daily-chart-grid span {
-      border-top: 1px dashed #d8e2ef;
-    }
-    .daily-chart-svg {
-      display: block;
-      width: 100%;
-      height: 248px;
-      overflow: visible;
-    }
-    .daily-chart-line {
-      fill: none;
-      stroke: #1f63a9;
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .daily-chart-area {
-      fill: rgba(31, 99, 169, 0.12);
-    }
-    .daily-chart-dot {
-      fill: #1f63a9;
-      stroke: #fff;
-      stroke-width: 2;
-    }
-    .daily-chart-points {
-      position: absolute;
-      inset: 0 24px 0 24px;
-      pointer-events: none;
-    }
-    .daily-point {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      text-align: center;
-    }
-    .daily-point-value {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 208px;
-      min-width: 24px;
-    }
-    .daily-point-label {
-      position: absolute;
-      top: 192px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-    }
-    .analysis-panel {
-      height: 960px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .analysis-content {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .analysis-content > .tab-panel.active {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .network-cell {
-      min-width: 220px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .badge.isp { background: #e7f0ff; color: #1f63a9; }
-    .badge.cloud { background: #eef3ff; color: #4b53c0; }
-    .badge.company { background: #edf8f0; color: #237a46; }
-    .badge.org { background: #fff3e5; color: #9a5b00; }
-    .badge.neutral { background: #eef2f6; color: #51607a; }
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      background: #eef3f8;
-      color: var(--muted);
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .alert {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #fff7ed;
-      color: #9a5b00;
-      font-size: 13px;
-      line-height: 1.6;
-      border: 1px solid #f3d6b3;
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-    }
-    @media (max-width: 900px) {
-      .span-6, .span-12 { grid-column: span 12; }
-      .shell { padding: 24px 14px 40px; }
-      .panel { border-radius: 16px; padding: 18px; }
-      .daily-summary-layout { grid-template-columns: 1fr; }
-      .analysis-panel { height: 720px; }
-    }
-  </style>
+  <title>방문 통계 | 홍대기 포트폴리오</title>
+  <style>${dashboardCss}</style>
 </head>
 <body>
-  <main class="shell">
-    <section class="topbar">
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><i aria-hidden="true"></i>홍대기 <span>Portfolio</span></div>
+      <a href="https://darkhtk.github.io/portfolio/" target="_blank" rel="noreferrer">포트폴리오 열기 ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="heading">
+      <h1>방문 통계</h1>
+      <div class="toolbar"><time>${time(Date.now())} KST</time><button class="button secondary" type="button" onclick="refreshStats()">새로고침</button></div>
+    </section>
+    <dl class="metrics" aria-label="페이지별 집계 시작 이후 누적">
+      ${metric("views", "페이지 조회")}
+      ${metric("albumSelections", "앨범 선택")}
+      ${metric("uniqueVisitors", "고유 방문자 ID")}
+      ${metric("uniqueIps", "고유 IP")}
+    </dl>
+    <section class="activity">
       <div>
-        <div class="eyebrow">포트폴리오 방문 추적</div>
-        <h1>Tracker</h1>
-        <p class="sub">포트폴리오 사이트의 페이지 조회를 기록하고 공개 IP, reverse DNS, ASN/ISP, 위치, 제외 이력, 최근 제외 요청을 함께 보여줍니다. 실제 방문으로 보이는 흐름과 스캐너, 봇, 수동 제외 트래픽을 구분하는 용도입니다.</p>
-      </div>
-      <div class="hint">추적 서버: ${escapeHtml(TRACKER_BASE_URL || "설정되지 않음")}</div>
-    </section>
-
-    <section class="panel-grid">
-      <article class="panel span-12">
-        <h2>일별 조회수</h2>
-        <div class="daily-summary-layout">
-          <div class="daily-chart-panel">${dailyLineChart}</div>
-          <div class="metric-stack">
-            ${metricCard("views", "전체 조회수", summary.totals.views)}
-            ${metricCard("uniqueIps", "고유 공개 IP", summary.totals.uniqueIps)}
-            ${metricCard("uniqueVisitors", "고유 방문자 ID", summary.totals.uniqueVisitors)}
-          </div>
+        <div class="panel-head">
+          <h2>최근 14일</h2>
+          <div class="legend"><span>페이지 조회</span><span>앨범 선택</span></div>
         </div>
-      </article>
+        <ol class="chart${peak >= 100 ? " dense" : ""}">${graph}</ol>
+        <output id="day-summary" aria-live="polite"></output>
+      </div>
+      <div>
+        <div class="panel-head"><h2>프로젝트 앨범</h2><span class="muted">누적 선택</span></div>
+        <ol class="albums">${albumRows}</ol>
+      </div>
     </section>
 
     <section class="panel-grid">
-      <article class="panel span-12 analysis-panel">
+      <article class="panel analysis-panel">
         <div class="panel-head">
           <h2>방문 분석</h2>
+          <span class="muted" title="페이지와 앨범 집계에서 제외한 예전 기록">이전 방문 기록 ${fmt(summary.totals.legacyVisits)}건</span>
         </div>
-        <div class="tabs" role="tablist" aria-label="방문 분석 탭">
-          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab-group="overview" data-tab-target="top-pages">상위 페이지</button>
-          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="overview" data-tab-target="top-ips">상위 공개 IP</button>
-          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="overview" data-tab-target="recent-visits">최근 방문</button>
+        <div class="tabs" role="tablist" aria-label="방문 분석">
+          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab-group="overview" data-tab-target="top-pages">페이지별 조회</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="overview" data-tab-target="recent-visits">최근 활동</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="overview" data-tab-target="top-ips">공개 IP</button>
         </div>
         <div class="analysis-content">
           <div class="tab-panel active" data-tab-group-panel="overview" data-tab-panel="top-pages">
-            <table>
-              <thead><tr><th>페이지</th><th>조회수</th></tr></thead>
+            <table class="pages">
+              <thead><tr><th>페이지</th><th>언어</th><th>조회수</th></tr></thead>
               <tbody>
-                ${listRows(summary.topPages, (item) => `
+                ${listRows(summary.topPages, item => `
                   <tr>
-                    <td class="mono">${escapeHtml(item.path)}</td>
-                    <td>${escapeHtml(item.views)}</td>
-                  </tr>
-                `, 2)}
+                    <td><strong>${escapeHtml(item.name || item.path)}</strong><span class="path">${escapeHtml(item.path)}</span></td>
+                    <td><span class="lang">${escapeHtml(item.lang?.toUpperCase() || "-")}</span></td>
+                    <td>${fmt(item.views)}</td>
+                  </tr>`)}
               </tbody>
             </table>
           </div>
@@ -1253,15 +844,15 @@ function dashboardTemplate(summary) {
 
           <div class="tab-panel" data-tab-group-panel="overview" data-tab-panel="recent-visits">
             <table>
-              <thead><tr><th>시간</th><th>페이지</th><th>IP</th><th>네트워크</th></tr></thead>
+              <thead><tr><th>시간 (KST)</th><th>활동</th><th>IP</th><th>네트워크</th></tr></thead>
               <tbody>
                 ${listRows(summary.recent, (item) => `
                   ${(() => {
                     const badge = classifyNetwork(item.enrichment || {});
                     return `
                   <tr>
-                    <td>${escapeHtml(item.createdAt)}</td>
-                    <td class="mono">${escapeHtml(item.path)}</td>
+                    <td>${time(item.createdAt)}</td>
+                    <td>${describe(item)}</td>
                     <td class="mono">${escapeHtml(item.enrichment.normalizedIp || item.ip)}</td>
                     <td class="network-cell">
                       <div class="badge ${escapeHtml(badge.tone)}">${escapeHtml(badge.label)}</div>
@@ -1282,10 +873,10 @@ function dashboardTemplate(summary) {
     <section class="panel-grid">
       <article class="panel span-12">
         <div class="panel-head">
-          <h2>기타 정보</h2>
+          <h2>방문자 관리</h2>
         </div>
-        <div class="tabs" role="tablist" aria-label="기타 정보 탭">
-          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab-group="details" data-tab-target="top-visitors">상위 방문자 ID</button>
+        <div class="tabs" role="tablist" aria-label="방문자 관리 탭">
+          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab-group="details" data-tab-target="top-visitors">방문자 ID</button>
           <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="details" data-tab-target="excluded-ips">제외된 IP</button>
           <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="details" data-tab-target="excluded-visitors">제외된 방문자 ID</button>
           <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab-group="details" data-tab-target="raw-ip-log">원본 IP 로그</button>
@@ -1313,7 +904,7 @@ function dashboardTemplate(summary) {
               ? summary.exclusions.excludedIps.map((ip) => `
                   <span class="pill mono">
                     ${escapeHtml(ip)}
-                    <button class="inline-button" type="button" onclick="removeExcludedIp('${escapeHtml(ip)}')">삭제</button>
+                    <button class="inline-button" type="button" data-value="${escapeHtml(ip)}" onclick="removeExcludedIp(this.dataset.value)">삭제</button>
                   </span>
                 `).join("")
               : '<div class="empty-cell">제외된 IP가 없습니다.</div>'}
@@ -1326,7 +917,7 @@ function dashboardTemplate(summary) {
               ? summary.exclusions.excludedVisitorIds.map((visitorId) => `
                   <span class="pill mono">
                     ${escapeHtml(visitorId)}
-                    <button class="inline-button" type="button" onclick="removeExcludedVisitor('${escapeHtml(visitorId)}')">삭제</button>
+                    <button class="inline-button" type="button" data-value="${escapeHtml(visitorId)}" onclick="removeExcludedVisitor(this.dataset.value)">삭제</button>
                   </span>
                 `).join("")
               : '<div class="empty-cell">제외된 방문자 ID가 없습니다.</div>'}
@@ -1339,7 +930,7 @@ function dashboardTemplate(summary) {
             <tbody>
               ${listRows(summary.recent, (item) => `
                 <tr>
-                  <td>${escapeHtml(item.createdAt)}</td>
+                  <td>${time(item.createdAt)}</td>
                   <td class="mono">${escapeHtml(item.path)}</td>
                   <td class="mono">${escapeHtml(item.rawIp || item.ip || "-")}</td>
                   <td class="mono">${escapeHtml(item.forwardedFor || "-")}</td>
@@ -1360,7 +951,7 @@ function dashboardTemplate(summary) {
             <tbody>
               ${listRows(summary.excludedRecent || [], (item) => `
                 <tr>
-                  <td>${escapeHtml(item.createdAt)}</td>
+                  <td>${time(item.createdAt)}</td>
                   <td class="mono">${escapeHtml(item.path || "-")}</td>
                   <td>${escapeHtml(item.excludedBy || "-")}</td>
                   <td class="mono">${escapeHtml(item.excludedValue || "-")}</td>
@@ -1375,6 +966,7 @@ function dashboardTemplate(summary) {
         </div>
 
         <div class="tab-panel" data-tab-group-panel="details" data-tab-panel="settings">
+          ${TRACKER_BASE_URL ? `<p class="footer">추적 서버 · ${escapeHtml(TRACKER_BASE_URL)}</p>` : ""}
           <div class="actions">
             <div class="stack">
               <h3>현재 공개 IP 제외</h3>
@@ -1386,7 +978,7 @@ function dashboardTemplate(summary) {
             </div>
             <div class="stack">
               <h3>제외 IP 추가</h3>
-              <input id="ip-input" class="field" type="text" placeholder="예: 221.146.72.221">
+              <input id="ip-input" class="field" type="text" placeholder="예: 192.0.2.1">
               <button class="button" type="button" onclick="addExcludedIp()">IP 추가</button>
             </div>
             <div class="stack">
@@ -1397,7 +989,7 @@ function dashboardTemplate(summary) {
             </div>
             <div class="stack">
               <h3>기록 초기화</h3>
-              <p class="muted">버튼을 누르면 방문 기록과 제외 요청 로그를 즉시 비웁니다. 제외 IP와 제외 방문자 ID 설정은 유지됩니다.</p>
+              <p class="muted">조회, 앨범 선택, 이전 기록과 제외 요청 로그가 삭제됩니다. 제외 설정은 유지됩니다.</p>
               <button class="button danger" type="button" onclick="resetRecords()">기록 초기화</button>
             </div>
           </div>
@@ -1420,24 +1012,6 @@ function dashboardTemplate(summary) {
 
     async function refreshStats() {
       location.reload();
-    }
-
-    async function refreshMetricTotals() {
-      try {
-        const summary = await request('/api/stats');
-        const totals = (summary && summary.totals) || {};
-        const metricMap = {
-          views: totals.views,
-          uniqueIps: totals.uniqueIps,
-          uniqueVisitors: totals.uniqueVisitors
-        };
-
-        Object.keys(metricMap).forEach(function(key) {
-          const card = document.querySelector('[data-metric="' + key + '"] .metric-value');
-          if (!card) return;
-          card.textContent = metricMap[key] == null ? '-' : String(metricMap[key]);
-        });
-      } catch (error) {}
     }
 
     async function excludeCurrentIp() {
@@ -1485,6 +1059,7 @@ function dashboardTemplate(summary) {
     }
 
     async function resetRecords() {
+      if (!confirm("방문 기록과 앨범 선택, 제외 요청 로그를 모두 삭제할까요? 되돌릴 수 없습니다.")) return;
       const payload = await request('/api/records/reset', {
         method: 'POST'
       });
@@ -1494,6 +1069,7 @@ function dashboardTemplate(summary) {
     }
 
     async function clearExcludedRequestLog() {
+      if (!confirm("제외 요청 로그를 삭제할까요?")) return;
       const payload = await request('/api/excluded-requests', {
         method: 'DELETE'
       });
@@ -1527,8 +1103,17 @@ function dashboardTemplate(summary) {
       });
     }
 
+    const days = document.querySelectorAll(".chart button");
+    function showDay(button) {
+      days.forEach(day => day.setAttribute("aria-pressed", day === button));
+      document.getElementById("day-summary").textContent = button.getAttribute("aria-label");
+    }
+    days.forEach(button => button.addEventListener("click", () => showDay(button)));
+    showDay(days[days.length - 1]);
     setupTabs();
-    setInterval(refreshMetricTotals, 60 * 60 * 1000);
+    setInterval(function() {
+      if (!document.hidden && !document.querySelector(".field:focus, .field:not(:placeholder-shown)")) refreshStats();
+    }, 60 * 60 * 1000);
   </script>
 </body>
 </html>`;
@@ -1591,7 +1176,7 @@ function makeVisit(req, payload) {
     rawIp,
     forwardedFor,
     socketIp,
-    path: normalizeTrackedPath(payload.path),
+    ...trackingFields(payload),
     title: payload.title || "Portfolio",
     referrer: payload.referrer || "",
     userAgent: req.headers["user-agent"] || "",
@@ -1781,13 +1366,13 @@ async function requestHandler(req, res) {
 
   if (pathname === "/api/stats") {
     if (!requireAuth(req, res)) return;
-    json(res, 200, await summarizeVisits(loadVisits()));
+    json(res, 200, summarizeVisits());
     return;
   }
 
   if (pathname === "/" || pathname === "/dashboard") {
     if (!requireAuth(req, res)) return;
-    html(res, 200, dashboardTemplate(await summarizeVisits(loadVisits())));
+    html(res, 200, dashboardTemplate(summarizeVisits()));
     return;
   }
 
@@ -1809,6 +1394,10 @@ function startServers() {
   }
 }
 
-initializeDatabase();
-startServers();
+if (require.main === module) {
+  initializeDatabase();
+  startServers();
+}
+
+module.exports = { initializeDatabase, requestHandler };
 
