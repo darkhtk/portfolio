@@ -1,111 +1,88 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>GenWorld + Ollama · Case Study | Daeki Hong</title>
-<meta name="description" content="A Phaser 3 RPG ported to Unity 2D C# with local Ollama dialogue and a rule-based fallback graph."/>
-<meta property="og:title" content="GenWorld + Ollama · Case Study"/>
-<meta property="og:description" content="NPC dialogue that switches between local Ollama and a rule-based graph."/>
+<title>GenWorld + Ollama: NPC dialogue in Unity | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/ai-systems/genworld-ollama/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/ai-systems/genworld-ollama/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/ai-systems/genworld-ollama/"/>
+<meta name="description" content="I ported a Phaser 3 RPG to Unity 2D and used Ollama to generate dialogue locally. NPCs can still respond when the model is offline."/>
+<meta property="og:title" content="GenWorld + Ollama: NPC dialogue in Unity"/>
+<meta property="og:description" content="I gave each NPC its own memory, mood, and skills. If the local model times out, the game uses the NPC's mood to choose a scripted reply."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/genworld-world.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/ai-systems/genworld-ollama/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="GenWorld + Ollama · Case Study"/>
-<meta name="twitter:description" content="NPC dialogue that switches between local Ollama and a rule-based graph."/>
+<meta name="twitter:title" content="GenWorld + Ollama: NPC dialogue in Unity"/>
+<meta name="twitter:description" content="I gave each NPC its own memory, mood, and skills. If the local model times out, the game uses the NPC's mood to choose a scripted reply."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/genworld-world.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../" class="nav-link is-active">ai</a>
-        <a href="../deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link" aria-current="location">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../ai-systems/genworld-ollama/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../ai-systems/genworld-ollama/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../ai-systems/genworld-ollama/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/" aria-current="location">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// ai-systems · local llm · r&amp;d</div>
-          <h1 class="display-hero text-text-primary">GenWorld + Ollama.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">local-llm NPC perception / dialogue / world generation</p>
+          <div class="kicker kicker-cyan">Game development · R&amp;D</div>
+          <h1 class="display-hero">GenWorld + Ollama</h1>
+          <p class="project-tools">Unity 2D · C# · Ollama</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            I ported a Phaser 3 TypeScript RPG to Unity 2D C# and added local Ollama dialogue. When the LLM does not respond, the same NPC switches to a rule-based dialogue graph and the game continues.
+            I ported a Phaser 3 RPG from TypeScript to C# in Unity 2D. For NPC dialogue, I ran a local language model (LLM) with Ollama. I also wrote dialogue branches so players could keep talking to the same character if the model stopped responding.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#cognition" class="btn-cyan">NPC cognition <span aria-hidden="true">↓</span></a>
-            <a href="../" class="btn-ghost">AI Systems <span aria-hidden="true">↗</span></a>
+            <a href="#cognition" class="btn-cyan">How NPCs respond <span aria-hidden="true">↓</span></a>
+            <a href="../" class="btn-ghost">AI projects <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>ollama · local llm</span>
-            <span class="dot"></span><span>unity 2d c#</span>
-            <span class="dot"></span><span>phaser 3 ts → unity port</span>
-            <span class="dot"></span><span>offline mode</span>
-            <span class="dot"></span><span>rule-based fallback</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>WORLD</span><span class="text-text-muted">GENWORLD</span></div>
-            <div class="media-frame frame-contain aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/genworld-world.png" alt="GenWorld game world"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Gameplay</span><span class="text-text-muted">GenWorld</span></div>
+            <div class="media-frame frame-contain aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/genworld-world.png" alt="GenWorld forest map with the player and nearby NPCs in view and a minimap in the upper right"/></div>
           </div>
         </div>
       </div>
@@ -114,51 +91,51 @@
     <!-- CH.01 COGNITION -->
     <section id="cognition" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.01 ]</span>
-        <span class="kicker text-text-secondary">NPC COGNITION</span>
+        <span class="tag">01</span>
+        <span class="kicker text-text-secondary">NPC dialogue</span>
         <span class="line"></span>
-        <span class="tail">memory · mood · dialogue · skills</span>
+        <span class="tail">Memory, mood, and skills</span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12 mb-12">
         <div class="lg:col-span-5">
-          <div class="kicker mb-4">// npc cognition</div>
-          <h2 class="display-section text-text-primary">Memory, mood, and skills<br/>are stored per NPC.</h2>
+          <div class="kicker mb-4">Character state</div>
+          <h2 class="display-section text-text-primary">Why the same question<br/>can get different answers</h2>
         </div>
         <div class="lg:col-span-7 lg:pt-2">
-          <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">Each NPC stores memory, mood, and skill values. Those values change the response, and the rule-based dialogue graph takes over when the LLM is unavailable.</p>
+          <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">Ask the hunter about the area and you get a warning about the nearby woods. To give each character a point of view, I keep a separate record of what they remember, how they feel, and what they can do.</p>
         </div>
       </div>
 
       <div class="grid gap-6 md:grid-cols-3">
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>NPC_01</span><span class="text-text-muted">DIALOGUE</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-dialogue.png" alt="GenWorld dialogue"/></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span>01</span><span class="text-text-muted">Conversation</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-dialogue.png" alt="The player asks a hunter about the area, with three possible replies below the conversation"/></div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker kicker-cyan mb-2">// dialogue</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Dialogue</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The prompt includes the NPC state. When Ollama does not respond, the game uses a pre-defined dialogue graph.</p>
+            <div class="kicker kicker-cyan mb-2">Ollama</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">What goes into the prompt</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I send the player's question to the local model along with the NPC's memories and current state. The model uses both to write the next line.</p>
           </div>
         </article>
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>NPC_02</span><span class="text-text-muted">MOOD</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-npc-mood.png" alt="GenWorld NPC mood"/></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span>02</span><span class="text-text-muted">Mood</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-npc-mood.png" alt="A status panel over the conversation shows the traveling merchant's mood and a row of hearts"/></div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker kicker-cyan mb-2">// mood</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Mood</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Per-NPC mood state. Directly shapes response tone, priority, and how likely the NPC is to refuse a request.</p>
+            <div class="kicker kicker-cyan mb-2">Response rules</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">When an NPC says no</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Mood affects how an NPC speaks, which replies take priority, and how likely the character is to turn down a request.</p>
           </div>
         </article>
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>NPC_03</span><span class="text-text-muted">SKILLS</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-skills.png" alt="GenWorld skills"/></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span>03</span><span class="text-text-muted">Skills</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/genworld-skills.png" alt="Three columns of skills with point costs and buttons to learn or equip each one"/></div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker kicker-cyan mb-2">// skills</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Skills</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The set of actions an NPC can perform. The layer that turns dialogue outcomes into game-state changes.</p>
+            <div class="kicker kicker-cyan mb-2">Game mechanics</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">What an NPC can do</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I defined the actions available to each NPC as skills. The outcome of a conversation can trigger one of those actions and change the game state.</p>
           </div>
         </article>
       </div>
@@ -166,28 +143,28 @@
 
     <!-- CH.02 FALLBACK -->
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.02 ]</span>
-          <span class="kicker text-text-secondary">LLM TIMEOUT · OFFLINE</span>
+          <span class="tag">02</span>
+          <span class="kicker text-text-secondary">Timeouts and offline play</span>
           <span class="line"></span>
         </div>
 
-        <div class="card ticks p-6 sm:p-10 lg:p-12">
-          <span class="tr"></span><span class="bl"></span>
+        <div class="card p-6 sm:p-10 lg:p-12">
+
           <div class="grid gap-10 lg:grid-cols-12">
             <div class="lg:col-span-5">
-              <div class="kicker kicker-cyan mb-4">// fallback</div>
-              <h2 class="display-section text-text-primary">If the LLM does not respond,<br/>the game uses rule-based dialogue.</h2>
+              <div class="kicker kicker-cyan mb-4">Scripted dialogue</div>
+              <h2 class="display-section text-text-primary">Keeping a conversation going<br/>when the model times out</h2>
             </div>
             <div class="lg:col-span-7 space-y-4 text-text-secondary text-[14px] leading-[1.85]">
-              <p>On a response timeout, server failure, or offline mode, the game uses a pre-defined dialogue graph and static responses selected from the NPC's mood value.</p>
-              <p>When Ollama is available, the NPC uses generated dialogue. When it is unavailable, the same NPC switches to the rule-based graph.</p>
-              <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 font-mono text-[11px] uppercase tracking-widest">
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">primary path</div><div class="text-accent-cyan mt-1">ollama local</div></div>
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">fallback path</div><div class="text-accent-amber mt-1">dialogue graph</div></div>
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">offline mode</div><div class="text-success-green mt-1">supported</div></div>
+              <p>If Ollama stops running or a reply takes too long, the game switches to a dialogue graph. I wrote the lines in advance and linked them to the player's choices.</p>
+              <p>The NPC's mood still determines which reply the player sees. In offline mode, the game uses these rules from the first line.</p>
+              <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 text-[13px] uppercase">
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">Default</div><div class="text-accent-cyan mt-1">Local Ollama</div></div>
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">On timeout</div><div class="text-accent-amber mt-1">Dialogue graph</div></div>
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">Offline play</div><div class="text-success-green mt-1">Supported</div></div>
               </div>
             </div>
           </div>
@@ -198,38 +175,38 @@
     <!-- CH.03 SHOTS -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ SHOTS ]</span>
-        <span class="kicker text-accent-cyan">WORLD + OBJECTS</span>
+        <span class="tag">Gameplay</span>
+        <span class="kicker text-accent-cyan">The world and its characters</span>
         <span class="line"></span>
       </div>
       <div class="h-scroll">
         <figure class="w-80 sm:w-96">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>S_01</span><span class="text-text-muted">WORLD</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-world.png" alt="GenWorld world"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>01</span><span class="text-text-muted">World</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-world.png" alt="The player among trees and NPCs, with skill shortcuts at the bottom of the screen"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">unity 2d · world</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">The forest map after the move to Unity 2D</figcaption>
         </figure>
         <figure class="w-80 sm:w-96">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>S_02</span><span class="text-text-muted">DIALOGUE</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-dialogue.png" alt="dialogue"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>02</span><span class="text-text-muted">Dialogue</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-dialogue.png" alt="Conversation with the hunter showing preset replies and a field for typing a question"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">ollama-backed dialogue</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">The hunter describing the nearby woods</figcaption>
         </figure>
         <figure class="w-80 sm:w-96">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>S_03</span><span class="text-text-muted">NPC MOOD</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-npc-mood.png" alt="npc mood"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>03</span><span class="text-text-muted">Mood</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-npc-mood.png" alt="The traveling merchant's mood reads Neutral during a conversation"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mood state</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Checking the merchant's mood mid-conversation</figcaption>
         </figure>
         <figure class="w-80 sm:w-96">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>S_04</span><span class="text-text-muted">SKILLS</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-skills.png" alt="skills"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>04</span><span class="text-text-muted">Skills</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/genworld-skills.png" alt="Skill icons, descriptions, and buttons labeled Learn and Equip"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">skill layer</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Learning and equipping skills</figcaption>
         </figure>
       </div>
     </section>
@@ -238,32 +215,29 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary">Related work.</h2>
+          <div class="kicker kicker-cyan mb-4">AI development</div>
+          <h2 class="display-section text-text-primary">Related projects</h2>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="../deskrelay/" class="btn-cyan">DeskRelay <span aria-hidden="true">→</span></a>
           <a href="../ops-cure/" class="btn-ghost">Ops-Cure <span aria-hidden="true">↗</span></a>
-          <a href="../oracluna-tarot/" class="btn-ghost">Oracluna Tarot <span aria-hidden="true">↗</span></a>
-          <a href="../" class="btn-ghost">AI Systems <span aria-hidden="true">↗</span></a>
+          <a href="../oracluna-tarot/" class="btn-ghost">Oracluna <span aria-hidden="true">↗</span></a>
+          <a href="../" class="btn-ghost">All AI projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../" class="hover:text-accent-cyan">ai</a>
-        <a href="../deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../ai-systems/genworld-ollama/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">genworld + ollama · local llm r&amp;d · © 2026</div>
     </div>
   </footer>
 

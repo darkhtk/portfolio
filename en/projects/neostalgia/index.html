@@ -1,106 +1,90 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Neostalgia · Case Study | Daeki Hong</title>
-<meta name="description" content="For Neostalgia, I turned Whisper interviews and GPT stories into Skybox and Meshy assets, placed them in Unity XR, and supported the live exhibition. BIFAN selection and MSIT citation."/>
-<meta property="og:title" content="Neostalgia · Case Study"/>
-<meta property="og:description" content="Whisper interviews, GPT stories, and Skybox/Meshy assets placed in the Unity XR exhibition Neostalgia."/>
+<title>Neostalgia · An XR exhibition built from visitors’ memories | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/neostalgia/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/neostalgia/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/neostalgia/"/>
+<meta name="description" content="I built XR scenes from visitor interviews and helped run Neostalgia, a BIFAN XR selection that received a ministerial citation from Korea’s Ministry of Science and ICT."/>
+<meta property="og:title" content="Neostalgia · An XR exhibition built from visitors’ memories"/>
+<meta property="og:description" content="Visitors described a place they remembered, then explored a Unity XR scene based on their story. I built the exhibition dashboard and helped run the show."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/neostalgia_skybox.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/neostalgia/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Neostalgia · Case Study"/>
-<meta name="twitter:description" content="Whisper interviews, GPT stories, and Skybox/Meshy assets placed in the Unity XR exhibition Neostalgia."/>
+<meta name="twitter:title" content="Neostalgia · An XR exhibition built from visitors’ memories"/>
+<meta name="twitter:description" content="Visitors described a place they remembered, then explored a Unity XR scene based on their story. I built the exhibition dashboard and helped run the show."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/neostalgia_skybox.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../projects/neostalgia/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <a href="./" class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</a>
-        </div>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../projects/neostalgia/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../projects/neostalgia/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <a href="./" class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/" aria-current="location">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// industrial · xr · ai pipeline · awarded</div>
-          <h1 class="display-hero text-text-primary kr-balance">Neostalgia.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">visitor interview → ai content → live exhibition</p>
+          <div class="kicker kicker-cyan">XR · Interactive installation</div>
+          <h1 class="display-hero">Neostalgia</h1>
+          <p class="text-[13px] text-text-secondary">Unity XR · Whisper · GPT · Skybox · Meshy</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            I captured visitor interviews with Whisper, generated the story with GPT, and placed Skybox and Meshy assets into a Unity XR scene. I also built the on-site dashboard and supported the exhibition. The project was <strong class="text-text-primary font-semibold">selected for BIFAN XR</strong> and received an <strong class="text-text-primary font-semibold">MSIT Minister Citation</strong>.
+            Visitors described a place they remembered and explored a scene based on their story. I assembled the scenery and objects in <strong class="text-text-primary font-semibold">Unity XR</strong> and built the <strong class="text-text-primary font-semibold">operator dashboard</strong>. I also helped run the exhibition.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#pipeline" class="btn-cyan">Pipeline <span aria-hidden="true">↓</span></a>
-            <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+            <a href="#pipeline" class="btn-cyan">Visitor experience <span aria-hidden="true">↓</span></a>
+            <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
           </div>
           <div class="flex flex-wrap gap-2">
-            <span class="chip-amber chip">BIFAN Selection</span><span class="chip-amber chip">MSIT Minister Citation</span>
+            <span class="chip-amber chip">BIFAN XR selection</span><span class="chip-amber chip">MSIT ministerial citation</span>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>whisper · stt</span>
-            <span class="dot"></span><span>gpt narrative</span>
-            <span class="dot"></span><span>skybox · meshy</span>
-            <span class="dot"></span><span>live exhibition</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>WORLD</span><span class="text-text-muted">SKYBOX</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/neostalgia_skybox.png" alt="Neostalgia skybox"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>Exhibition view</span><span class="text-text-muted">Skybox</span></div>
+            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/neostalgia_skybox.png" alt="A snowy path under the Milky Way with a sunset on the horizon"/></div>
           </div>
         </div>
       </div>
@@ -108,60 +92,60 @@
 
     <section id="pipeline" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ PIPELINE ]</span>
-        <span class="kicker text-text-secondary">INTERVIEW → CONTENT → XR</span>
+        <span class="tag">Visitor experience</span>
+        <span class="kicker text-text-secondary">From an interview to an XR scene</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-3">
-        <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-2">// input</div><div class="font-display font-bold text-lg text-text-primary">Visitor Interview</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Visitor interviews — collecting recollections, memories, and places by voice.</p></div>
+        <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-2">Interview</div><div class="font-display font-bold text-lg text-text-primary">A familiar place</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Visitors describe a place they remember and what happened there.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-2">// stt</div><div class="font-display font-bold text-lg text-text-primary">Whisper</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Voice → text conversion. Response time validated to fit the live operations flow.</p></div>
+        <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-2">Transcription</div><div class="font-display font-bold text-lg text-text-primary">Whisper</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Whisper turns speech into text. I timed the transcription step to find out how long visitors would have to wait.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-2">// narrative</div><div class="font-display font-bold text-lg text-text-primary">GPT</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Extracts narrative seeds from visitor speech. Refines them into a form that fits the exhibition context.</p></div>
+        <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-2">Story</div><div class="font-display font-bold text-lg text-text-primary">GPT</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">GPT picks out details from the transcript and builds a story for the scene.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">04</span><div class="kicker kicker-cyan mb-2">// visual</div><div class="font-display font-bold text-lg text-text-primary">Skybox + Meshy</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Narrative seed → generated visual assets. Skybox environments + Meshy objects.</p></div>
+        <div class="lane"><span class="lane-num">04</span><div class="kicker kicker-cyan mb-2">Scenery</div><div class="font-display font-bold text-lg text-text-primary">Skybox and Meshy</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Skybox generates the landscape from the story. Meshy creates the 3D objects that go in it.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">05</span><div class="kicker kicker-cyan mb-2">// xr</div><div class="font-display font-bold text-lg text-text-primary">Live XR Experience</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Generated content is placed into the XR experience immediately, monitored through the live exhibition operator dashboard.</p></div>
+        <div class="lane"><span class="lane-num">05</span><div class="kicker kicker-cyan mb-2">Exhibition</div><div class="font-display font-bold text-lg text-text-primary">Unity XR</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">I brought the assets into the scene as soon as they were ready. Staff could follow each session on the dashboard.</p></div>
       </div>
     </section>
 
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ MEDIA ]</span>
-        <span class="kicker text-accent-cyan">DEMO / ARTICLES</span>
+        <span class="tag">Exhibition video</span>
+        <span class="kicker text-accent-cyan">Festival selection and press</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-8">
         <div class="media-frame video order-2 mx-auto w-full max-w-6xl">
-          <iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia interactive XR exhibition demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="card ticks order-1 p-6 sm:p-8"><span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-amber mb-4">// public records</div>
-          <h2 class="display-section text-text-primary kr-balance">Official selection and press.</h2>
-          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">The official BIFAN XR selection page and the press article on the MSIT Minister Citation are linked together here.</p>
-          <p class="mt-3 text-[14px] leading-7 text-text-secondary kr-balance">The piece ran in front of real exhibition traffic: 130+ direct participants across six exhibition rounds, and roughly 2,000 visitors across the event footprint.</p>
+        <div class="card order-1 p-6 sm:p-8">
+          <div class="kicker kicker-amber mb-4">Festival program</div>
+          <h2 class="display-section text-text-primary kr-balance">Neostalgia at BIFAN XR</h2>
+          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">BIFAN selected Neostalgia for its XR program. The project also received a ministerial citation from Korea’s Ministry of Science and ICT.</p>
+          <p class="mt-3 text-[14px] leading-7 text-text-secondary kr-balance">Across six exhibition sessions, 130+ people took part in Neostalgia. The event as a whole drew about 2,000 visitors.</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="https://plus.bifan.kr/eng/program/xr_experience_view.asp?actEvent=view&amp;pk_seq=818" target="_blank" rel="noopener noreferrer" class="btn-ghost">BIFAN XR <span aria-hidden="true">↗</span></a>
-            <a href="https://zdnet.co.kr/view/?no=20251210163700" target="_blank" rel="noopener noreferrer" class="btn-ghost">ZDNet article <span aria-hidden="true">↗</span></a>
-            <a href="https://www.youtube.com/watch?v=wz6HslgOnl8" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube <span aria-hidden="true">↗</span></a>
+            <a href="https://plus.bifan.kr/eng/program/xr_experience_view.asp?actEvent=view&amp;pk_seq=818" target="_blank" rel="noopener noreferrer" class="btn-ghost">BIFAN program <span aria-hidden="true">↗</span></a>
+            <a href="https://zdnet.co.kr/view/?no=20251210163700" target="_blank" rel="noopener noreferrer" class="btn-ghost">ZDNET Korea article <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/watch?v=wz6HslgOnl8" target="_blank" rel="noopener noreferrer" class="btn-ghost">Watch on YouTube <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ SHOTS ]</span>
-          <span class="kicker text-accent-cyan">EXHIBITION SURFACES</span>
+          <span class="tag">In the headset</span>
+          <span class="kicker text-accent-cyan">Scenes from Neostalgia</span>
           <span class="line"></span>
         </div>
         <div class="h-scroll">
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_01</span><span class="text-text-muted">SKYBOX</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_skybox.png" alt="skybox"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">generated skybox</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_02</span><span class="text-text-muted">OBJECT</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_object.png" alt="object"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">meshy object</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_03</span><span class="text-text-muted">DIALOGUE</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_dialogue.png" alt="dialogue"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">narrative dialogue</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_04</span><span class="text-text-muted">DRAWING</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_drawing.png" alt="drawing"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">visitor drawing</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>Landscape</span><span class="text-text-muted">Skybox</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_skybox.png" alt="A glowing outline in the sky above a snow-covered path"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">A panorama generated with Skybox surrounds the visitor.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>Objects</span><span class="text-text-muted">Meshy</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_object.png" alt="A hand holding a yellow picture frame against a snowy landscape"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">Visitors can lift the frame for a closer look at the scene inside.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>Conversation</span><span class="text-text-muted">Interview</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_dialogue.png" alt="A question and a prompt to respond appear against a field of stars"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">An on-screen question invites visitors to share a memory.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>Drawing</span><span class="text-text-muted">Hand movement</span></div><div class="media-frame aspect-[4/3]"><img src="../../../assets/images/neostalgia_drawing.png" alt="White lines traced by a fingertip against a starry sky"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">Visitors draw in the air with their hands.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -169,30 +153,28 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">Related work.</h2>
+          <div class="kicker kicker-cyan mb-4">Unity</div>
+          <h2 class="display-section text-text-primary kr-balance">Related projects</h2>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="../vr-robot/" class="btn-ghost">VR Robot <span aria-hidden="true">↗</span></a>
+          <a href="../vr-robot/" class="btn-ghost">VR robot teleoperation <span aria-hidden="true">↗</span></a>
           <a href="../watchbim/" class="btn-ghost">WatchBIM <span aria-hidden="true">↗</span></a>
-          <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+          <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../projects/neostalgia/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">neostalgia · xr ai pipeline · BIFAN · MSIT · © 2026</div>
     </div>
   </footer>
 

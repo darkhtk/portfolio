@@ -4,237 +4,76 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>홍대기 - 한국어 이력서</title>
-  <meta name="description" content="홍대기 한국어 이력서. Unity, ERP와 AI 프로젝트 설명 및 실제 화면 포함."/>
+  <meta name="description" content="홍대기 이력서. 10년간 Unity와 XR로 도로 설계 검토 도구, 로봇 원격 조작 시스템, 산업용 훈련 시뮬레이터를 개발했습니다. 테크 리드 역할을 희망합니다."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
   <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
-  <style>
-    .screen-toolbar__notice {
-      color: var(--accent);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .resume-summary-grid {
-      display: grid;
-      gap: 8px;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .project-page-title,
-    .screenshot-page-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .project-hero {
-      display: grid;
-      gap: 8mm;
-      grid-template-columns: 78mm minmax(0, 1fr);
-      align-items: start;
-    }
-
-    .project-hero__image {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--soft);
-    }
-
-    .project-hero__image img {
-      height: 66mm;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .project-hero__copy {
-      display: grid;
-      gap: 7px;
-    }
-
-    .project-live-url {
-      width: fit-content;
-      color: var(--accent-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-
-    .evidence-list {
-      margin: 0;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.7;
-    }
-
-    .evidence-list li + li {
-      margin-top: 4px;
-    }
-
-    .screenshot-grid {
-      display: grid;
-      gap: 8px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .screenshot-card {
-      break-inside: avoid;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fff;
-    }
-
-    .screenshot-card img {
-      height: 42mm;
-      object-fit: cover;
-      object-position: top center;
-      background: var(--soft);
-    }
-
-    .screenshot-card__body {
-      display: grid;
-      gap: 4px;
-      padding: 8px 10px 9px;
-    }
-
-    .screenshot-card__label {
-      color: var(--accent-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .screenshot-card__name {
-      margin: 0;
-      color: var(--muted);
-      font-size: 9.5px;
-      line-height: 1.45;
-    }
-
-    @media screen {
-      .project-hero__image,
-      .screenshot-card {
-        background: #11161D;
-      }
-    }
-
-    @media print {
-      .resume-summary-grid {
-        gap: 6px;
-      }
-
-      .screenshot-grid {
-        gap: 6px;
-      }
-
-      .project-hero {
-        gap: 6mm;
-        grid-template-columns: 66mm minmax(0, 1fr);
-      }
-
-      .project-hero__image img {
-        height: 53mm;
-      }
-
-      .screenshot-card img {
-        height: 39mm;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../../assets/css/print-resume.css"/>
 </head>
 <body>
   <div class="screen-toolbar">
     <div>
       <div class="screen-toolbar__title">한국어 이력서</div>
-      <div class="screen-toolbar__meta">A4 이력서. 프로젝트 설명과 스크린샷 포함.</div>
+      <div class="screen-toolbar__meta">홍대기 · 경력과 프로젝트</div>
     </div>
     <div class="screen-toolbar__actions">
       <a class="screen-toolbar__link" href="../resume-en/">English resume</a>
       <a class="screen-toolbar__link" href="../../about/">프로필</a>
+      <button class="screen-toolbar__button screen-toolbar__button--primary" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
     </div>
   </div>
 
   <div class="document">
     <section class="page page--cover">
-      <div class="hero-grid">
-        <div class="stack-lg">
-          <div class="eyebrow">Resume</div>
-          <h1 class="display-name">홍대기</h1>
-          <p class="display-title">10년차 Unity/XR 시스템 엔지니어</p>
-          <p class="lead">
-            Unity C#으로 산업 XR, BIM 런타임, 디지털 트윈 저작 도구, 로봇 인터페이스와 VR 시뮬레이터를 10년간 개발했습니다. 현장 설치와 운영자 인계까지 맡아 왔기 때문에 대용량 지오메트리, 실시간 입력, 장비 동기화와 장애 대응을 먼저 확인합니다.
-          </p>
-          <div class="token-list">
-            <span class="token token--accent">Unity C# Runtime</span>
-            <span class="token token--accent">Industrial XR</span>
-            <span class="token token--accent">BIM Geometry</span>
-            <span class="token">Robotics / IK</span>
-            <span class="token">Editor Tooling</span>
-            <span class="token">현장 납품</span>
-          </div>
+      <header class="resume-intro">
+        <div class="resume-heading">
+          <h1>홍대기</h1>
+          <span>희망 직무 · 테크 리드</span>
         </div>
+        <p class="resume-role">Unity·XR 개발 10년 · BIM, 로봇 제어, 산업용 시뮬레이터</p>
+        <h2>함께 고민하고 해결책을 찾아가는 개발자입니다.</h2>
+        <p>동료들과 어디서 일이 막히는지 짚어 보고, 함께 떠올린 방법을 직접 만들어 보는 걸 가장 좋아합니다.</p>
+        <p>전시 내용을 바꿀 때마다 제작자는 개발자가 Unity에서 데이터를 다시 연결할 때까지 기다려야 했습니다. 그래서 DXCenter에 제작자가 직접 데이터를 연결하고 오류를 확인하는 편집 도구를 만들었습니다.</p>
+      </header>
 
-        <aside class="panel panel--accent">
-          <div class="panel__eyebrow">연락처</div>
-          <div class="contact-list">
-            <div><strong>전화</strong> 010-6617-2645</div>
-            <div><strong>이메일</strong> <a href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a></div>
-            <div><strong>GitHub</strong> <a href="https://github.com/darkhtk">github.com/darkhtk</a></div>
-            <div><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/daeki-hong-041947182">linkedin.com/in/daeki-hong-041947182</a></div>
-            <div><strong>포트폴리오</strong> <a href="https://darkhtk.github.io/portfolio/">darkhtk.github.io/portfolio/</a></div>
-            <div><strong>거주지</strong> 서울, 대한민국</div>
+      <section class="resume-cases" aria-labelledby="cases-title">
+        <h2 id="cases-title">프로젝트에서 직접 풀어낸 문제들</h2>
+        <article>
+          <a href="#watchbim">WatchBIM</a>
+          <div>
+            <h3>도로 모델에서 클릭해도 선택되지 않는 부재가 있었습니다.</h3>
+            <p>Unity의 기본 Raycast로는 놓치는 부분이 있어 포인터가 닿는 삼각형을 직접 찾았습니다. 설계자는 그 자리에서 단면을 잘라 2D로 치수와 경사를 확인할 수 있습니다.</p>
           </div>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">적합한 역할</div>
-          <p class="panel__copy">산업 Unity 시뮬레이션, XR 교육/훈련, BIM/디지털 트윈 런타임, 로보틱스 제어 인터페이스, EditorWindow 툴링, 현장 납품형 소프트웨어.</p>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">학력</div>
-          <p class="panel__copy">한국항공대학교 소프트웨어학과 학사.</p>
-        </aside>
-      </div>
+        </article>
+        <article>
+          <a href="#godeok-gangil-3d">고덕강일 3단지</a>
+          <div>
+            <h3>ㄱ자 책상을 돌리면 벽에 맞춰 둔 긴 쪽도 움직입니다.</h3>
+            <p>책상 자체의 X축을 반전해 긴 쪽은 그대로 두고 짧은 쪽만 반대편으로 옮겼습니다. Galaxy A25에서 이 배치를 저장하고 공유한 뒤 다른 계정으로 들어가 방향을 확인했습니다.</p>
+          </div>
+        </article>
+        <article>
+          <a href="#oracluna">Oracluna</a>
+          <div>
+            <h3>타로 풀이를 공유해도 개인 메모는 보관함에만 남습니다.</h3>
+            <p>보관함의 원본과 피드에 올릴 글을 따로 저장해 질문과 메모가 자동으로 공개되지 않게 했습니다. 이전에 읽은 목록을 다시 보여 줄 때도 서버에서 글마다 공개 범위를 확인합니다.</p>
+          </div>
+        </article>
+      </section>
 
-      <div class="note-strip">
-        Unity, ERP와 AI 프로젝트에서 제가 구현한 기능과 실제 화면입니다.
-      </div>
-
-      <section class="stack-md">
-        <div class="section-label">주요 작업</div>
-        <div class="proof-grid">
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Unity 산업 납품</div>
-            <h3 class="proof-card__title">VR Robot / DXCenter</h3>
-            <p class="proof-card__copy">Quest 3 - Unity - Flask - RoboDK - Doosan A0912 원격 조작 흐름과 Unity 6 URP/WebGL 기반 디지털 트윈 저작 도구를 만들었습니다. 안전 로직, 캘리브레이션, 검증, 비개발자용 EditorWindow 도구까지 맡았습니다.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">직접 풀어낸 모듈</div>
-            <h3 class="proof-card__title">IK / BIM / Hardware Sync</h3>
-            <p class="proof-card__copy">기성 도구로 납품 조건을 맞추기 어려운 부분에서 Jacobian IK 솔버, 런타임 BIM 단면, 9개 EditorWindow 흐름, 하드웨어-Unity 동기화를 직접 구현했습니다.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">BIM Runtime</div>
-            <h3 class="proof-card__title">WatchBIM / Unity-CrossSection</h3>
-            <p class="proof-card__copy">대용량 도로 BIM 데이터를 대상으로 커스텀 히트 판정, 메시 최적화, 자동 LOD, 런타임 단면, 2D 분석 뷰, 경사 라벨, 미니맵, 카메라 도구를 납품했습니다.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">현장 납품</div>
-            <h3 class="proof-card__title">VR Simulator Collection</h3>
-            <p class="proof-card__copy">건설, 공장, 해군, FPS 안전, AR 교육 앱을 만들고 하드웨어 연동, 멀티플레이 미션 흐름, 설치, 운영, 철수, 운영자 인계까지 경험했습니다.</p>
-          </article>
-        </div>
+      <section class="resume-contact" aria-label="연락처와 학력">
+        <dl>
+          <div><dt>전화</dt><dd><a href="tel:+821066172645">010-6617-2645</a></dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a></dd></div>
+          <div><dt>거주지</dt><dd>서울, 대한민국</dd></div>
+          <div><dt>포트폴리오</dt><dd><a href="https://darkhtk.github.io/portfolio/">darkhtk.github.io/portfolio/</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/darkhtk">github.com/darkhtk</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/daeki-hong-041947182">linkedin.com/in/daeki-hong-041947182</a></dd></div>
+        </dl>
+        <p><strong>학력</strong> 한국항공대학교 소프트웨어학과 학사</p>
       </section>
 
       <div class="page__foot">
@@ -244,70 +83,54 @@
     </section>
 
     <section class="page">
-      <div class="stack-lg">
-        <div>
-          <div class="eyebrow">Experience</div>
-          <h2 class="section-title">Unity 엔지니어링과 현장 납품</h2>
-        </div>
+      <div class="resume-experience">
+        <header class="resume-heading">
+          <h2 class="section-title">경력</h2>
+          <span>Unity 개발과 현장 설치, 운영자 인계</span>
+        </header>
 
-        <div class="career-list">
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">YMX - Senior Engineer, Client Team 2</div>
-              <div class="career-item__period">2024.12 - Present</div>
-            </div>
-            <div class="career-item__role">산업 Unity 개발: 디지털 트윈 저작 도구, 로보틱스 인터페이스, 전시형 시스템.</div>
-            <ul class="bullet-list">
-              <li>Unity 6 URP/WebGL 기반 DXCenter 저작 환경을 만들었습니다. 9개 EditorWindow 도구, ScriptableObject 데이터 흐름, Service Locator, EventBus, Strategy 기반 상태 효과, adapter식 장비 연동, 검증 흐름, 런타임 준비를 포함합니다.</li>
-              <li>Quest 3 입력을 Unity와 Flask 브리지를 거쳐 Doosan A0912에 전달했습니다. 좌표 변환, smoothing, 속도·가속도 제한, TCP/HTTP 통신, 캘리브레이션과 안전 처리를 구현하고 BEXCO 공개 시연을 지원했습니다.</li>
-              <li>RoboDK 의존도를 줄이기 위해 사내 Jacobian IK 솔버를 구현했습니다. 6축 추적, singularity 근처 damping, 디버그 UI, 다중 로봇 검증을 함께 진행했습니다.</li>
-            </ul>
-          </article>
-
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">Jangheon Industrial - Seoul Office</div>
-              <div class="career-item__period">2020.06 - 2024.12</div>
-            </div>
-            <div class="career-item__role">BIM 시각화, 지오메트리 도구, 도면 작성 도구, 엔지니어링 소프트웨어.</div>
-            <ul class="bullet-list">
-              <li>고속도로 BIM 데이터를 위한 WatchBIM 런타임 기능을 개발했습니다. 커스텀 히트 엔진, 메시 최적화, 자동 LOD, 런타임 단면, 2D 분석 뷰어, 경사 라벨, 미니맵, 카메라 도구가 포함됩니다.</li>
-              <li>Unity-CrossSection을 재사용 가능한 C# 모듈로 만들었습니다. Coroutine, NativeArray, Burst 호환 Job, 진행/취소 흐름, mesh-plane intersection, 캐싱, 셰이더 시각화를 사용했습니다.</li>
-              <li>WPF/MVVM, MySQL, CAD entity 생성을 사용해 도로 설계 도면 작성 도구를 개발했습니다.</li>
-            </ul>
-          </article>
-
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">Mline Studio / Saltworks / Swink</div>
-              <div class="career-item__period">2015 - 2019</div>
-            </div>
-            <div class="career-item__role">Unity gameplay, VR 시뮬레이터, Android AR 안전 교육, RS232 장비 연동, 멀티플레이 미션 흐름, 현장 설치, 운영, 철수, 운영자 인계.</div>
-            <ul class="bullet-list">
-              <li>건설, 공장, 해군 안전 교육 VR, FPS 안전 교육, AR 교육 앱, 하드웨어 연동 XR 콘텐츠를 개발하고 고객 현장 납품과 운영자 인계를 지원했습니다.</li>
-            </ul>
-          </article>
-        </div>
-
-        <section class="stack-md">
-          <div class="section-label">Unity 중심 역량</div>
-          <div class="resume-summary-grid">
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Runtime</div>
-              <h3 class="proof-card__title">C# / Unity Runtime</h3>
-              <p class="proof-card__copy">Unity 런타임 안에서 실시간 입력, 좌표 변환, 상태 흐름, 카메라 제어, 시뮬레이션 루프, 운영자 피드백을 구성합니다.</p>
-            </article>
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Tooling</div>
-              <h3 class="proof-card__title">EditorWindow Workflow</h3>
-              <p class="proof-card__copy">코드 변경 없이 데이터 매핑, 검증, 에셋 등록, 런타임 준비를 반복할 수 있는 EditorWindow 도구를 만듭니다.</p>
-            </article>
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Delivery</div>
-              <h3 class="proof-card__title">Hardware / Field</h3>
-              <p class="proof-card__copy">RS232, 로봇/장비 연동, 설치, 데모, 안전 처리, 운영자 인계를 납품 범위 안에서 처리합니다.</p>
-            </article>
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">YMX</h3>
+            <span class="career-item__period">2024.12 - 현재</span>
           </div>
+          <p class="career-item__role">Senior Engineer, Client Team 2 · 산업용 Unity 개발</p>
+          <ul class="bullet-list">
+            <li><strong>로봇 원격 조작.</strong> Quest 3를 쥔 손이 조금 떨려도 로봇이 그대로 따라 움직이지 않도록 입력을 보정하고 속도와 가속도를 제한했습니다. Unity와 Flask를 통해 Doosan A0912에 명령을 보냈고, 좌표 보정과 BEXCO 공개 시연을 지원했습니다.</li>
+            <li><strong>역기구학 연구.</strong> 시연 후에는 RoboDK에 대한 의존도를 줄이기 위해 Jacobian 기반 6축 솔버를 만들었습니다. 특이점 부근에서 관절 각도가 갑자기 바뀌지 않도록 감쇠를 적용하고 여러 로봇 모델에서 목표 위치와의 오차를 확인했습니다.</li>
+            <li><strong>DXCenter.</strong> 제작자가 코드 수정 없이 전시 순서를 바꾸도록 데이터 연결, 자산 등록, 실행 전 점검에 쓰는 편집 창 9개를 Unity 6로 만들었습니다. 운영자 화면에서는 장비 상태와 알림을 함께 볼 수 있습니다.</li>
+          </ul>
+        </article>
+
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">Jangheon Industrial</h3>
+            <span class="career-item__period">2020.06 - 2024.12</span>
+          </div>
+          <p class="career-item__role">서울 사무소 · 도로 BIM 시각화와 설계 도구 개발</p>
+          <ul class="bullet-list">
+            <li><strong>WatchBIM.</strong> 도로 모델의 먼 부분은 메시를 단순화하고 가까운 부분은 세밀하게 표시했습니다. 설계자가 3D에서 지점을 고르면 그 단면과 경사를 2D로 볼 수 있게 했습니다.</li>
+            <li><strong>Unity-CrossSection.</strong> 단면 계산을 다른 뷰어에서도 쓸 수 있도록 C# 모듈로 분리했습니다. 메시와 평면의 교차 계산을 여러 작업으로 나눠 진행률을 표시하고 중간에 취소할 수 있게 했습니다.</li>
+            <li><strong>도로 설계 도구.</strong> WPF와 MVVM으로 설계 도구를 만들었습니다. MySQL에 저장한 설계 데이터로 CAD 도면 요소를 생성합니다.</li>
+          </ul>
+        </article>
+
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">Mline Studio / Saltworks / Swink</h3>
+            <span class="career-item__period">2015 - 2019</span>
+          </div>
+          <p class="career-item__role">Unity 게임과 VR 시뮬레이터, Android AR 안전 교육</p>
+          <ul class="bullet-list">
+            <li>비계 위에서 균형을 잃는 상황을 재현하려고 두 축으로 기울어지는 발판을 직접 설계하고 제작했습니다. 건설·공장·해군 훈련용 시뮬레이터에 장비를 연결하고 여러 명이 함께 수행하는 임무를 구현했습니다.</li>
+            <li>안전체험관에서 장비 설치부터 운영, 철수까지 네 차례 맡았습니다. 현장에서 장비가 제대로 작동하는지 확인하고 운영자에게 사용법을 설명했습니다.</li>
+          </ul>
+        </article>
+
+        <section class="resume-skills">
+          <h3>주로 쓰는 기술</h3>
+          <p><strong>Unity와 장비</strong> · C#, URP, WebGL, NativeArray, Burst, TCP/HTTP, RS232</p>
+          <p><strong>웹과 앱</strong> · Three.js, Node.js, SQLite, Kotlin WebView, Cloudflare Workers</p>
         </section>
       </div>
 
@@ -323,28 +146,32 @@
   <script>
     const projects = [
       {
-        key: "dxcenter",
-        title: "DXCenter",
-        kicker: "Unity 6 URP / WebGL / EditorWindow 툴링",
-        summary: "콘텐츠 제작자와 운영자가 코드 없이 데이터 매핑, 검증, 장비 설정과 런타임 준비를 처리하도록 만든 디지털 트윈 저작 도구입니다.",
+        key: "watchbim",
+        title: "WatchBIM",
+        kicker: "도로 설계 검토 도구 · Unity, C#",
+        summary: "설계 엔지니어들과 도로 모델을 검토할 때, 3D로 보고 있는 바로 그 지점의 치수가 필요했습니다. 모델을 원하는 각도로 자르면 그 단면에서 바로 길이를 잴 수 있게 했습니다.",
         contribution: [
-          "데이터 매핑, 검증, 에셋 등록과 런타임 준비를 각각 맡는 EditorWindow 도구 9개를 만들었습니다.",
-          "ScriptableObject 데이터 흐름, Service Locator, EventBus, Strategy 기반 상태 효과, adapter식 장비 연동을 사용했습니다.",
-          "운영자가 코드 없이 콘텐츠를 준비할 수 있는 에디터 화면을 맡았습니다."
+          "멀리 있는 부재는 메시를 단순화했습니다. 기본 Raycast로 선택되지 않는 곳은 메시의 삼각형을 직접 검사했습니다.",
+          "절단면과 모델이 만나는 선을 연결해 2D로 옮겼습니다. 설계자는 위치를 다시 찾을 필요 없이 치수와 경사를 볼 수 있습니다.",
+          "마우스로 시점을 바꾸고 미니맵에서 위치를 찾도록 했습니다. 도로를 따라 고도가 달라지는 모습은 그래프로 표시했습니다."
         ],
         images: [
-          ["customeditor.png", "DXCenter 저작 파이프라인에서 데이터 매핑, 검증, 런타임 준비를 처리하는 커스텀 EditorWindow 화면."]
+          ["watchbim_generated_crosssection.png", "도로 모델에서 선택한 평면을 따라 자른 단면과 강조한 모서리"],
+          ["watchbim_clipping.png", "모델 일부를 잘라 안쪽 부재를 선택하는 모습"],
+          ["watchbim_crosssection_highlight.png", "절단면이 도로의 어느 부분을 지나는지 색으로 표시했습니다."],
+          ["watchbim_crosssection_Runtime2D.png", "3D에서 자른 단면의 치수와 경사를 2D로 확인합니다."],
+          ["watchbim_verticalgraph.png", "도로를 따라 고도와 구조물의 위치를 표시한 그래프"]
         ]
       },
       {
         key: "sems-erp",
         title: "SEMS ERP",
         kicker: "모터 제조 MRP / Vanilla JS / Node.js / PostgreSQL / GCP",
-        summary: "수주 사양과 BOM에서 부족한 부품·소재를 계산하고 생산·구매·외주·실적·입출고로 연결했습니다. 아래 가상 주문은 모터 두 대가 조립 가능 0대에서 부품 생산과 조립을 거쳐 출하 완료 2/2가 되는 과정입니다.",
+        summary: "주문 사양과 BOM을 재고와 대조해 어떤 부품을 직접 만들고, 어떤 부품을 사거나 외주에 맡길지 정합니다. 시연에 쓴 가상 주문은 처음엔 한 대도 조립할 수 없었지만 부품 생산을 마친 뒤 두 대 모두 조립해 출고했습니다.",
         contribution: [
-          "업무 규칙과 소요 계산, PC·모바일 화면, API, 데이터 저장과 시연·시험 환경 배포를 맡았습니다.",
+          "자재 소요량을 계산하는 규칙부터 PC와 모바일 화면, API와 저장 기능까지 만들고 시연과 테스트 환경에 배포했습니다.",
           "계획과 현재고, 부분 입고와 부분 출고를 구분했습니다. 서버는 권한·버전을 확인하고 변경·감사 이력·요청 결과를 PostgreSQL 트랜잭션 하나로 저장합니다.",
-          "Vanilla JS·Node.js·PostgreSQL(JSONB)·Cloud Run/Cloud SQL. 2026-12-17 격리 로컬 시연의 가명 자료이며, 모바일은 브라우저 뷰포트로 확인했습니다."
+          "Vanilla JS, Node.js, PostgreSQL(JSONB), Cloud Run, Cloud SQL을 썼습니다. 2026년 12월 17일 가상 자료로 시연했고 모바일 화면은 브라우저에서 촬영했습니다."
         ],
         images: [
           ["erp-v4-01-planning-overview.png","수주별 계획 목록 · 납기와 부족량, 지시 예정과 이미 발행한 지시를 함께 보는 전체 목록입니다. 여러 가상 수주가 있는 독립 역할 시연 화면입니다."],
@@ -386,158 +213,172 @@
         ]
       },
       {
-        key: "vr-robot",
-        title: "VR Robot Teleoperation",
-        kicker: "Quest 3 / Unity VR / Flask / RoboDK / Doosan A0912",
-        summary: "Meta Quest 3로 산업용 로봇을 실시간 원격 조작하는 프로젝트입니다. Unity VR 입력, 안전 필터링, Python 브리지, RoboDK 연동, 이후 사내 IK R&D까지 이어졌습니다.",
+        key: "godeok-gangil-3d",
+        title: "고덕강일 3단지",
+        kicker: "웹 서비스 운영 중 · Android 앱은 Google Play 비공개 테스트 중",
+        summary: "입주 전에 집에 햇빛이 얼마나 드는지, 가져갈 가구가 어디에 맞을지 가늠할 수 있도록 도면을 보며 17개 동, 1,305세대를 Three.js로 만들었습니다.",
         contribution: [
-          "6DOF VR 컨트롤러 입력을 좌표 변환, smoothing, 안전 제한을 거쳐 로봇 target command로 매핑했습니다.",
-          "BEXCO 공개 데모에서 필요한 Unity 쪽 피드백 루프와 브리지 전제를 만들었습니다.",
-          "외부 의존도를 줄이고 solver 동작을 직접 볼 수 있도록 Jacobian IK 솔버로 확장했습니다."
+          "외벽에 직사광선이 드는 시간은 색으로 표시했습니다. 집을 고르면 창 가운데와 방바닥에 각각 얼마나 오래 햇빛이 드는지도 계산합니다.",
+          "웹과 Kotlin 앱의 WebView가 같은 3D 모델을 씁니다. 앱에서는 기기에 저장한 모델의 버전을 대조해 바뀐 파일만 다시 받습니다.",
+          "Galaxy A25에서 비회원으로 배치를 저장하고 다시 열었습니다. 로그인했다가 로그아웃해도 배치가 기기에 남는지 확인했습니다."
         ],
         images: [
-          ["vr_robot_expo1.png", "Doosan A0912 원격 조작 흐름을 시연한 공개 데모 현장 화면."],
-          ["vr_robot_expo2.png", "로봇과 운영자 환경이 함께 보이는 전시 측 원격 조작 시나리오."],
-          ["ik_vr_control.png", "VR 컨트롤러 입력을 IK target에 연결해 손 움직임으로 end-effector를 구동한 화면."],
-          ["ik_tcp_tracking.png", "end-effector target 추적과 solver 응답을 확인하는 TCP tracking 화면."],
-          ["ik_damping_physics.png", "singularity 근처에서도 solver가 무너지지 않도록 damping 동작을 확인한 화면."],
-          ["ik_debug_ui.png", "관절, 각도, target error, solver 상태를 튜닝 중 확인하는 디버그 UI."],
-          ["ik_multi_robot.png", "제어 모델이 단일 로봇에 고정되지 않았는지 확인한 다중 로봇 검증 장면."]
+          ["godeok/facade.png", "동별 외벽에 직사광선이 드는 시간을 웹에서 계산했습니다. 노란색에 가까울수록 햇빛이 오래 듭니다."],
+          ["godeok/guest.png", "로그인하지 않고 연 앱 첫 화면"],
+          ["godeok/app-3d.png", "휴대폰을 세로로 들고 본 3D 단지"],
+          ["godeok/app-chair.png", "59A 평면에 놓을 의자를 고르는 모습"],
+          ["godeok/guest-save.png", "비회원으로 기기에 저장한 49A 배치 한 건"]
         ]
       },
       {
-        key: "watchbim",
-        title: "WatchBIM",
-        kicker: "Unity BIM 런타임 / 지오메트리 도구 / 분석 뷰어",
-        summary: "대용량 BIM 모델을 운영자가 런타임에서 선택하고 단면을 확인할 수 있도록 히트 판정, 2D 분석 뷰, 카메라 도구를 구현했습니다.",
+        key: "vr-robot",
+        title: "VR 로봇 원격 조작",
+        kicker: "Quest 3 · Unity VR · Flask · RoboDK · Doosan A0912",
+        summary: "Quest 3 컨트롤러를 움직이면 Doosan A0912가 실시간으로 따라 움직입니다. 부산 BEXCO에서 실제 로봇으로 시연한 뒤, 사내에서 역기구학 솔버를 개발했습니다.",
         contribution: [
-          "대용량 BIM 데이터를 위한 커스텀 히트 판정, 메시 최적화, 자동 LOD, 모델 조작 흐름을 만들었습니다.",
-          "운영자가 확인할 수 있도록 런타임 단면과 연결된 2D 분석 뷰를 구현했습니다.",
-          "BIM 모델을 실무에서 이동하고 검사할 수 있도록 카메라, 미니맵, 그래프 도구를 추가했습니다."
+          "Unity에서 6자유도 컨트롤러의 위치와 회전값을 로봇 좌표로 변환했습니다. 손 떨림을 걸러 내고 이동 범위와 속도를 제한했습니다.",
+          "시연 때는 Python으로 만든 Flask 서버를 통해 Unity와 RoboDK를 연결했습니다. 조작 버튼에서 손을 떼면 로봇이 멈추도록 했습니다.",
+          "RoboDK에 대한 의존도를 줄이고 각 관절의 움직임과 목표 위치까지의 오차를 직접 확인하려고 Jacobian 기반 6축 솔버를 만들었습니다."
         ],
         images: [
-          ["watchbim_generated_crosssection.png", "선택한 평면으로 만든 런타임 단면과 검사 대상 하이라이트."],
-          ["watchbim_clipping.png", "외부 저작 도구에 의존하지 않고 대용량 BIM 모델을 탐색하는 clipping/selection 흐름."],
-          ["watchbim_crosssection_highlight.png", "런타임 컷을 명확하게 보이도록 표시한 단면 지오메트리."],
-          ["watchbim_crosssection_Runtime2D.png", "런타임 단면 결과와 연결된 2D 분석 뷰어."],
-          ["watchbim_verticalgraph.png", "고도와 구조 분포를 빠르게 확인하기 위한 vertical graph 분석 화면."]
+          ["vr_robot_expo1.png", "부산 BEXCO에서 Quest 3로 Doosan A0912를 원격 조작하는 공개 시연"],
+          ["vr_robot_expo2.png", "시연 현장에서 본 조작자와 로봇의 위치"],
+          ["ik_vr_control.png", "손을 움직여 로봇 팔 끝이 따라갈 목표 지점을 지정합니다."],
+          ["ik_tcp_tracking.png", "로봇 공구 중심점(TCP)이 목표 위치를 얼마나 잘 따라가는지 확인합니다."],
+          ["ik_damping_physics.png", "특이점 부근에서 감쇠를 적용했을 때의 관절 움직임"],
+          ["ik_debug_ui.png", "솔버를 조정하며 관절별 각도와 목표 위치까지의 오차를 확인했습니다."],
+          ["ik_multi_robot.png", "여러 로봇 모델에 같은 솔버를 적용해 동작을 비교했습니다."]
+        ]
+      },
+      {
+        key: "dxcenter",
+        title: "DXCenter",
+        kicker: "디지털 트윈 제작 도구 · Unity 6, URP, WebGL",
+        summary: "LG에너지솔루션 전시 콘텐츠를 바꿀 때마다 개발자가 장면과 데이터를 다시 연결했습니다. 제작자와 운영자가 코드를 열지 않고도 전시를 준비할 수 있도록 Unity 편집 도구를 만들었습니다.",
+        contribution: [
+          "자산 등록과 데이터 연결, 장비 설정, 실행 전 점검에 필요한 기능을 EditorWindow 9개로 나눴습니다.",
+          "설정은 ScriptableObject에 저장했습니다. 서비스는 Service Locator로 찾고, 상태 변화는 EventBus로 전달했습니다.",
+          "상태에 따른 화면 효과는 전략 패턴으로, 장비별 통신은 어댑터로 분리했습니다. 제작자는 실행 전에 연결 오류를 확인하고 잘못된 설정을 되돌릴 수 있습니다."
+        ],
+        images: [
+          ["customeditor.png", "DXCenter에서 제작자가 전시 데이터와 장면을 연결하고 실행 전에 설정을 점검하는 Unity 편집 창"]
         ]
       },
       {
         key: "vr-sim",
-        title: "VR Simulator Collection",
-        kicker: "건설 / 공장 / 해군 교육 시스템",
-        summary: "건설, 공장, 해군 시나리오에서 납품한 VR/AR 교육 프로젝트입니다. 설치, 장비 처리, scripted training flow, 운영자 인계까지 포함된 현장형 작업입니다.",
+        title: "VR·AR 훈련 시뮬레이터",
+        kicker: "건설 현장과 공장의 안전 교육, 해군 조종 훈련",
+        summary: "공장과 건설 현장을 찾아가 실제 작업 순서를 살펴봤습니다. 훈련 중 비계가 흔들리거나 설비가 움직이는 순간에 맞춰 화면과 장비가 함께 반응하도록 만들었습니다.",
         contribution: [
-          "Unity에서 안전 교육 장면, 미션 진행, 이벤트 트리거, 피드백 루프를 구현했습니다.",
-          "설치, 운영, 철수, 고객 인계 같은 현장 제약과 장비 연동을 함께 처리했습니다.",
-          "화려한 장식보다 타이밍, 공간 인지, 교육 목적이 더 중요한 시나리오를 만들었습니다."
+          "Unity에서 훈련자가 어떤 동작을 했는지에 따라 다음 임무가 시작되거나 장비가 반응하도록 했습니다.",
+          "비계에서 균형을 잃는 상황을 재현할 때는 발판이 두 축으로 기울어지도록 직접 설계하고 제작했습니다.",
+          "안전체험관에서 설치와 운영, 철수를 네 차례 맡았습니다. 현장 장비를 연결해 동작을 확인하고 운영자에게 사용법을 설명했습니다."
         ],
         images: [
-          ["vr_construction_standby.png", "건설 안전 시뮬레이터 대기 상태. 사고 예방 교육 시퀀스 진입 전 화면입니다."],
-          ["vr_construction_falling.png", "건설 현장 추락 사고 위험을 다루는 교육 시나리오."],
-          ["vr_construction_scaffold.png", "비계 작업에서 공간 인지와 위험 작업 식별을 다루는 장면."],
-          ["vr_lcm_cockpit.png", "상륙정 cockpit 시뮬레이터. 운영자 조작과 훈련 계기 화면이 함께 구성되어 있습니다."],
-          ["vr_lcm_steering.png", "해군 시뮬레이터 조작 훈련을 위한 steering interface."],
-          ["vr_lghaus_safety.png", "LG하우시스 공장 안전 교육에서 작업자가 위험 설비와 절차를 확인하는 장면."],
-          ["vr_lghaus_accident.png", "위험 대응과 절차 기억을 훈련하기 위한 공장 사고 시나리오."],
-          ["vr_lghaus_maintenance.png", "장비 상태와 절차 cue를 함께 보여주는 maintenance 교육 화면."],
-          ["vr_lghaus_printer.png", "산업 교육 환경을 보여주는 printer/equipment 시나리오."]
+          ["vr_construction_standby.png", "건설 현장 안전 교육을 시작하기 전 대기 화면"],
+          ["vr_construction_falling.png", "건설 현장에서 추락 위험을 다루는 안전 훈련"],
+          ["vr_construction_scaffold.png", "비계 위에서 발판과 주변 위험 요소를 살피는 장면"],
+          ["vr_lcm_cockpit.png", "조종 장치와 계기가 보이는 상륙정 조종실"],
+          ["vr_lcm_steering.png", "상륙정의 방향을 바꾸는 조타 훈련"],
+          ["vr_lghaus_safety.png", "LG하우시스 공장에서 작업자가 주의할 설비와 작업 절차를 확인합니다."],
+          ["vr_lghaus_accident.png", "공장에서 사고가 났을 때의 대응 순서를 익히는 장면"],
+          ["vr_lghaus_maintenance.png", "정비할 설비의 상태와 작업 순서를 함께 봅니다."],
+          ["vr_lghaus_printer.png", "공장 안전 교육에서 다루는 산업용 인쇄기"]
         ]
       },
       {
         key: "neostalgia",
         title: "Neostalgia",
-        kicker: "XR 전시 / 관람객 기억 파이프라인 / 공식 선정",
-        summary: "관람객 인터뷰로 서사와 시각 자산을 만들고 Unity XR 장면에 배치한 전시 시스템입니다. BIFAN XR Beyond Reality에 선정됐고 과기정통부 장관 표창을 받았습니다.",
+        kicker: "관람객의 기억을 담은 Unity XR 전시",
+        summary: "관람객이 들려준 기억을 이야기와 그림, 3D 장면으로 구성했습니다. 이 작품은 BIFAN XR Beyond Reality에 공식 선정됐고 과학기술정보통신부 장관 표창을 받았습니다.",
         contribution: [
-          "Whisper 인터뷰, GPT 서사, drawing/object asset과 skybox를 Unity XR 런타임에 넣었습니다.",
-          "관람객 입력 화면, XR 장면 전환, 대시보드와 현장 운영 기능을 구현했습니다.",
-          "전시 중 생성 상태와 실패 원인을 대시보드에서 확인할 수 있게 했습니다."
+          "Whisper로 인터뷰를 받아쓰고 GPT로 이야기를 구성했습니다. 관람객의 그림과 3D 물체, 배경을 Unity에 배치했습니다.",
+          "관람객이 기억을 들려주는 화면부터 완성된 XR 장면으로 전환하는 부분까지 구현했습니다.",
+          "전시 운영도 맡았습니다. 현장에서 어느 단계까지 끝났는지, 작업이 실패했다면 이유가 무엇인지 대시보드에서 볼 수 있게 했습니다."
         ],
         images: [
-          ["neostalgia_skybox.png", "최종 XR 기억 환경으로 사용한 immersive skybox 결과."],
-          ["neostalgia_dialogue.png", "관람객 기억을 수집하고 전시 흐름을 만드는 dialogue/input 화면."],
-          ["neostalgia_drawing.png", "기억 기반 전시 파이프라인에서 사용한 관람객 drawing 재료."],
-          ["neostalgia_object.png", "XR 장면 구성에 배치된 3D object asset."]
+          ["neostalgia_skybox.png", "관람객이 기억하는 공간을 XR 장면의 배경으로 만든 스카이박스"],
+          ["neostalgia_dialogue.png", "관람객이 기억에 남는 장소와 경험을 들려주는 인터뷰 화면"],
+          ["neostalgia_drawing.png", "전시 장면을 구성할 때 쓴 관람객의 그림"],
+          ["neostalgia_object.png", "관람객의 이야기를 바탕으로 구성한 XR 장면에 놓인 3D 물체"]
         ]
       },
       {
         key: "oracluna",
-        title: "Oracluna Tarot",
-        kicker: "모바일 퍼스트 웹앱 / 78장 카드 휠 / Qdrant RAG / Docker",
-        url: "https://oracluna.com/",
+        title: "Oracluna",
+        kicker: "모바일 웹 · Cloudflare Workers, Vectorize, D1, R2",
+        url: "https://www.oracluna.com/?lang=ko",
         urlLabel: "oracluna.com",
-        summary: "고민을 고르고 카드를 섞고 자른 뒤, 78장 카드 휠에서 뽑아 해석을 저장·공유하는 모바일 타로 웹앱입니다. 고민의 종류에 따라 1·3·7장 흐름이 달라집니다.",
+        summary: "질문을 적고 직접 카드를 뽑아 풀이를 읽는 한영 모바일 웹을 만들었습니다. 방문자는 다섯 분야의 가상 사례를 체험하고, 회원은 자신의 타로 풀이를 보관하거나 공유할 수 있습니다.",
         contribution: [
-          "손가락으로 돌리는 78장 카드 휠과 선택 슬롯을 만들었습니다. 1·3·7장 배열이 휴대폰 화면 안에 들어오도록 카드 간격과 축척을 계산했습니다.",
-          "질문, 배열 위치, 카드, 정·역방향과 검색 지식을 결합하는 Qdrant 기반 RAG 파이프라인을 만들고, 로컬 Ollama와 배포용 OpenAI API를 공급자 어댑터로 분리했습니다.",
-          "78 PNG, 78 SVG, 78 metadata, 170개 검색 레코드를 자동 검증하고, iOS Web Audio, 공유 포스터 사전 생성, Docker/NAS 배포까지 마무리했습니다."
+          "78장 중 1장, 3장, 7장을 뽑을 수 있습니다. 질문과 카드의 순서, 위치, 방향에 맞는 자료를 찾아 종합 풀이와 카드별 해설에 반영했습니다.",
+          "개인 보관함의 기록과 커뮤니티에 올리는 글을 분리했습니다. 피드에는 종합 풀이와 카드 그림만 올리고 질문 원문과 메모는 뺐습니다.",
+          "서버에서 공개 범위와 변경 여부를 확인한 후 이전 목록을 다시 쓰도록 했습니다. PC에서 모바일 환경을 모의해 변경 전후 각 10회 측정했습니다. 커뮤니티에 돌아와 본문이 보이기까지 걸린 시간의 중앙값은 578ms에서 371ms로 줄었습니다."
         ],
         images: [
-          ["oracluna-question.jpg", "오늘·이달·다른 고민·깊은 고민 중 하나를 고르는 시작 화면."],
-          ["oracluna-cut.jpg", "선택한 묶음부터 세 묶음을 다시 쌓는 3분할 컷 화면."],
-          ["oracluna-card-wheel.jpg", "78장을 부채꼴 휠에서 돌려 보고 카드 자체를 눌러 고르는 화면."],
-          ["oracluna-three-card-reveal.jpg", "이달의 운세에서 뽑은 세 장의 정·역방향을 공개한 화면."],
-          ["oracluna-save-share.jpg", "해석을 저장하고 공유하거나 새 리딩으로 돌아가는 결과 화면."]
+          ["oracluna/ko-home.png", "오라클루나 첫 화면과 하단 메뉴"],
+          ["oracluna/ko-two.png", "세 장 중 두 장을 고른 상태입니다."],
+          ["oracluna/sample-answer.png", "그림책을 주제로 카드 일곱 장을 뽑은 가상 사례"],
+          ["oracluna/ko-picker.png", "보관함에서 공유할 타로 풀이를 고릅니다."],
+          ["oracluna/ko-audience.png", "나만 보기, 친구만, 전체 회원 중 공개 범위를 고릅니다."]
         ]
       },
       {
         key: "genworld",
         title: "GenWorld",
-        kicker: "Unity 2D / NPC 상태 시스템 / 오프라인 플레이",
-        summary: "NPC 기억, 기분, 스킬과 대화를 관리하는 Unity 2D RPG 프로토타입입니다. 로컬 LLM이 응답하지 않으면 같은 NPC가 규칙 기반 대화를 계속합니다.",
+        kicker: "Unity 2D RPG 프로토타입 · Ollama를 활용한 NPC 대화",
+        summary: "로컬 언어 모델의 응답을 기다리느라 게임이 멈추지 않도록 했습니다. Ollama가 응답하지 않으면 대화 중이던 인물이 미리 작성한 대사로 말을 이어 갑니다.",
         contribution: [
-          "로컬 LLM timeout과 오프라인 상태에서 규칙 기반 dialogue path로 전환하도록 만들었습니다.",
-          "NPC mood, dialogue, skill, world state를 Unity 런타임 시스템으로 모델링했습니다.",
-          "결정적 규칙과 런타임 상태 확인을 사용해 오프라인에서도 플레이 가능한 프로토타입으로 유지했습니다."
+          "NPC마다 기억과 기분, 기술을 따로 저장하고 대화와 게임 세계의 상태를 Unity에서 관리했습니다.",
+          "플레이어가 입력한 문장에 상대의 기억과 현재 상태를 덧붙여 모델에 보냈습니다.",
+          "응답 시간이 길어지거나 연결이 끊기면 게임에 저장된 상태를 바탕으로 다음 대사를 고릅니다. 오프라인에서도 같은 규칙으로 플레이할 수 있습니다."
         ],
         images: [
-          ["genworld-world.png", "실제 게임 런타임 안에서 NPC 동작을 검증한 Unity 2D world view."],
-          ["genworld-dialogue.png", "local context와 runtime rule에 따라 NPC 응답이 바뀌는 dialogue flow."],
-          ["genworld-npc-mood.png", "NPC mood/state 변화를 확인하는 상태 화면."],
-          ["genworld-skills.png", "규칙 기반 NPC 행동을 확인하기 위한 skill/behavior 화면."]
+          ["genworld-world.png", "Unity 2D로 옮긴 게임에서 NPC의 행동을 확인하는 장면"],
+          ["genworld-dialogue.png", "NPC의 기억과 현재 상황에 따라 달라지는 대화"],
+          ["genworld-npc-mood.png", "NPC의 기분과 관계가 어떻게 변했는지 확인합니다."],
+          ["genworld-skills.png", "어떤 기술을 쓸 수 있는지 살펴보는 화면"]
         ]
       },
       {
         key: "deskrelay",
         title: "DeskRelay",
-        kicker: "내부 운영 도구 / 브라우저와 모바일 제어 화면",
-        summary: "브라우저와 휴대폰에서 로컬 작업 세션을 제어하는 도구입니다. 장비 등록, 세션 유지, 연결 진단, 권한과 업데이트 화면을 구현했습니다.",
+        kicker: "여러 PC의 코딩 작업을 관리하는 내부 도구",
+        summary: "자리를 비웠을 때도 여러 PC에서 실행 중인 Claude Code 세션을 이어 가고 싶었습니다. 휴대폰이나 브라우저에서 작업을 골라도 명령은 처음 작업하던 PC에서 실행됩니다.",
         contribution: [
-          "여러 PC를 등록하고 로컬 권한과 연결 상태를 확인하는 제어 화면을 만들었습니다.",
-          "채팅, workspace 선택, 장비 전환, 설정, 권한, 업데이트 화면을 데스크톱과 모바일 양쪽으로 만들었습니다.",
-          "메인 채팅 화면에서 끝내지 않고, 매일 쓰는 데 필요한 운영 설정까지 챙겼습니다."
+          "한 서버에 여러 PC를 등록하고, PC별로 연결 상태와 실행 권한을 확인할 수 있게 했습니다.",
+          "데스크톱과 휴대폰에서 작업 폴더를 고르고, 대화를 이어 가거나 다른 PC의 세션으로 전환할 수 있습니다.",
+          "연결에 문제가 생길 때마다 로그부터 열지 않아도 되도록 진단 화면을 만들었습니다. 설정과 업데이트도 같은 도구에서 관리합니다."
         ],
         images: [
-          ["deskrelay-github-chat-session.png", "실제 workspace 대화에서 캡처한 DeskRelay 세션 화면."],
-          ["deskrelay-github-new-chat-workspace.png", "새 작업을 시작할 때 로컬 workspace와 허용 경로를 지정하는 시작 화면."],
-          ["deskrelay-new-chat-directory.png", "로컬 프로젝트를 안전하게 선택하기 위한 directory picker 흐름."],
-          ["deskrelay-device-switcher.png", "하나의 UI에서 여러 등록 장비로 제어 대상을 바꾸는 device switcher."],
-          ["deskrelay-connection-status.png", "로컬 서버와 장비 채널이 정상인지 확인하는 connection status 화면."],
-          ["deskrelay-settings-ui.png", "제품 UI 안에서 런타임 동작을 관리하는 settings 화면."],
-          ["deskrelay-github-settings-diagnostics.png", "로그를 먼저 열지 않고 실패 원인을 확인할 수 있는 diagnostics 화면."],
-          ["deskrelay-github-settings-updates.png", "일상 운영과 유지보수를 위한 update settings 화면."],
-          ["deskrelay-github-usage-mobile-chat.png", "책상 밖에서도 같은 코딩 세션을 이어가는 모바일 채팅 흐름."],
-          ["deskrelay-github-usage-mobile-instructions.png", "프로젝트 지침을 계속 확인하기 위한 모바일 instructions 탭."],
-          ["deskrelay-github-usage-mobile-permissions.png", "신뢰 범위와 기능 경계를 확인하는 모바일 permissions 화면."],
-          ["deskrelay-github-usage-mobile-sessions.png", "작업 context를 바꾸기 위한 모바일 session 목록."],
-          ["deskrelay-github-usage-mobile-skills.png", "사용 가능한 기능을 확인하는 모바일 skills/tooling 화면."]
+          ["deskrelay-github-chat-session.png", "DeskRelay에서 진행 중인 프로젝트의 대화와 작업 내역"],
+          ["deskrelay-github-new-chat-workspace.png", "새 대화를 시작할 작업 폴더와 접근을 허용할 경로를 지정합니다."],
+          ["deskrelay-new-chat-directory.png", "PC에서 프로젝트 폴더를 고르는 창"],
+          ["deskrelay-device-switcher.png", "등록한 PC 목록에서 작업할 컴퓨터를 바꿉니다."],
+          ["deskrelay-connection-status.png", "로컬 서버와 각 PC의 연결 상태"],
+          ["deskrelay-settings-ui.png", "DeskRelay의 실행 방식을 바꾸는 설정"],
+          ["deskrelay-github-settings-diagnostics.png", "연결이 끊긴 원인을 살펴보는 진단 화면"],
+          ["deskrelay-github-settings-updates.png", "DeskRelay 업데이트 설정"],
+          ["deskrelay-github-usage-mobile-chat.png", "휴대폰에서 PC의 코딩 세션을 이어 가는 모습"],
+          ["deskrelay-github-usage-mobile-instructions.png", "휴대폰에서 열어 본 프로젝트 지침"],
+          ["deskrelay-github-usage-mobile-permissions.png", "이 세션에서 허용한 작업 범위를 확인합니다."],
+          ["deskrelay-github-usage-mobile-sessions.png", "다른 작업으로 옮겨 갈 때 쓰는 모바일 세션 목록"],
+          ["deskrelay-github-usage-mobile-skills.png", "모바일에서 사용할 수 있는 스킬 목록"]
         ]
       },
       {
         key: "ops-remote",
-        title: "Ops-Cure Workflow",
-        kicker: "Discord 운영 / 작업 상태 / workflow loop",
-        summary: "Discord 스레드에서 계획, 작업 상태, 실행 메모, 인계를 기록하는 workflow 도구입니다.",
+        title: "Ops-Cure",
+        kicker: "Discord에서 작업 진행과 인계를 기록하는 도구",
+        summary: "한 작업에 대한 계획과 실행 기록, 승인 내역이 여러 대화에 흩어지면 어디까지 진행했는지 알기 어렵습니다. Discord에서 작업별로 이 기록을 모아 볼 수 있게 했습니다.",
         contribution: [
-          "작업별 상태와 담당 단계를 저장해 스레드가 바뀌어도 진행 내역을 확인할 수 있게 했습니다.",
-          "계획, 작업, 확인, 인계 상태를 Discord 메시지와 상태 값으로 표시했습니다.",
-          "Discord 스레드에서 현재 상태, 승인, 실행 기록을 확인할 수 있게 했습니다."
+          "작업마다 담당자와 진행 단계를 저장해 다른 스레드로 옮겨도 이전 기록을 찾을 수 있게 했습니다.",
+          "계획을 세우고 구현한 뒤 결과를 확인해 인계하기까지, 현재 어느 단계인지 Discord 메시지에 표시했습니다.",
+          "작업을 넘겨받는 사람이 같은 스레드에서 승인 내역과 실행 메모, 확인 결과를 읽을 수 있습니다."
         ],
         images: [
-          ["orchestration-v1-loop.png", "계획, 구현, 확인, 인계 순서를 표시한 workflow loop diagram."],
-          ["ops-cure-discord-thread.jpg", "작업 상태, 메시지, 승인, 확인 내역이 표시된 Discord 스레드."]
+          ["orchestration-v1-loop.png", "계획부터 구현, 결과 확인, 인계까지 작업이 이어지는 순서"],
+          ["ops-cure-discord-thread.jpg", "현재 작업과 관련 대화, 승인 내역, 확인 결과가 함께 보이는 Discord 스레드"]
         ]
       }
     ];
@@ -546,13 +387,16 @@
     let pageNumber = 3;
     const totalImageCount = projects.reduce((total, project) => total + project.images.length, 0);
 
-    const imagePath = (file) => file.startsWith("erp-v4-")
+    const sharedCapture = (file) => file.startsWith("oracluna/") || file.startsWith("godeok/");
+    const imagePath = (file) => sharedCapture(file)
+      ? `../../assets/images/${file}`
+      : file.startsWith("erp-v4-")
       ? `../../assets/images/sems-v4/${file}`
       : `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
 
     function renderShot([file, caption]) {
       const image = `<img src="${imagePath(file)}" alt="${caption}" loading="eager"/>`;
-      const media = file.startsWith("erp-v4-")
+      const media = file.startsWith("erp-v4-") || sharedCapture(file)
         ? `<a href="${imagePath(file)}" target="_blank" rel="noopener noreferrer">${image}</a>`
         : image;
       return `
@@ -648,6 +492,13 @@
 
     for (const project of projects) {
       appendixRoot.insertAdjacentHTML("beforeend", renderProjectIntro(project, pageNumber, totalPages));
+      const coverLink = document.querySelector(`.resume-cases a[href="#${project.key}"]`);
+      if (coverLink) {
+        appendixRoot.lastElementChild.id = project.key;
+        const pageRef = document.createElement("span");
+        pageRef.textContent = `${pageNumber}쪽`;
+        coverLink.append(pageRef);
+      }
       pageNumber += 1;
 
       for (const group of continuationGroups(project)) {

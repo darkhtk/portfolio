@@ -1,0 +1,103 @@
+.home h1 { line-height: 1.48; font-size: 22px; }
+.home h2 { font-size: 18px; }
+.home h3 { font-size: 18px; }
+.introduction { padding-block: 29px 27px; }
+.introduction em { background: linear-gradient(transparent 68%, var(--leaf) 68% 93%, transparent 93%); font-style: normal; }
+.introduction p { margin-top: 10px; max-width: 590px; color: var(--muted); }
+.stories { background: var(--mist); padding: 14px 0 11px; }
+.stories-heading, .album-head, .home-more .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.stories-heading { padding-bottom: 8px; }
+.stories-heading .signature { display: inline-flex; align-items: center; gap: 5px; color: var(--teal); min-height: 34px; font: 600 14px var(--sans); }
+.stories details { border-top: 1px solid #cadfd7; }
+.stories summary {
+  display: grid; grid-template-columns: 106px 1fr 24px; gap: 22px;
+  list-style: none; cursor: pointer; align-items: center; padding-block: 12px;
+}
+.stories summary::-webkit-details-marker { display: none; }
+.story-thumb { width: 100%; height: 58px; border-radius: 5px; object-fit: cover; }
+#ch02 .story-thumb { object-position: center 15%; }
+.home small { color: var(--teal); font: 600 14px/1.45 var(--sans); }
+.stories strong { display: block; color: var(--ink); font-size: 17px; line-height: 1.5; font-weight: 680; }
+.stories summary:is(:hover,:focus-visible) strong, .stories details[open] strong { color: var(--teal); }
+.stories summary .material-symbols-outlined { transition: transform .16s; }
+.stories details[open] .material-symbols-outlined { transform: rotate(45deg); }
+.story-body { margin: 0 18px 20px 128px; max-width: 730px; font-size: 15px; color: var(--muted); }
+.story-links, .more-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.story-links a { color: var(--teal); font-weight: 620; text-underline-offset: 4px; text-decoration: underline; padding-block: 8px; }
+.story-links a:hover, .stories-heading a:hover { color: var(--ink); }
+.album-head { padding-block: 12px; }
+.album-head [role=group], .device-switch .wrap { display: flex; align-items: center; gap: 24px; }
+.home button { color: var(--muted); font-weight: 580; font-size: 15px; border-bottom: 3px solid transparent; min-height: 44px; padding: 6px 0 3px; }
+.home button[aria-pressed=true] { color: var(--ink); border-color: var(--coral); font-weight: 720; }
+.home button:hover { color: var(--teal); }
+.device-switch { background: var(--mist); }
+.device-switch button { font-size: 14px; }
+.device-switch button[aria-pressed=true] { color: var(--teal); border-bottom: 2px solid var(--teal); }
+.device-switch span { color: var(--muted); margin-left: auto; font-size: 14px; }
+.album-mat { padding-block: 22px 18px; }
+.album-mat.mint { background: #dcf0e9; }
+.album-mat.sky { background: var(--sky); }
+.album-mat.peach { background: var(--blush); }
+.album-mat .wrap { display: grid; align-items: center; gap: 20px; }
+.count-4 .wrap { max-width: min(900px, 100% - 2 * var(--gutter)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.count-3 .wrap { max-width: min(700px, 100% - 2 * var(--gutter)); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.count-2 .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.album-mat figure { min-width: 0; text-align: center; }
+.album-mat a { display: block; cursor: zoom-in; }
+.album-mat img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 3px 12px #143d3812; }
+.album-mat:not(.count-2) img { aspect-ratio: 390/844; object-fit: contain; }
+.album-mat .album-landscape { grid-column: span 2; }
+.album-mat .album-landscape img { aspect-ratio: 2340 / 1080; }
+.album-mat figcaption { font-size: 14px; line-height: 1.55; color: var(--ink); font-weight: 600; margin-top: 10px; }
+.album-mat .case-gallery__toolbar, .album-mat .case-gallery__thumbs { display: none; }
+.album-copy { display: grid; grid-template-columns: 4fr 5fr; gap: 6%; padding-block: 24px 32px; }
+.album-mat figcaption h3 { font: inherit; }
+.album-copy h3 { margin-top: 4px; }
+.album-copy p, .home-more p { color: var(--muted); }
+.album-copy .text-link { font-size: 15px; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; }
+.home-more { padding-block: 30px; background: #f5f9fa; }
+.home-more p { max-width: 530px; font-size: 15px; margin-top: 6px; }
+.more-actions { gap: 8px; flex: 0 0 auto; }
+@media (max-width: 940px) {
+  .home-more .wrap { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 839px) {
+  .home h1 { font-size: 19px; }
+  .home h2, .home h3 { font-size: 17px; }
+  .introduction p, .album-copy p { font-size: 15px; }
+  .stories strong { font-size: 16px; }
+  .album-mat .wrap { gap: 14px; }
+}
+@media (max-width: 680px) {
+  .introduction { padding-block: 21px; }
+  .home h1 { font-size: 18px; }
+  .home h2 { font-size: 16px; }
+  .home small, .device-switch span { font-size: 13px; }
+  .stories-heading .signature { font-size: 13px; }
+  .stories summary { grid-template-columns: 76px 1fr 20px; gap: 12px; padding-block: 10px; }
+  .story-thumb { height: 52px; }
+  .stories strong { text-wrap: balance; font-size: 15px; }
+  .story-body { margin: 0 0 12px; }
+  .home button { font-size: 14px; }
+  .album-head { display: block; padding-block: 18px 8px; }
+  .album-head [role=group] { margin-top: 6px; justify-content: space-between; gap: 10px; }
+  .device-switch .wrap { gap: 12px; }
+  .album-copy { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-block: 21px; }
+  .count-4 .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .count-2 .wrap { grid-template-columns: minmax(0, 1fr); }
+  .count-3 .wrap { gap: 8px; }
+  .album-mat { padding-block: 17px; }
+  .album-mat figcaption { font-size: 13px; }
+  .more-actions a { font-size: 14px; padding-inline: 13px; }
+}
+@media (max-width: 380px) {
+  .home h1 { font-size: 17px; }
+  .home button, .device-switch span { font-size: 12px; }
+  .more-actions a { padding-inline: 8px; font-size: 13px; }
+  .stories summary { grid-template-columns: 62px 1fr 18px; gap: 10px; }
+}
+
+@media (scripting: none) {
+  .album-head [role="group"], .device-switch button, .story-links [data-jump] { display: none; }
+  .home [data-album-panel][hidden], .home [data-platform-panel][hidden] { display: block; }
+}

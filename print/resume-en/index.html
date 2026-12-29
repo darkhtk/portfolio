@@ -4,237 +4,76 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Daeki Hong - English Resume</title>
-  <meta name="description" content="A4 English resume for Daeki Hong, with selected project notes and screenshots."/>
+  <meta name="description" content="Daeki Hong’s resume. I’ve spent ten years building Unity and XR software for road design, robotics and industrial training. I’m looking for a tech lead role."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
   <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
-  <style>
-    .screen-toolbar__notice {
-      color: var(--accent);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .resume-summary-grid {
-      display: grid;
-      gap: 8px;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .project-page-title,
-    .screenshot-page-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .project-hero {
-      display: grid;
-      gap: 8mm;
-      grid-template-columns: 78mm minmax(0, 1fr);
-      align-items: start;
-    }
-
-    .project-hero__image {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--soft);
-    }
-
-    .project-hero__image img {
-      height: 66mm;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .project-hero__copy {
-      display: grid;
-      gap: 7px;
-    }
-
-    .project-live-url {
-      width: fit-content;
-      color: var(--accent-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-
-    .evidence-list {
-      margin: 0;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.7;
-    }
-
-    .evidence-list li + li {
-      margin-top: 4px;
-    }
-
-    .screenshot-grid {
-      display: grid;
-      gap: 8px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .screenshot-card {
-      break-inside: avoid;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fff;
-    }
-
-    .screenshot-card img {
-      height: 42mm;
-      object-fit: cover;
-      object-position: top center;
-      background: var(--soft);
-    }
-
-    .screenshot-card__body {
-      display: grid;
-      gap: 4px;
-      padding: 8px 10px 9px;
-    }
-
-    .screenshot-card__label {
-      color: var(--accent-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .screenshot-card__name {
-      margin: 0;
-      color: var(--muted);
-      font-size: 9.5px;
-      line-height: 1.45;
-    }
-
-    @media screen {
-      .project-hero__image,
-      .screenshot-card {
-        background: #11161D;
-      }
-    }
-
-    @media print {
-      .resume-summary-grid {
-        gap: 6px;
-      }
-
-      .screenshot-grid {
-        gap: 6px;
-      }
-
-      .project-hero {
-        gap: 6mm;
-        grid-template-columns: 66mm minmax(0, 1fr);
-      }
-
-      .project-hero__image img {
-        height: 53mm;
-      }
-
-      .screenshot-card img {
-        height: 39mm;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../../assets/css/print-resume.css"/>
 </head>
 <body>
   <div class="screen-toolbar">
     <div>
       <div class="screen-toolbar__title">English Resume</div>
-      <div class="screen-toolbar__meta">A4 resume with selected project notes and screenshots.</div>
+      <div class="screen-toolbar__meta">Daeki Hong · Experience and projects</div>
     </div>
     <div class="screen-toolbar__actions">
       <a class="screen-toolbar__link" href="../resume/">Korean resume</a>
       <a class="screen-toolbar__link" href="../../en/about/">Profile</a>
+      <button class="screen-toolbar__button screen-toolbar__button--primary" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
   <div class="document">
     <section class="page page--cover">
-      <div class="hero-grid">
-        <div class="stack-lg">
-          <div class="eyebrow">Resume</div>
-          <h1 class="display-name">Daeki Hong</h1>
-          <p class="display-title">Senior Unity/XR Systems Engineer</p>
-          <p class="lead">
-            I have spent ten years building industrial XR, BIM runtimes, digital-twin authoring tools, robotics interfaces, and VR simulators in Unity C#. Because I also install and hand over the systems, I check large-model performance, real-time input, hardware synchronization, and failure recovery early.
-          </p>
-          <div class="token-list">
-            <span class="token token--accent">Unity C# Runtime</span>
-            <span class="token token--accent">Industrial XR</span>
-            <span class="token token--accent">BIM Geometry</span>
-            <span class="token">Robotics / IK</span>
-            <span class="token">Editor Tooling</span>
-            <span class="token">Field Delivery</span>
-          </div>
+      <header class="resume-intro">
+        <div class="resume-heading">
+          <h1>Daeki Hong</h1>
+          <span>Seeking a tech lead role</span>
         </div>
+        <p class="resume-role">10 years in Unity and XR · BIM, robotics and industrial simulators</p>
+        <h2>I build tools with the people who use them.</h2>
+        <p>My favorite part of development is finding out where someone gets stuck, talking through a few ideas together and building one we can try.</p>
+        <p>On one project, the exhibit team had to wait for a developer to reconnect data in Unity every time the content changed. I built tools in DXCenter so the team could make those connections and check for errors themselves.</p>
+      </header>
 
-        <aside class="panel panel--accent">
-          <div class="panel__eyebrow">Contact</div>
-          <div class="contact-list">
-            <div><strong>Phone</strong> 010-6617-2645</div>
-            <div><strong>Email</strong> <a href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a></div>
-            <div><strong>GitHub</strong> <a href="https://github.com/darkhtk">github.com/darkhtk</a></div>
-            <div><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/daeki-hong-041947182">linkedin.com/in/daeki-hong-041947182</a></div>
-            <div><strong>Portfolio</strong> <a href="https://darkhtk.github.io/portfolio/">darkhtk.github.io/portfolio/</a></div>
-            <div><strong>Location</strong> Seoul, Korea</div>
+      <section class="resume-cases" aria-labelledby="cases-title">
+        <h2 id="cases-title">Three problems I worked on</h2>
+        <article>
+          <a href="#watchbim">WatchBIM</a>
+          <div>
+            <h3>Some parts of the road model didn’t respond to clicks.</h3>
+            <p>Unity’s raycast missed some surfaces, so I tested the mesh triangles directly. Engineers could then cut a section where they clicked and check its dimensions and slope in 2D.</p>
           </div>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">Best fit</div>
-          <p class="panel__copy">Industrial Unity simulation, XR training, BIM/digital-twin runtime, robotics control interfaces, EditorWindow tooling, and field-delivered software.</p>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">Education</div>
-          <p class="panel__copy">B.S. in Software Engineering, Korea Aerospace University.</p>
-        </aside>
-      </div>
+        </article>
+        <article>
+          <a href="#godeok-gangil-3d">Godeok Gangil 3</a>
+          <div>
+            <h3>Rotating an L-shaped desk moved it away from the wall.</h3>
+            <p>I added a mirror option on the desk’s local X axis and saved it with the layout. On a Galaxy A25, I shared the layout and opened it from another account to check the orientation.</p>
+          </div>
+        </article>
+        <article>
+          <a href="#oracluna">Oracluna</a>
+          <div>
+            <h3>A shared tarot reading shouldn’t include private notes.</h3>
+            <p>I stored feed posts separately from saved readings so the original question and notes stay private by default. Even when the app reuses a list, the server checks who can see each post.</p>
+          </div>
+        </article>
+      </section>
 
-      <div class="note-strip">
-        All screenshots come from Unity, ERP, and AI features I built.
-      </div>
-
-      <section class="stack-md">
-        <div class="section-label">Selected work</div>
-        <div class="proof-grid">
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Unity Industrial Delivery</div>
-            <h3 class="proof-card__title">VR Robot / DXCenter</h3>
-            <p class="proof-card__copy">Built a Quest 3 - Unity - Flask - RoboDK - Doosan A0912 remote operation flow and a Unity 6 URP/WebGL digital-twin authoring tool, including safety logic, calibration, validation, and non-developer EditorWindow tooling.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Problems Solved Directly</div>
-            <h3 class="proof-card__title">IK / BIM / Hardware Sync</h3>
-            <p class="proof-card__copy">I implemented a Jacobian IK solver, runtime BIM section cuts, nine EditorWindow tools, and hardware-to-Unity synchronization when existing tools did not meet the delivery requirement.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">BIM Runtime</div>
-            <h3 class="proof-card__title">WatchBIM / Unity-CrossSection</h3>
-            <p class="proof-card__copy">Delivered custom hit detection, mesh optimization, auto LOD, runtime cross-sections, 2D analysis views, slope labels, minimap, and camera tooling for large road BIM data.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Field Delivery</div>
-            <h3 class="proof-card__title">VR Simulator Collection</h3>
-            <p class="proof-card__copy">Built construction, factory, naval, FPS safety, and AR training applications with hardware integration, multiplayer mission flow, installation, operation, removal, and operator handoff.</p>
-          </article>
-        </div>
+      <section class="resume-contact" aria-label="Contact and education">
+        <dl>
+          <div><dt>Phone</dt><dd><a href="tel:+821066172645">010-6617-2645</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a></dd></div>
+          <div><dt>Location</dt><dd>Seoul, Korea</dd></div>
+          <div><dt>Portfolio</dt><dd><a href="https://darkhtk.github.io/portfolio/">darkhtk.github.io/portfolio/</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/darkhtk">github.com/darkhtk</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/daeki-hong-041947182">linkedin.com/in/daeki-hong-041947182</a></dd></div>
+        </dl>
+        <p><strong>Education</strong> B.S. in Software Engineering, Korea Aerospace University</p>
       </section>
 
       <div class="page__foot">
@@ -244,70 +83,54 @@
     </section>
 
     <section class="page">
-      <div class="stack-lg">
-        <div>
-          <div class="eyebrow">Experience</div>
-          <h2 class="section-title">Unity Engineering and Field Delivery</h2>
-        </div>
+      <div class="resume-experience">
+        <header class="resume-heading">
+          <h2 class="section-title">Experience</h2>
+          <span>Unity development, installation and operator handoff</span>
+        </header>
 
-        <div class="career-list">
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">YMX - Senior Engineer, Client Team 2</div>
-              <div class="career-item__period">2024.12 - Present</div>
-            </div>
-            <div class="career-item__role">Industrial Unity development: digital-twin authoring tools, robotics interfaces, and exhibition systems.</div>
-            <ul class="bullet-list">
-              <li>Built a Unity 6 URP/WebGL DXCenter authoring environment with nine EditorWindow tools, ScriptableObject data flow, Service Locator, EventBus, strategy-based state effects, adapter-style device integration, validation flow, and runtime preparation for non-developers.</li>
-              <li>I passed Quest 3 input through Unity and a Flask bridge to a Doosan A0912. I implemented coordinate conversion, smoothing, speed and acceleration limits, TCP/HTTP communication, calibration, and safety handling, then supported the public BEXCO demo.</li>
-              <li>Implemented an internal Jacobian IK solver to reduce RoboDK dependency, including 6-DOF tracking, damping near singularities, debug UI, and multi-robot validation.</li>
-            </ul>
-          </article>
-
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">Jangheon Industrial - Seoul Office</div>
-              <div class="career-item__period">2020.06 - 2024.12</div>
-            </div>
-            <div class="career-item__role">BIM visualization, geometry tooling, drawing tools, and engineering software.</div>
-            <ul class="bullet-list">
-              <li>Developed WatchBIM runtime features for highway BIM data, including custom hit engine, mesh optimization, auto LOD, runtime cross-section, 2D analysis viewer, slope label, minimap, and camera tools.</li>
-              <li>Built Unity-CrossSection as a reusable C# module using coroutines, NativeArray, Burst-compatible jobs, progress/cancel flow, mesh-plane intersection, caching, and shader visualization.</li>
-              <li>Developed road-design drawing tools with WPF/MVVM, MySQL, and CAD entity creation.</li>
-            </ul>
-          </article>
-
-          <article class="career-item">
-            <div class="career-item__top">
-              <div class="career-item__company">Mline Studio / Saltworks / Swink</div>
-              <div class="career-item__period">2015 - 2019</div>
-            </div>
-            <div class="career-item__role">Unity gameplay, VR simulators, Android AR safety training, RS232 device integration, multiplayer mission flow, field installation, operation, removal, and operator handoff.</div>
-            <ul class="bullet-list">
-              <li>Developed construction, factory, and naval safety training VR, FPS safety education, AR education apps, and hardware-linked XR content, then supported customer-site delivery and operator handoff.</li>
-            </ul>
-          </article>
-        </div>
-
-        <section class="stack-md">
-          <div class="section-label">Unity focus</div>
-          <div class="resume-summary-grid">
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Runtime</div>
-              <h3 class="proof-card__title">C# / Unity Runtime</h3>
-              <p class="proof-card__copy">Real-time input, coordinate conversion, state flow, camera control, simulation loops, and operator feedback inside Unity runtime.</p>
-            </article>
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Tooling</div>
-              <h3 class="proof-card__title">EditorWindow Workflow</h3>
-              <p class="proof-card__copy">Editor tooling for data mapping, validation, asset registration, and runtime preparation without requiring code changes.</p>
-            </article>
-            <article class="proof-card">
-              <div class="proof-card__eyebrow">Delivery</div>
-              <h3 class="proof-card__title">Hardware / Field</h3>
-              <p class="proof-card__copy">RS232, robot/device links, installation, demos, safety handling, and operator handoff included in the delivery scope.</p>
-            </article>
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">YMX</h3>
+            <span class="career-item__period">Dec 2024 - Present</span>
           </div>
+          <p class="career-item__role">Senior Engineer, Client Team 2 · Unity for industrial applications</p>
+          <ul class="bullet-list">
+            <li><strong>Robot control.</strong> I filtered out small hand movements from Quest 3 input and capped speed and acceleration. I routed commands through Unity and Flask to a Doosan A0912, helped calibrate the coordinates and supported the public demo at BEXCO.</li>
+            <li><strong>Inverse kinematics.</strong> After the demo I built a six-axis Jacobian solver to reduce our reliance on RoboDK. I added damping to limit sudden joint movements near singularities and measured tracking error across several robot models.</li>
+            <li><strong>DXCenter.</strong> I built nine Unity 6 editor windows to connect data, register assets and check the setup before a run. Creators could reorder the exhibit without changing code. Operators could monitor equipment and see alerts.</li>
+          </ul>
+        </article>
+
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">Jangheon Industrial</h3>
+            <span class="career-item__period">Jun 2020 - Dec 2024</span>
+          </div>
+          <p class="career-item__role">Seoul office · BIM visualization and design tools for road engineers</p>
+          <ul class="bullet-list">
+            <li><strong>WatchBIM.</strong> I reduced mesh detail for distant parts of large road models. Engineers could select a point in 3D and inspect its cross-section and slope in 2D.</li>
+            <li><strong>Unity-CrossSection.</strong> I put the section calculations in a reusable C# module. I split mesh-plane intersection tests into jobs so engineers could track progress and cancel a long calculation.</li>
+            <li><strong>Road design.</strong> I built a WPF tool using MVVM to generate CAD drawing elements from design data stored in MySQL.</li>
+          </ul>
+        </article>
+
+        <article class="career-item">
+          <div class="career-item__top">
+            <h3 class="career-item__company">Mline Studio / Saltworks / Swink</h3>
+            <span class="career-item__period">2015 - 2019</span>
+          </div>
+          <p class="career-item__role">Unity games, VR simulators and Android AR safety training</p>
+          <ul class="bullet-list">
+            <li>I designed and built a two-axis platform so trainees could feel the scaffold shift underfoot. I also connected equipment to Unity and built multiplayer missions for construction, factory and naval training.</li>
+            <li>I handled four installations at safety training centers, from setup and operation through teardown. I tested the equipment on site and showed operators how to run it.</li>
+          </ul>
+        </article>
+
+        <section class="resume-skills">
+          <h3>Technologies I use</h3>
+          <p><strong>Unity and hardware</strong> · C#, URP, WebGL, NativeArray, Burst, TCP/HTTP, RS232</p>
+          <p><strong>Web and Android</strong> · Three.js, Node.js, SQLite, Kotlin WebView, Cloudflare Workers</p>
         </section>
       </div>
 
@@ -323,27 +146,31 @@
   <script>
     const projects = [
       {
-        key: "dxcenter",
-        title: "DXCenter",
-        kicker: "Unity 6 URP / WebGL / EditorWindow tooling",
-        summary: "A digital-twin authoring tool where content creators and operators handle data mapping, validation, device setup, and runtime preparation without editing code.",
+        key: "watchbim",
+        title: "WatchBIM",
+        kicker: "Road design review in Unity and C#",
+        summary: "In design reviews, engineers needed dimensions at the exact spot they were looking at. I let them cut the road model at any angle and measure the section in 2D.",
         contribution: [
-          "Designed nine EditorWindow tools around data mapping, validation, asset registration, and runtime readiness.",
-          "Used ScriptableObject data flow, Service Locator, EventBus, strategy-based state effects, and adapter-style device integration.",
-          "I built EditorWindow tools so operators could prepare content without writing code."
+          "I simplified distant meshes and tested individual triangles where Unity’s raycast missed a surface.",
+          "I joined the segments along the cut and projected them into 2D so engineers could measure lengths and slopes.",
+          "I added mouse controls and a minimap for navigation, plus a graph of elevation along the road."
         ],
         images: [
-          ["customeditor.png", "Custom EditorWindow workflow for mapping, validation, and runtime preparation in the DXCenter authoring pipeline."]
+          ["watchbim_generated_crosssection.png", "A cross-section through the road model, with the cut edges highlighted."],
+          ["watchbim_clipping.png", "Clipping the model reveals components that would otherwise be hidden."],
+          ["watchbim_crosssection_highlight.png", "The highlight shows where the cutting plane crosses the road."],
+          ["watchbim_crosssection_Runtime2D.png", "The same section in 2D, with dimensions and slope."],
+          ["watchbim_verticalgraph.png", "A profile showing elevation and the location of structures along the road."]
         ]
       },
       {
         key: "sems-erp",
         title: "SEMS ERP",
         kicker: "Motor manufacturing MRP / Vanilla JS / Node.js / PostgreSQL / GCP",
-        summary: "I built the rules and screens that connect order specifications and BOM shortages to production, purchasing, outsourcing, actuals, and stock movements. The fictional two-motor order progresses from zero ready for assembly to two shipped.",
+        summary: "The planner uses the bill of materials to identify missing parts and decide what to make, buy or outsource. In this demo, a fictional order starts with neither motor ready for assembly and ends with both shipped.",
         contribution: [
-          "I developed the business rules, demand calculations, desktop/mobile UI, API, persistence, and demo/test deployment.",
-          "I separated planned quantities from physical stock and partial-receipt rules from partial-shipment rules. The server checks permission and version, then commits changes, audit events, and retry results in one PostgreSQL transaction.",
+          "I wrote the planning rules, built the desktop and mobile views, implemented the API and storage, and deployed the demo and test environments.",
+          "I kept planned parts separate from stock and handled partial receipts differently from partial shipments. After checking access and versions, the server saves the change, audit entry and result in one PostgreSQL transaction.",
           "Vanilla JS, Node.js, PostgreSQL (JSONB), Cloud Run/Cloud SQL. Captured on 2026-12-17 using fictional local demo data; mobile captures use browser viewports."
         ],
         images: [
@@ -386,158 +213,172 @@
         ]
       },
       {
-        key: "vr-robot",
-        title: "VR Robot Teleoperation",
-        kicker: "Quest 3 / Unity VR / Flask / RoboDK / Doosan A0912",
-        summary: "I used a Meta Quest 3 to control a Doosan industrial robot in real time. Unity handled VR input and safety filters, a Python bridge talked to RoboDK, and I later added an in-house IK solver.",
+        key: "godeok-gangil-3d",
+        title: "Godeok Gangil 3",
+        kicker: "Live website · Android app in closed testing on Google Play",
+        summary: "I used architectural plans to model 17 buildings and 1,305 apartments in Three.js. Before moving in, people can see where sunlight falls and try different arrangements for their furniture.",
         contribution: [
-          "Mapped 6DOF VR controller input into robot target commands with coordinate conversion, smoothing, and safety limits.",
-          "Built the Unity-side feedback loop and bridge assumptions needed for a live BEXCO demonstration.",
-          "Extended the stack with a Jacobian IK solver to reduce external dependency and inspect solver behavior directly."
+          "I colored each facade by hours of direct sunlight. For a single apartment, I calculated exposure at the center of each window and across the floor separately.",
+          "The site and the Kotlin app’s WebView use the same models. The app checks the versions on the device and downloads only the files that have changed.",
+          "On a Galaxy A25, I saved and reopened a layout as a guest. I then signed in and out to check that the guest layout was still on the device."
         ],
         images: [
-          ["vr_robot_expo1.png", "Public demo context: operator-facing VR robot teleoperation setup for the Doosan A0912 workflow."],
-          ["vr_robot_expo2.png", "Expo-side view of the remote operation scenario, including the robot and operator environment."],
-          ["ik_vr_control.png", "VR controller input mapped into the IK target so hand motion can drive the robot end-effector."],
-          ["ik_tcp_tracking.png", "TCP tracking view showing end-effector target following and solver response."],
-          ["ik_damping_physics.png", "Damping behavior around unstable poses, used to keep the solver usable near singularities."],
-          ["ik_debug_ui.png", "Debug UI for inspecting joints, angles, target error, and solver state during tuning."],
-          ["ik_multi_robot.png", "Multi-robot validation scene used to check that the control model was not hard-coded to one arm."]
+          ["godeok/facade.png", "Hours of direct sunlight on each facade in the web app. Yellow areas get the most sun."],
+          ["godeok/guest.png", "The Android home screen in guest mode."],
+          ["godeok/app-3d.png", "The complex in 3D on a phone held upright."],
+          ["godeok/app-chair.png", "Choosing a chair for the 59A floor plan."],
+          ["godeok/guest-save.png", "A guest’s 49A layout saved on the phone."]
         ]
       },
       {
-        key: "watchbim",
-        title: "WatchBIM",
-        kicker: "Unity BIM runtime / geometry tooling / analysis viewer",
-        summary: "A Unity BIM runtime where operators select large models, cut sections, inspect linked 2D views, and navigate with custom camera tools.",
+        key: "vr-robot",
+        title: "VR robot teleoperation",
+        kicker: "Quest 3, Unity VR, Flask, RoboDK and Doosan A0912",
+        summary: "I used a Quest 3 controller to move a Doosan A0912 in real time. We demonstrated the robot at BEXCO in Busan using RoboDK. I developed our own inverse kinematics solver after the demo.",
         contribution: [
-          "Built custom hit detection, mesh optimization, auto LOD, and model interaction flows for large BIM data.",
-          "Implemented runtime cross-sections and linked 2D analysis views for operator checks.",
-          "Added camera/minimap/graph tooling so the BIM model could be navigated and inspected in practice."
+          "I mapped six degrees of controller motion to robot coordinates in Unity, filtered hand jitter and limited the arm’s speed and range of motion.",
+          "I connected Unity to RoboDK through a Python bridge built with Flask. Releasing the control button stopped the arm.",
+          "I built a six-axis Jacobian solver to reduce our dependence on RoboDK and inspect joint angles and tracking error directly."
         ],
         images: [
-          ["watchbim_generated_crosssection.png", "Runtime cross-section made from a selected plane and highlighted for inspection."],
-          ["watchbim_clipping.png", "Clipping and selection workflow for navigating large BIM models without relying on external authoring tools."],
-          ["watchbim_crosssection_highlight.png", "Highlighted section geometry used to make runtime cuts visually clear."],
-          ["watchbim_crosssection_Runtime2D.png", "2D analysis viewer linked to the runtime section result for measurement and review."],
-          ["watchbim_verticalgraph.png", "Vertical graph view for checking elevation and structural distribution."]
+          ["vr_robot_expo1.png", "The public demonstration of the Doosan A0912 at BEXCO in Busan."],
+          ["vr_robot_expo2.png", "The operator and robot at the demonstration booth."],
+          ["ik_vr_control.png", "The controller sets the target for the tip of the robot arm."],
+          ["ik_tcp_tracking.png", "Tracking the tool center point (TCP) against its target."],
+          ["ik_damping_physics.png", "Joint movement near a singularity with damping enabled."],
+          ["ik_debug_ui.png", "Joint angles, target error and solver status during tuning."],
+          ["ik_multi_robot.png", "Comparing the same solver across several robot models."]
+        ]
+      },
+      {
+        key: "dxcenter",
+        title: "DXCenter",
+        kicker: "Digital twin authoring tools for Unity 6, URP and WebGL",
+        summary: "Every change to an LG Energy Solution exhibit meant a developer had to reconnect data to Unity scenes. I built editor tools so creators and operators could prepare an exhibit without editing code.",
+        contribution: [
+          "I built nine EditorWindow tools for registering assets, mapping data, setting up devices and checking the configuration before a run.",
+          "I stored settings in ScriptableObjects, looked up services through a service locator and sent state changes over an event bus.",
+          "I used a strategy for each visual effect and an adapter for each device interface. Creators could check data connections and undo mistakes before running the exhibit."
+        ],
+        images: [
+          ["customeditor.png", "The custom Unity editor where creators link data to a DXCenter scene and check the setup."]
         ]
       },
       {
         key: "vr-sim",
-        title: "VR Simulator Collection",
-        kicker: "Construction / factory / naval training systems",
-        summary: "Field-delivered VR and AR training projects across construction, factory, and naval scenarios. These projects show installation work, device handling, scripted training flow, and operator handoff.",
+        title: "VR and AR training simulators",
+        kicker: "Construction safety, factory procedures and naval training",
+        summary: "I visited construction sites and factories to see the order in which people did the work. In the simulators, the timing mattered: what trainees felt underfoot had to match what they saw in the headset.",
         contribution: [
-          "Implemented safety training scenes, mission progression, event triggers, and feedback loops in Unity.",
-          "Handled device integration and field constraints such as installation, operation, teardown, and customer handoff.",
-          "Built scenarios where timing, spatial clarity, and training intent mattered more than visual decoration."
+          "I used the trainee’s actions in Unity to trigger equipment responses and advance the exercise.",
+          "For scaffold training, I designed and built a platform that tilts on two axes to simulate losing balance.",
+          "I handled installation, operation and teardown four times at safety training centers. I tested the equipment on site and showed operators how to run each exercise."
         ],
         images: [
-          ["vr_construction_standby.png", "Construction safety simulator standby state, used before entering the accident-prevention training sequence."],
-          ["vr_construction_falling.png", "Falling accident scenario for construction-site hazard training."],
-          ["vr_construction_scaffold.png", "Scaffold scenario focused on spatial awareness and unsafe-work recognition."],
-          ["vr_lcm_cockpit.png", "Landing craft cockpit simulator view with operator controls and training instrumentation."],
-          ["vr_lcm_steering.png", "Steering interface training for naval simulator operation."],
-          ["vr_lghaus_safety.png", "Factory safety training scene for LG Hausys, centered on operator awareness."],
-          ["vr_lghaus_accident.png", "Factory accident scenario used to teach hazard response and procedure memory."],
-          ["vr_lghaus_maintenance.png", "Maintenance training context with equipment-state and procedure cues."],
-          ["vr_lghaus_printer.png", "Printer/equipment scenario showing the industrial training environment."]
+          ["vr_construction_standby.png", "The construction simulator before a safety exercise begins."],
+          ["vr_construction_falling.png", "A construction exercise on the risk of falling from height."],
+          ["vr_construction_scaffold.png", "Checking footing and nearby hazards on a scaffold."],
+          ["vr_lcm_cockpit.png", "Controls and instruments in the simulated landing craft."],
+          ["vr_lcm_steering.png", "Steering practice in the landing craft simulator."],
+          ["vr_lghaus_safety.png", "An LG Hausys exercise on equipment hazards and operating procedures."],
+          ["vr_lghaus_accident.png", "Practicing how to respond to a factory accident."],
+          ["vr_lghaus_maintenance.png", "The maintenance exercise shows the equipment state alongside the next steps."],
+          ["vr_lghaus_printer.png", "The industrial printing press in the factory safety exercise."]
         ]
       },
       {
         key: "neostalgia",
         title: "Neostalgia",
-        kicker: "XR exhibition / visitor memory pipeline / official selection",
-        summary: "I turned visitor interviews into generated stories and visual assets, then placed them in a Unity XR exhibition. The project was selected by BIFAN XR Beyond Reality and received an MSIT citation.",
+        kicker: "A Unity XR exhibition based on visitors’ memories",
+        summary: "I turned visitors’ memories into stories and scenes they could explore in XR. BIFAN selected the project for XR Beyond Reality, and it received a Minister’s Citation from the Ministry of Science and ICT.",
         contribution: [
-          "I put Whisper interviews, GPT stories, drawing and object assets, and skyboxes into the Unity XR runtime.",
-          "I built the visitor input screens, XR transitions, dashboard, and on-site controls.",
-          "Operators could check generation status and failure reasons from the dashboard during the exhibition."
+          "I used Whisper to transcribe interviews and GPT to shape each story. I brought visitors’ drawings, 3D objects and skyboxes together in Unity.",
+          "I built the interview screens and the transition into the finished XR scene.",
+          "I also helped run the exhibition. I built a dashboard so operators could see which step was running and why a scene had failed to generate."
         ],
         images: [
-          ["neostalgia_skybox.png", "Immersive skybox result used as the final XR memory environment."],
-          ["neostalgia_dialogue.png", "Dialogue and input screen for collecting visitor memories during the exhibition."],
-          ["neostalgia_drawing.png", "Visitor drawing material used as part of the memory-based exhibition pipeline."],
-          ["neostalgia_object.png", "3D object asset placed into the XR scene composition."]
+          ["neostalgia_skybox.png", "The skybox surrounding the visitor in the finished XR scene."],
+          ["neostalgia_dialogue.png", "The interview screen where a visitor describes a memory."],
+          ["neostalgia_drawing.png", "A visitor’s drawing used to build the scene."],
+          ["neostalgia_object.png", "A 3D object placed in the visitor’s XR scene."]
         ]
       },
       {
         key: "oracluna",
-        title: "Oracluna Tarot",
-        kicker: "Mobile-first web app / 78-card wheel / Qdrant RAG / Docker",
-        url: "https://oracluna.com/",
+        title: "Oracluna",
+        kicker: "Mobile web app on Cloudflare Workers, Vectorize, D1 and R2",
+        url: "https://www.oracluna.com/?lang=en",
         urlLabel: "oracluna.com",
-        summary: "At oracluna.com, users choose a concern, shuffle and cut the deck, pick from a 78-card wheel, receive an interpretation, and save or share the result. The flow uses one, three, or seven cards according to the concern.",
+        summary: "I built a tarot app in Korean and English. Visitors can try fictional readings in five categories without sharing personal details. Members can save their tarot readings or share them with the community.",
         contribution: [
-          "Built a draggable 78-card wheel with direct card selection and separate slots for chosen cards. Card spacing and scale are calculated so one-, three-, and seven-card spreads stay inside the mobile viewport.",
-          "Built a Qdrant-backed RAG pipeline combining the question, spread position, card, orientation, and retrieved knowledge, with provider adapters for local Ollama development and OpenAI API deployment.",
-          "I automated checks for 78 PNGs, 78 SVGs, 78 metadata files, and 170 retrieval records, and handled iOS Web Audio, pre-generated share posters, and Docker/NAS deployment."
+          "Readers draw one, three or seven cards from a wheel of 78. I use the question, draw order, position and orientation to find references for the full reading and each card.",
+          "I store feed posts separately from the private library. A post contains the summary and card images, leaving out the original question and personal notes.",
+          "The app reuses a list only after the server checks visibility and confirms nothing changed. I timed ten return visits per version on a PC emulating a phone. Median time to show the posts fell from 578 to 371 ms."
         ],
         images: [
-          ["oracluna-question.jpg", "Opening screen for choosing today's, monthly, other, or deeper concerns."],
-          ["oracluna-cut.jpg", "Three cut piles recombining from the pile selected by the user."],
-          ["oracluna-card-wheel.jpg", "Draggable 78-card wheel with direct selection from the card faces."],
-          ["oracluna-three-card-reveal.jpg", "Three-card monthly reading showing upright and reversed orientation."],
-          ["oracluna-save-share.jpg", "Completed reading with save, share, and restart actions."]
+          ["oracluna/en-home.png", "Oracluna’s home screen and navigation tabs."],
+          ["oracluna/en-two.png", "Two cards drawn, with one slot left to fill."],
+          ["oracluna/sample-answer.png", "A fictional seven-card reading about a picture book illustrator."],
+          ["oracluna/en-picker.png", "Choosing a saved reading to share."],
+          ["oracluna/en-audience.png", "A post can be private, visible to friends or open to all members."]
         ]
       },
       {
         key: "genworld",
         title: "GenWorld",
-        kicker: "Unity 2D / NPC state system / offline play",
-        summary: "A Unity 2D RPG prototype with NPC state, dialogue, skills, and offline play. GenWorld falls back to its rule-based dialogue graph when the optional LLM service is unavailable.",
+        kicker: "A Unity 2D RPG prototype with local dialogue generation",
+        summary: "I wanted conversations to keep going even when the local language model stopped responding. If Ollama times out or goes offline, the same character continues with dialogue I wrote in advance.",
         contribution: [
-          "Connected LLM dialogue to a rule-based graph that takes over when the optional service is unavailable.",
-          "Modeled NPC mood, dialogue, skills, and world state as runtime systems inside Unity.",
-          "Used deterministic rules and runtime state inspection to keep the prototype playable offline."
+          "I kept world state in Unity and gave each character a separate memory, mood and set of skills.",
+          "I sent the player’s words to the model along with the character’s memories and current state.",
+          "The dialogue tree uses the same state to choose the next line offline. I could inspect those values in Unity while the game was running."
         ],
         images: [
-          ["genworld-world.png", "Unity 2D world view used to validate NPC behavior inside an actual game runtime."],
-          ["genworld-dialogue.png", "Dialogue flow where NPC response is driven by local context and runtime rules."],
-          ["genworld-npc-mood.png", "NPC mood and state view used to check behavior changes."],
-          ["genworld-skills.png", "Skill and behavior view for checking rule-based NPC actions."]
+          ["genworld-world.png", "The Unity 2D game world where I tested character behavior."],
+          ["genworld-dialogue.png", "A conversation that reflects the character’s memories and current situation."],
+          ["genworld-npc-mood.png", "Changes in a character’s mood and relationships."],
+          ["genworld-skills.png", "The skills available to a character."]
         ]
       },
       {
         key: "deskrelay",
         title: "DeskRelay",
-        kicker: "Internal tool / browser and mobile controls",
-        summary: "A tool for controlling local work sessions from a browser or phone. It includes device registration, session continuity, diagnostics, permissions, and updates.",
+        kicker: "An internal tool for managing coding sessions across PCs",
+        summary: "I wanted to pick up a Claude Code session from my phone while I was away from my desk. I built DeskRelay so I could switch between PCs in a browser or the app while each session kept running on its original machine.",
         contribution: [
-          "Built the controls for multiple devices, local execution, connection diagnostics, and daily use.",
-          "Built desktop and mobile screens for chat, workspace selection, device switching, settings, permissions, and updates.",
-          "I also built the connection and update settings needed to use it every day."
+          "I registered multiple PCs with one server and added controls to check each connection and review local permissions.",
+          "On desktop and mobile, I can choose a project folder, continue a conversation or switch to a session on another PC.",
+          "I added connection diagnostics so I could investigate failures without opening the logs first. I manage settings and updates there too."
         ],
         images: [
-          ["deskrelay-chat-ui.png", "Desktop chat UI for controlling a local coding session from the browser."],
-          ["deskrelay-github-chat-session.png", "Session screen captured from a working workspace conversation."],
-          ["deskrelay-new-chat-directory.png", "Directory picker flow for choosing a local project safely."],
-          ["deskrelay-device-switcher.png", "Device switcher showing how one UI can route control to multiple registered machines."],
-          ["deskrelay-connection-status.png", "Connection status screen for checking the local server and device channel."],
-          ["deskrelay-settings-ui.png", "Settings screen for changing runtime behavior."],
-          ["deskrelay-github-settings-diagnostics.png", "Diagnostics screen for checking failures without diving into logs first."],
-          ["deskrelay-github-settings-updates.png", "Update settings used for daily maintenance."],
-          ["deskrelay-github-usage-mobile-chat.png", "Mobile chat flow for continuing the same coding session away from the desk."],
-          ["deskrelay-github-usage-mobile-instructions.png", "Mobile instructions tab for keeping project guidance visible."],
-          ["deskrelay-github-usage-mobile-permissions.png", "Mobile permissions screen showing allowed capabilities."],
-          ["deskrelay-github-usage-mobile-sessions.png", "Mobile session list for switching work contexts."],
-          ["deskrelay-github-usage-mobile-skills.png", "Mobile skills screen showing available tools."]
+          ["deskrelay-chat-ui.png", "A local coding session open in a desktop browser."],
+          ["deskrelay-github-chat-session.png", "A conversation from an active project in DeskRelay."],
+          ["deskrelay-new-chat-directory.png", "Choosing a project folder on the host PC."],
+          ["deskrelay-device-switcher.png", "Switching between registered computers."],
+          ["deskrelay-connection-status.png", "Connection status for the local server and the device."],
+          ["deskrelay-settings-ui.png", "Settings that control how DeskRelay runs."],
+          ["deskrelay-github-settings-diagnostics.png", "Diagnostics for investigating a connection problem."],
+          ["deskrelay-github-settings-updates.png", "DeskRelay update settings."],
+          ["deskrelay-github-usage-mobile-chat.png", "Continuing a desktop coding session on a phone."],
+          ["deskrelay-github-usage-mobile-instructions.png", "Project instructions in the mobile app."],
+          ["deskrelay-github-usage-mobile-permissions.png", "Actions allowed in the current session."],
+          ["deskrelay-github-usage-mobile-sessions.png", "Switching sessions from a phone."],
+          ["deskrelay-github-usage-mobile-skills.png", "Skills available in the mobile app."]
         ]
       },
       {
         key: "ops-remote",
-        title: "Ops-Cure Workflow",
-        kicker: "Discord operations / task state / workflow loop",
-        summary: "Discord threads store the plan, execution notes, current status, and handoff for each task.",
+        title: "Ops-Cure",
+        kicker: "Task history and handoffs in Discord",
+        summary: "When plans, approvals and execution notes are scattered across conversations, it’s hard to tell where a task stands. I built a way to follow each task in Discord.",
         contribution: [
-          "Stored task state and ownership so progress remains visible when work moves between threads.",
-          "Displayed planning, work, checks, and handoff as named states in Discord.",
-          "The Discord thread shows task state, messages, approvals, and checks."
+          "I stored the owner and current step with the task so its history stayed available when work moved to another thread.",
+          "Discord messages show whether the task is in planning, implementation, review or handoff.",
+          "The next person can read the approvals, execution notes and check results in the same thread."
         ],
         images: [
-          ["orchestration-v1-loop.png", "Workflow loop diagram showing planning, implementation, checks, and handoff in order."],
-          ["ops-cure-discord-thread.jpg", "Discord thread showing task state, messages, approvals, and checks."]
+          ["orchestration-v1-loop.png", "How a task moves from planning through implementation and review to handoff."],
+          ["ops-cure-discord-thread.jpg", "A Discord thread with the current step, messages, approvals and review results."]
         ]
       }
     ];
@@ -546,13 +387,16 @@
     let pageNumber = 3;
     const totalImageCount = projects.reduce((total, project) => total + project.images.length, 0);
 
-    const imagePath = (file) => file.startsWith("erp-v4-")
+    const sharedCapture = (file) => file.startsWith("oracluna/") || file.startsWith("godeok/");
+    const imagePath = (file) => sharedCapture(file)
+      ? `../../assets/images/${file}`
+      : file.startsWith("erp-v4-")
       ? `../../assets/images/sems-v4/${file}`
       : `./assets/${file.replace(/\.[^.]+$/, ".jpg")}`;
 
     function renderShot([file, caption]) {
       const image = `<img src="${imagePath(file)}" alt="${caption}" loading="eager"/>`;
-      const media = file.startsWith("erp-v4-")
+      const media = file.startsWith("erp-v4-") || sharedCapture(file)
         ? `<a href="${imagePath(file)}" target="_blank" rel="noopener noreferrer">${image}</a>`
         : image;
       return `
@@ -648,6 +492,13 @@
 
     for (const project of projects) {
       appendixRoot.insertAdjacentHTML("beforeend", renderProjectIntro(project, pageNumber, totalPages));
+      const coverLink = document.querySelector(`.resume-cases a[href="#${project.key}"]`);
+      if (coverLink) {
+        appendixRoot.lastElementChild.id = project.key;
+        const pageRef = document.createElement("span");
+        pageRef.textContent = `Page ${pageNumber}`;
+        coverLink.append(pageRef);
+      }
       pageNumber += 1;
 
       for (const group of continuationGroups(project)) {

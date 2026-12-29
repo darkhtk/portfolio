@@ -1,108 +1,90 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Neostalgia · 케이스 스터디 | 홍대기</title>
-<meta name="description" content="Neostalgia에서 Whisper 인터뷰, GPT 서사, Skybox·Meshy 자산을 Unity XR 장면에 배치하고 전시를 운영했습니다. BIFAN 선정, 과기정통부 장관 표창."/>
-<meta property="og:title" content="Neostalgia · 케이스 스터디"/>
-<meta property="og:description" content="Whisper 인터뷰와 GPT 서사, Skybox·Meshy 자산을 Unity XR 장면에 배치한 Neostalgia 전시."/>
+<title>Neostalgia · 관람객의 기억으로 만든 XR 전시 | 홍대기</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/projects/neostalgia/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/neostalgia/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/neostalgia/"/>
+<meta name="description" content="관람객의 이야기를 바탕으로 Unity에서 XR 장면을 만들고 전시 운영을 맡았습니다. Neostalgia는 BIFAN XR에 선정됐고 과학기술정보통신부 장관 표창을 받았습니다."/>
+<meta property="og:title" content="Neostalgia · 관람객의 기억으로 만든 XR 전시"/>
+<meta property="og:description" content="관람객이 기억에 남는 장소를 들려주면 그 이야기를 바탕으로 배경과 사물을 만들어 Unity XR 장면에 배치했습니다."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/neostalgia_skybox.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/projects/neostalgia/"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Neostalgia · 케이스 스터디"/>
-<meta name="twitter:description" content="Whisper 인터뷰와 GPT 서사, Skybox·Meshy 자산을 Unity XR 장면에 배치한 Neostalgia 전시."/>
+<meta name="twitter:title" content="Neostalgia · 관람객의 기억으로 만든 XR 전시"/>
+<meta name="twitter:description" content="관람객이 기억에 남는 장소를 들려주면 그 이야기를 바탕으로 배경과 사물을 만들어 Unity XR 장면에 배치했습니다."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/neostalgia_skybox.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../assets/css/portfolio-dark.css"/>
+<script src="../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../#ch01" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../#profile" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>홍대기<span class="signature">Daeki Hong</span></a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="../../" class="nav-link">홈</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">프로젝트</a>
+        <a href="../../engineering/" class="nav-link">기술 노트</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">프로필</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">KO</span>
-          <a href="../../en/projects/neostalgia/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">EN</a>
-        </div>
-        <button data-mobile-menu-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="언어"><span aria-current="true">KO</span><a href="../../en/projects/neostalgia/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="메인 메뉴">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="메뉴 닫기" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span>→</span></a>
-        <a href="../../#ch01" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span>→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span>→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span>→</span></a>
-        <a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span>→</span></a>
-        <a href="../../#profile" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span>→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">KO</span>
-        <a href="../../en/projects/neostalgia/" class="px-3 py-2 text-text-secondary border border-hairline">EN</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="메뉴">
+      <div class="drawer-top">홍대기<button type="button" class="menu-button" data-mobile-menu-close aria-label="메뉴 닫기"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">홈</a>
+        <a href="../../projects/" aria-current="location">프로젝트</a>
+        <a href="../../engineering/">기술 노트</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">프로필</a>
+        <a href="../../print/resume/" class="text-link">이력서</a>
+        <a href="../../print/ko-portfolio/" class="text-link">인쇄용 포트폴리오</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// industrial · xr · ai pipeline · awarded</div>
-          <h1 class="display-hero text-text-primary kr-balance">Neostalgia.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">visitor interview → ai content → live exhibition</p>
+          <div class="kicker kicker-cyan">XR · 관람객 참여형 전시</div>
+          <h1 class="display-hero">Neostalgia</h1>
+          <p class="text-[13px] text-text-secondary">Unity XR · Whisper · GPT · Skybox · Meshy</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            관람객 인터뷰를 Whisper로 받아 GPT로 서사를 만들고, Skybox와 Meshy로 만든 자산을 Unity XR 장면에 배치했습니다. 현장 대시보드와 전시 운영도 맡았습니다. 이 프로젝트는 <strong class="text-text-primary font-semibold">BIFAN XR에 선정</strong>됐고 <strong class="text-text-primary font-semibold">과기정통부 장관 표창</strong>을 받았습니다.
+            관람객이 기억에 남는 장소를 이야기하면 그 풍경을 전시장에서 직접 둘러볼 수 있게 했습니다. 저는 인터뷰를 바탕으로 만든 배경과 사물을 <strong class="text-text-primary font-semibold">Unity XR 장면에 배치</strong>하고 <strong class="text-text-primary font-semibold">현장 대시보드 개발과 전시 운영</strong>을 맡았습니다.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#pipeline" class="btn-cyan">파이프라인 <span>↓</span></a>
-            <a href="../../#ch01" class="btn-ghost">Industrial <span>↗</span></a>
+            <a href="#pipeline" class="btn-cyan">체험 과정 <span>↓</span></a>
+            <a href="../../projects/" class="btn-ghost">프로젝트 목록 <span>↗</span></a>
           </div>
           <div class="flex flex-wrap gap-2">
-            <span class="chip-amber chip">BIFAN Selection</span><span class="chip-amber chip">MSIT 장관표창</span>
+            <span class="chip-amber chip">BIFAN XR 선정</span><span class="chip-amber chip">과기정통부 장관 표창</span>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>whisper · stt</span>
-            <span class="dot"></span><span>gpt narrative</span>
-            <span class="dot"></span><span>skybox · meshy</span>
-            <span class="dot"></span><span>live exhibition</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>WORLD</span><span class="text-text-muted">SKYBOX</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../assets/images/neostalgia_skybox.png" alt="Neostalgia skybox"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>전시 장면</span><span class="text-text-muted">Skybox 배경</span></div>
+            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../assets/images/neostalgia_skybox.png" alt="눈 덮인 길 너머로 노을과 은하수가 보이는 XR 풍경"/></div>
           </div>
         </div>
       </div>
@@ -110,59 +92,59 @@
 
     <section id="pipeline" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ PIPELINE ]</span>
-        <span class="kicker text-text-secondary">INTERVIEW → CONTENT → XR</span>
+        <span class="tag">체험 과정</span>
+        <span class="kicker text-text-secondary">인터뷰에서 XR 장면까지</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-3">
-        <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-2">// input</div><div class="font-display font-bold text-lg text-text-primary">Visitor Interview</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">관람객 인터뷰 — 음성으로 회상·기억·장소 수집.</p></div>
+        <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-2">인터뷰</div><div class="font-display font-bold text-lg text-text-primary">기억에 남은 장소</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">관람객이 기억에 남는 장소와 그곳에서 겪은 일을 들려줍니다.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-2">// stt</div><div class="font-display font-bold text-lg text-text-primary">Whisper</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">음성 → 텍스트 변환. 실시간 운영 흐름에 끼우기 위한 응답 시간 검증.</p></div>
+        <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-2">음성 인식</div><div class="font-display font-bold text-lg text-text-primary">Whisper</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Whisper로 인터뷰를 글로 옮깁니다. 관람객이 다음 장면까지 얼마나 기다려야 할지 가늠하려고 변환 시간을 측정했습니다.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-2">// narrative</div><div class="font-display font-bold text-lg text-text-primary">GPT</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">관람객 발화에서 서사 시드 추출. 전시 컨텍스트에 맞는 형태로 정제.</p></div>
+        <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-2">이야기 구성</div><div class="font-display font-bold text-lg text-text-primary">GPT</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">인터뷰에서 장면을 구성할 단서를 골라 전시에 쓸 이야기로 정리합니다.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">04</span><div class="kicker kicker-cyan mb-2">// visual</div><div class="font-display font-bold text-lg text-text-primary">Skybox + Meshy</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">서사 시드 → 시각 자산 생성. Skybox 환경 + Meshy 오브젝트.</p></div>
+        <div class="lane"><span class="lane-num">04</span><div class="kicker kicker-cyan mb-2">배경과 사물</div><div class="font-display font-bold text-lg text-text-primary">Skybox와 Meshy</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">이야기에 나오는 풍경은 Skybox로, 그 안에 놓일 사물은 Meshy로 만듭니다.</p></div>
         <div class="lane-arrow">↓</div>
-        <div class="lane"><span class="lane-num">05</span><div class="kicker kicker-cyan mb-2">// xr</div><div class="font-display font-bold text-lg text-text-primary">Live XR Experience</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">생성된 콘텐츠가 즉시 XR 경험으로 배치. 실 전시 운영자 대시보드로 모니터링.</p></div>
+        <div class="lane"><span class="lane-num">05</span><div class="kicker kicker-cyan mb-2">전시 운영</div><div class="font-display font-bold text-lg text-text-primary">Unity XR</div><p class="mt-2 text-[13px] text-text-secondary leading-relaxed">배경과 사물이 만들어지면 곧바로 XR 장면에 배치하고 현장 대시보드에서 진행 상황을 확인합니다.</p></div>
       </div>
     </section>
 
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ MEDIA ]</span>
-        <span class="kicker text-accent-cyan">DEMO / ARTICLES</span>
+        <span class="tag">전시 영상</span>
+        <span class="kicker text-accent-cyan">작품 소개와 보도</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-8">
         <div class="media-frame video order-2 mx-auto w-full max-w-6xl">
-          <iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia 관람객 참여형 XR 전시 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="card ticks order-1 p-6 sm:p-8"><span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-amber mb-4">// public records</div>
-          <h2 class="display-section text-text-primary kr-balance">공식 선정과 기사.</h2>
-          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">BIFAN XR 공식 선정 페이지와 과학기술정보통신부 장관상 보도 기사를 함께 연결했습니다.</p>
+        <div class="card order-1 p-6 sm:p-8">
+          <div class="kicker kicker-amber mb-4">전시 이력</div>
+          <h2 class="display-section text-text-primary kr-balance">BIFAN XR 선정과 장관 표창</h2>
+          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">부천국제판타스틱영화제(BIFAN)는 Neostalgia를 XR 부문에 선정했습니다. 이 작품은 과학기술정보통신부 장관 표창도 받았습니다.</p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="https://plus.bifan.kr/eng/program/xr_experience_view.asp?actEvent=view&amp;pk_seq=818" target="_blank" rel="noopener noreferrer" class="btn-ghost">BIFAN XR <span aria-hidden="true">↗</span></a>
-            <a href="https://zdnet.co.kr/view/?no=20251210163700" target="_blank" rel="noopener noreferrer" class="btn-ghost">ZDNet article <span aria-hidden="true">↗</span></a>
-            <a href="https://www.youtube.com/watch?v=wz6HslgOnl8" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube <span aria-hidden="true">↗</span></a>
+            <a href="https://plus.bifan.kr/eng/program/xr_experience_view.asp?actEvent=view&amp;pk_seq=818" target="_blank" rel="noopener noreferrer" class="btn-ghost">BIFAN 작품 소개 <span aria-hidden="true">↗</span></a>
+            <a href="https://zdnet.co.kr/view/?no=20251210163700" target="_blank" rel="noopener noreferrer" class="btn-ghost">지디넷코리아 기사 <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/watch?v=wz6HslgOnl8" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube에서 보기 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ SHOTS ]</span>
-          <span class="kicker text-accent-cyan">EXHIBITION SURFACES</span>
+          <span class="tag">전시 장면</span>
+          <span class="kicker text-accent-cyan">관람객이 헤드셋으로 보는 화면</span>
           <span class="line"></span>
         </div>
         <div class="h-scroll">
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_01</span><span class="text-text-muted">SKYBOX</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_skybox.png" alt="skybox"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">generated skybox</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_02</span><span class="text-text-muted">OBJECT</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_object.png" alt="object"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">meshy object</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_03</span><span class="text-text-muted">DIALOGUE</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_dialogue.png" alt="dialogue"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">narrative dialogue</figcaption></figure>
-          <figure class="w-80 sm:w-96"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>S_04</span><span class="text-text-muted">DRAWING</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_drawing.png" alt="drawing"/></div></div><figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">visitor drawing</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>배경</span><span class="text-text-muted">Skybox</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_skybox.png" alt="눈길 너머 은하수 앞에 빛나는 테두리가 떠 있는 장면"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">Skybox로 만든 설경이 관람객을 둘러쌉니다.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>사물</span><span class="text-text-muted">Meshy</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_object.png" alt="눈 덮인 길에서 노란 액자를 손에 들어 올린 모습"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">관람객이 액자를 들어 그 안의 풍경을 가까이 들여다봅니다.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>대화</span><span class="text-text-muted">질문</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_dialogue.png" alt="별이 가득한 화면에 기억을 묻는 질문과 응답 안내가 표시된 모습"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">화면에 나타난 질문을 보고 관람객이 자신의 이야기를 들려줍니다.</figcaption></figure>
+          <figure class="w-80 sm:w-96"><div class="term-window"><div class="card-bar"><span>그림</span><span class="text-text-muted">손동작</span></div><div class="media-frame aspect-[4/3]"><img src="../../assets/images/neostalgia_drawing.png" alt="별이 보이는 공간에 손끝으로 그린 흰 선들"/></div></div><figcaption class="mt-2 text-[13px] text-text-muted">관람객이 손을 움직여 공간에 그림을 그립니다.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -170,31 +152,28 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">관련 작업.</h2>
+          <div class="kicker kicker-cyan mb-4">Unity</div>
+          <h2 class="display-section text-text-primary kr-balance">관련 프로젝트</h2>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="../vr-robot/" class="btn-ghost">VR Robot <span>↗</span></a>
+          <a href="../vr-robot/" class="btn-ghost">VR 로봇 원격 조작 <span>↗</span></a>
           <a href="../watchbim/" class="btn-ghost">WatchBIM <span>↗</span></a>
-          <a href="../../#ch01" class="btn-ghost">Industrial <span>↗</span></a>
+          <a href="../../projects/" class="btn-ghost">프로젝트 목록 <span>↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../#ch01" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../#profile" class="hover:text-accent-cyan">profile</a>
-        <a href="../../en/projects/neostalgia/" class="hover:text-accent-cyan">en</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../print/resume/">이력서</a>
+        <a href="../../print/ko-portfolio/">인쇄용 포트폴리오</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">neostalgia · xr ai pipeline · BIFAN · MSIT · © 2026</div>
     </div>
   </footer>
 

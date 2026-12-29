@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Oracluna Tarot · Mobile RAG Product | Daeki Hong</title>
-<meta name="description" content="A mobile tarot web app for entering a question, selecting from 78 cards, reading the result, saving it, and sharing it."/>
-<meta property="og:title" content="Oracluna Tarot · Mobile RAG Product"/>
-<meta property="og:description" content="A mobile tarot product with direct 78-card selection, readings based on the question and card data, saving, and sharing."/>
+<title>Oracluna · Tarot readings and community | Daeki Hong</title>
+<meta name="description" content="I built Oracluna in Korean and English. Visitors can try a sample reading, draw their own tarot cards and share a reading while keeping their notes private."/>
+<meta property="og:title" content="Oracluna · Tarot readings and community"/>
+<meta property="og:description" content="I built Oracluna in Korean and English. Visitors can try a sample reading, draw their own tarot cards and share a reading while keeping their notes private."/>
 <meta property="og:type" content="article"/>
-<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna-three-card-reveal.jpg"/>
+<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna/share-preview.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/ai-systems/oracluna-tarot/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Oracluna Tarot · Mobile RAG Product"/>
-<meta name="twitter:description" content="From question entry and direct card selection to a reading based on card data, saving, and sharing."/>
-<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna-three-card-reveal.jpg"/>
+<meta name="twitter:title" content="Oracluna · Tarot readings and community"/>
+<meta name="twitter:description" content="I built Oracluna in Korean and English. Visitors can try a sample reading, draw their own tarot cards and share a reading while keeping their notes private."/>
+<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna/share-preview.png"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/en/ai-systems/oracluna-tarot/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/ai-systems/oracluna-tarot/"/>
 <link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/ai-systems/oracluna-tarot/"/>
@@ -23,139 +23,314 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/project-captures.css"/>
+<link rel="stylesheet" href="../../../assets/css/oracluna-case.css"/>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
-<body class="overflow-x-hidden font-body antialiased">
+<body class="project-case oracluna-case font-body antialiased">
 <div class="relative">
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../" class="nav-link is-active">ai</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link" aria-current="location">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../ai-systems/oracluna-tarot/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] tracking-wide text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">[ oracluna.com <span aria-hidden="true">&nearr;</span> ]</a>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../ai-systems/oracluna-tarot/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline"><div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div><button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">&rarr;</span></a><a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">&rarr;</span></a><a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">&rarr;</span></a><a href="../" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">ai systems <span aria-hidden="true">&rarr;</span></a><a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest"><a href="../../../ai-systems/oracluna-tarot/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a><span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span></div>
-      <div class="mt-auto pt-6 border-t border-hairline"><a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan w-full justify-center normal-case tracking-normal">oracluna.com <span aria-hidden="true">&nearr;</span></a></div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/" aria-current="location">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-        <div class="lg:col-span-7 flex flex-col gap-7">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// mobile tarot web app · rag · live</div>
-          <h1 class="display-hero text-text-primary">Oracluna Tarot.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">concern → cut → 78-card wheel → save / share</p>
-          <p class="max-w-2xl border-l-2 border-accent-cyan/40 pl-5 text-[15px] leading-[1.85] text-text-secondary sm:text-base">The concern sets the card count. Users shuffle and cut the deck, then pick from a 78-card wheel. I send the question, spread position, orientation, and retrieved card notes to the model. The result can be saved or shared as an image.</p>
-          <div class="flex flex-wrap items-center gap-3"><a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan normal-case tracking-normal">oracluna.com <span aria-hidden="true">&nearr;</span></a><a href="#demo-video" class="btn-ghost">Watch video <span aria-hidden="true">&darr;</span></a><a href="#experience" class="btn-ghost">Product flow <span aria-hidden="true">&darr;</span></a></div>
-          <div class="flex flex-wrap gap-2"><span class="chip chip-cyan">Mobile-first</span><span class="chip">Vanilla JavaScript</span><span class="chip">Qdrant RAG</span><span class="chip">Ollama / OpenAI</span><span class="chip">Docker · NAS</span></div>
-        </div>
-        <div class="min-w-0 lg:col-span-5"><div class="term-window ticks mx-auto max-w-[360px]"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>READING_03</span><span class="text-success-green">LIVE</span></div><div class="media-frame aspect-[456/856] border-t border-hairline"><img src="../../../assets/images/oracluna-three-card-reveal.jpg" alt="Three-card reveal in Oracluna Tarot" loading="eager"/></div></div></div>
+    <section class="case-section" aria-labelledby="case-title">
+      <div class="case-intro">
+        <p class="kicker kicker-amber">Mobile web · Korean and English</p>
+        <h1 id="case-title" class="display-hero mt-4 text-text-primary">Oracluna</h1>
+        <p class="case-intro__lead">I built Oracluna for people who want to ask a question, draw their own tarot cards and jot down what they might try next. I’d hesitate to type a private question into an unfamiliar site, so I added five sample readings to try first.</p>
       </div>
-    </section>
-
-    <section id="demo-video" class="relative scroll-mt-20 border-y border-hairline bg-bg-elevated">
-      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-        <div class="lg:col-span-7">
-          <div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 00 · VIDEO ]</span><span class="line"></span><span class="tail">youtube shorts</span></div>
-          <div class="kicker kicker-cyan">// product video</div>
-          <h2 class="display-section mt-4 text-text-primary">I recorded the question and<br/>card-picking flow on a phone.</h2>
-          <p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary">The video runs from choosing a question through card reveal and the final interpretation on an actual phone screen.</p>
-          <a href="https://youtube.com/shorts/JqYMvm_Q4fc?feature=share" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-accent-amber hover:text-accent-cyan">Watch on YouTube <span aria-hidden="true">&nearr;</span></a>
-        </div>
-        <figure class="mx-auto w-full max-w-[340px] lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>ORACLUNA_SHORTS</span><span class="text-success-green">PLAY</span></div>
-            <div class="media-frame video video-portrait border-t border-hairline">
-              <iframe src="https://www.youtube-nocookie.com/embed/JqYMvm_Q4fc?rel=0&amp;playsinline=1" title="Oracluna Tarot product video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-sm leading-6 text-text-secondary">A vertical YouTube Short showing the Oracluna Tarot mobile web app.</figcaption>
-        </figure>
+      <div class="case-links">
+        <a href="https://www.oracluna.com/?lang=en" target="_blank" rel="noopener noreferrer">oracluna.com <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+        <a href="#experience">Seven-card example <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+        <a href="#engineering">Engineering <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
       </div>
-    </section>
-
-    <section id="experience" class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 01 · EXPERIENCE ]</span><span class="line"></span><span class="tail">only the current action</span></div>
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-7"><div class="kicker kicker-cyan">// opening screen</div><h2 class="display-section mt-4 text-text-primary">I vary the question and card count by concern.</h2><p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary">Today's and monthly readings start immediately. Other concerns ask for one line of text, then open the matching one-, three-, or seven-card spread. Buttons for later steps stay hidden until they are needed.</p>
-          <div class="mt-8 grid gap-px border border-hairline bg-hairline sm:grid-cols-3 font-mono text-[11px] uppercase tracking-widest"><div class="bg-bg-primary p-4"><div class="text-text-muted">spread</div><div class="mt-1 text-accent-cyan">1 · 3 · 7 cards</div></div><div class="bg-bg-primary p-4"><div class="text-text-muted">target viewport</div><div class="mt-1 text-accent-cyan">390 × 844</div></div><div class="bg-bg-primary p-4"><div class="text-text-muted">horizontal overflow</div><div class="mt-1 text-success-green">0</div></div></div>
-        </div>
-        <figure class="lg:col-span-5 mx-auto w-full max-w-[330px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_01</span><span class="text-text-muted">CONCERN</span></div><div class="media-frame aspect-[456/856]"><img src="../../../assets/images/oracluna-question.jpg" alt="Oracluna screen for choosing today's, monthly, other, or deeper concerns"/></div></div><figcaption class="mt-3 text-sm leading-6 text-text-secondary">Choosing today's, monthly, other, or deeper concerns routes the user into the appropriate spread.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="relative bg-grid-dots"><div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div><div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 02 · RITUAL ]</span><span class="line"></span><span class="tail">shuffle / cut / choose</span></div>
-      <div class="grid gap-10 lg:grid-cols-2">
-        <article class="grid gap-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center"><figure class="mx-auto w-full max-w-[260px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_03</span><span class="text-text-muted">CUT</span></div><div class="media-frame aspect-[456/856]"><img src="../../../assets/images/oracluna-cut.jpg" alt="Three cut piles being recombined from the selected pile"/></div></div></figure><div><div class="kicker kicker-amber">// three-way cut</div><h2 class="mt-3 font-display text-2xl font-bold text-text-primary">The three piles restack from the chosen pile.</h2><p class="mt-4 text-sm leading-7 text-text-secondary">After one pile is chosen, the visible piles recombine in that order. Reusing the cards already on screen keeps the transition from shuffle to selection continuous.</p></div></article>
-        <article class="grid gap-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center"><figure class="mx-auto w-full max-w-[260px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_04</span><span class="text-text-muted">CARD WHEEL</span></div><div class="media-frame aspect-[456/856]"><img src="../../../assets/images/oracluna-card-wheel.jpg" alt="Oracluna's 78-card wheel arranged in a fan"/></div></div></figure><div><div class="kicker kicker-cyan">// draggable card wheel</div><h2 class="mt-3 font-display text-2xl font-bold text-text-primary">All 78 cards are picked from a fan-shaped wheel.</h2><p class="mt-4 text-sm leading-7 text-text-secondary">Users turn the wheel with a finger and tap the card itself; the chosen card lifts out into a selection slot. The wheel keeps the same gesture across one-, three-, and seven-card readings.</p></div></article>
-      </div>
-    </div></section>
-
-    <section class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 03 · PROBLEMS ]</span><span class="line"></span><span class="tail">problems i solved</span></div>
-      <div class="grid gap-5 md:grid-cols-3">
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">01</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary">Separate animation from state</h2><p class="mt-4 text-sm leading-7 text-text-secondary">I keep shuffle, cut, wheel selection, and reveal as separate states. Moving cards are copies of the source cards, and a watchdog removes any layer left behind by an interrupted animation.</p></article>
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">02</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary">Move sharing work earlier</h2><p class="mt-4 text-sm leading-7 text-text-secondary">Generating a poster only after the share tap can outlive the mobile gesture window. A size-limited Blob is prepared as soon as the result is ready, so sharing starts immediately.</p></article>
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">03</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary">Handle iOS audio policy</h2><p class="mt-4 text-sm leading-7 text-text-secondary">The first user gesture unlocks the AudioContext, while per-action playback and duplicate suppression are managed independently. Shuffle and reveal feedback remains reliable on iOS.</p></article>
-      </div>
-    </section>
-
-    <section id="rag" class="relative border-y border-hairline bg-bg-elevated"><div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
-      <div class="lg:col-span-7"><div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 04 · RAG ]</span><span class="line"></span></div><h2 class="display-section text-text-primary">The model receives the question and card data.</h2><p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary">The model receives the question, spread position, card orientation, and retrieved tarot notes. Duplicate search results are merged before generation, and the response rules focus on current choices and possible next actions.</p>
-        <div class="mt-8 grid gap-3"><div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan">context</div><div class="mt-2 font-display font-bold text-text-primary">Question · topic · spread position · orientation</div></div><div class="lane-arrow">↓</div><div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan">retrieval</div><div class="mt-2 font-display font-bold text-text-primary">Qdrant knowledge search and evidence merge</div></div><div class="lane-arrow">↓</div><div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan">provider</div><div class="mt-2 font-display font-bold text-text-primary">Local Ollama development · OpenAI API deployment</div></div></div>
-      </div>
-      <figure class="lg:col-span-5 mx-auto w-full max-w-[350px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>RESULT</span><span class="text-text-muted">QUESTION + CARD DATA</span></div><div class="media-frame aspect-[456/856]"><img src="../../../assets/images/oracluna-rag-reading.jpg" alt="Card-by-card Oracluna reading based on the question and selected card data"/></div></div><figcaption class="mt-3 text-sm leading-6 text-text-secondary">The reading answers the user's question instead of listing generic card meanings.</figcaption></figure>
-    </div></section>
-
-    <section class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 05 · DELIVERY ]</span><span class="line"></span><span class="tail">save / restore / share / verify</span></div>
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-        <figure class="lg:col-span-5 mx-auto w-full max-w-[350px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>COMPLETE</span><span class="text-success-green">SAVE · SHARE</span></div><div class="media-frame aspect-[456/856]"><img src="../../../assets/images/oracluna-save-share.jpg" alt="Oracluna result screen with save, share, and restart actions"/></div></div></figure>
-        <div class="lg:col-span-7"><div class="kicker kicker-cyan">// save · reopen · share</div><h2 class="display-section mt-4 text-text-primary">A saved reading can be reopened, deleted, or shared.</h2><p class="mt-5 text-[15px] leading-8 text-text-secondary">I store readings in the browser, render a Canvas poster, and pass it to Web Share. The Node server validates requests, limits request rates, caches static files, and exposes a health endpoint behind Docker and a NAS reverse proxy.</p>
-          <div class="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4"><div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">78</div><div class="mt-2 text-xs text-text-muted">card catalog</div></div><div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">156</div><div class="mt-2 text-xs text-text-muted">upright/reversed rows</div></div><div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">170</div><div class="mt-2 text-xs text-text-muted">retrieval records</div></div><div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-success-green">0</div><div class="mt-2 text-xs text-text-muted">missing card assets</div></div></div>
-          <p class="mt-5 font-mono text-[11px] uppercase tracking-widest text-text-muted">78 png · 78 svg · 78 metadata · data validation · api/ui smoke test</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="From the home screen to the reveal">
+          <figure class="case-gallery__item" data-capture="en-home">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-home.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-home.png" width="390" height="844" loading="eager" alt="Home"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Home</h3><p>The home screen opens with tarot. The tabs below lead to the community, saved readings and the reader’s own posts.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-guide">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-guide.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-guide.png" width="390" height="844" loading="eager" alt="Before the draw"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Before the draw</h3><p>Before the draw, the guide explains how many cards to pick for different questions and how much each reading costs.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-two">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-two.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-two.png" width="780" height="1688" loading="lazy" alt="Two cards selected"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Two cards selected</h3><p>The two selected cards slide forward. Tapping a filled slot puts that card back and leaves the other one in place.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-reveal">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-reveal.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-reveal.png" width="780" height="1688" loading="lazy" alt="Present, flow and advice"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Present, flow and advice</h3><p>The spread shows where each card landed and whether it’s upright or reversed. Both details matter when the app interprets the cards.</p></figcaption>
+          </figure>
         </div>
       </div>
+      <p class="case-status">Daily readings use one card and monthly readings use three. For a personal question, readers choose three or seven. The balance and cards shown here are examples.</p>
     </section>
 
-    <section class="relative border-y border-hairline bg-bg-elevated"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between"><div class="max-w-2xl"><div class="kicker kicker-cyan mb-4">// next</div><h2 class="display-section text-text-primary">Related work.</h2></div><div class="flex flex-wrap gap-3"><a href="../genworld-ollama/" class="btn-cyan">GenWorld + Ollama <span aria-hidden="true">&rarr;</span></a><a href="../ops-cure/" class="btn-ghost">Ops-Cure <span aria-hidden="true">&nearr;</span></a><a href="../" class="btn-ghost">AI Systems <span aria-hidden="true">&nearr;</span></a></div></div></section>
+    <nav class="case-contents" aria-label="In this project">
+      <div class="case-contents__inner">
+        <a href="#experience">Seven cards</a>
+        <a href="#samples">Sample readings</a>
+        <a href="#rag">Interpretation</a>
+        <a href="#sharing">Library &amp; feed</a>
+        <a href="#engineering">Engineering</a>
+      </div>
+    </nav>
+
+    <section id="experience" class="case-section">
+      <p id="demo-video" class="kicker kicker-cyan mb-4">01 / A seven-card reading</p>
+      <h2 class="case-section__heading">“I keep redrawing the first page of my picture book.”</h2>
+      <p class="case-section__copy">For the tarot example, I imagined an illustrator who keeps reworking the opening page of a first book. Readers can turn over any of the seven cards to see how it relates to the question, or go straight to the full reading.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Seven-card example in Korean">
+          <figure class="case-gallery__item" data-capture="sample-intro">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-intro.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-intro.png" width="780" height="1688" loading="lazy" alt="Five sample readings"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Five sample readings</h3><p>The five examples cover tarot, Four Pillars, astrology, palm reading and face reading.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-begin">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-begin.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-begin.png" width="780" height="1688" loading="lazy" alt="A picture book stuck on page one"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>A picture book stuck on page one</h3><p>The illustrator has drawn page one over and over. What would it take to finish the book?</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-pick">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-pick.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-pick.png" width="780" height="1688" loading="lazy" alt="Opening the fourth card"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Opening the fourth card</h3><p>Here I started with the fourth card, the Six of Cups. Its explanation takes its position in the spread into account.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-answer">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-answer.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-answer.png" width="780" height="1688" loading="lazy" alt="Sketch the ending first"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Sketch the ending first</h3><p>The reading ends with a small exercise: fold a sheet into six panels, sketch the opening and the ending, then come back to the four panels in between.</p><a class="oracluna-result" href="../../../assets/images/oracluna/export-reading.png" target="_blank" rel="noopener noreferrer">View sample result <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples" class="case-section">
+      <p class="kicker kicker-cyan mb-4">02 / Interactive examples</p>
+      <h2 class="case-section__heading">How do you tap a line that’s narrower than your fingertip?</h2>
+      <p class="case-section__copy">On a phone, it’s easy to miss a fine line in a drawing. I linked each mark to its label so either one opens the same passage. Choosing the label also highlights the mark in the drawing.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Four illustrated examples in Korean">
+          <figure class="case-gallery__item" data-capture="sample-saju">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-saju.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-saju.png" width="780" height="1688" loading="lazy" alt="Four Pillars"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Four Pillars</h3><p>The month pillar is selected. The chart highlights that column, shows the count for each element and opens the explanation below.</p><a class="oracluna-result" href="../../../assets/images/oracluna/export-saju.png" target="_blank" rel="noopener noreferrer">View sample result <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-astrology">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-astrology.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-astrology.png" width="780" height="1688" loading="lazy" alt="Astrology"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Astrology</h3><p>I used the same fictional birth details as in the Four Pillars example. The sun, moon and ascendant each have a separate explanation.</p><a class="oracluna-result" href="../../../assets/images/oracluna/export-astrology.png" target="_blank" rel="noopener noreferrer">View sample result <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-palm">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-palm.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-palm.png" width="780" height="1688" loading="lazy" alt="Palm illustration"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Palm illustration</h3><p>This line across the palm has a matching label below the drawing. Both open the same text, but the label is easier to tap.</p><a class="oracluna-result" href="../../../assets/images/oracluna/export-palm.png" target="_blank" rel="noopener noreferrer">View sample result <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-face">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/sample-face.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/sample-face.png" width="780" height="1688" loading="lazy" alt="Face illustration"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Face illustration</h3><p>The drawing highlights the corner of the mouth. Readers can also look at the brows or jaw, or read all three passages together.</p><a class="oracluna-result" href="../../../assets/images/oracluna/export-face.png" target="_blank" rel="noopener noreferrer">View sample result <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="case-status">All five examples use fictional details. There’s no need to sign in or upload a photo, and the downloadable results are marked as samples. For now, tarot is the only personal reading available to general members.</p>
+    </section>
+
+    <section id="rag" class="case-section">
+      <p class="kicker kicker-cyan mb-4">03 / From question to reading</p>
+      <h2 class="case-section__heading">Can I lead the team and still do hands-on work?</h2>
+      <p class="case-section__copy">Someone considering a team lead role needs to know what to ask before saying yes. In this Korean example, I put that advice first. Readers can then open each card to see how it contributed to the answer.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="A separate three-card reading about a promotion">
+          <figure class="case-gallery__item" data-capture="answer">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/answer.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/answer.png" width="780" height="1688" loading="lazy" alt="The answer first"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The answer first</h3><p>The reading suggests asking which duties would change and what decisions the new lead could make.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-present">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/detail-present.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/detail-present.png" width="780" height="1688" loading="lazy" alt="Present · Two of Swords"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Present · Two of Swords</h3><p>The first card looks at why the decision feels difficult and what’s still missing from the offer.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-flow">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/detail-flow.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/detail-flow.png" width="780" height="1688" loading="lazy" alt="Flow · Eight of Pentacles"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Flow · Eight of Pentacles</h3><p>Which skills has the reader spent years developing, and which ones would they still get to use as a lead?</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-advice">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/detail-advice.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/detail-advice.png" width="780" height="1688" loading="lazy" alt="Advice · Temperance"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Advice · Temperance</h3><p>The final card suggests discussing how much time would go to management and how much to hands-on work.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>The same card in a different position</h3><p>I send the question along with the order, position and orientation of the cards. The server searches Cloudflare Vectorize for relevant passages, removes overlaps and sends that context to OpenAI for the full reading and the explanation of each card.</p></div>
+        <div><h3>When the reading is ready before the video ends</h3><p>I kept track of the chosen cards separately from the animation. Readers make their own picks but can skip the shuffle and reveal. If the answer arrives first, they can read it while the video is still playing.</p></div>
+      </div>
+    </section>
+
+    <section id="sharing" class="case-section">
+      <p class="kicker kicker-cyan mb-4">04 / Library and feed</p>
+      <h2 class="case-section__heading">Sharing a reading without publishing a journal</h2>
+      <p class="case-section__copy">Readers have 24 hours to revisit a reading, or they can save it to keep it longer. When they post to the community, I copy only the overall interpretation and card artwork. The original question and private notes stay in the library.</p>
+      <p class="case-section__copy">An interpretation can still mention something personal. Before a post goes live, the author sees exactly which words and images will appear. Deleting the post leaves the saved reading alone. The accounts and posts shown here are examples.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Composing a post, library picker, audience and feed">
+          <figure class="case-gallery__item" data-capture="en-post">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-post.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-post.png" width="780" height="1688" loading="lazy" alt="Private by default"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Private by default</h3><p>New posts start as “Only me.” The author can write a post, add a photo, choose a saved reading or draw new cards.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-picker">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-picker.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-picker.png" width="390" height="844" loading="lazy" alt="Pick one reading"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Pick one reading</h3><p>The library lists recent readings separately from saved ones. Only the chosen reading appears in the preview.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-audience">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-audience.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-audience.png" width="780" height="1688" loading="lazy" alt="Choose an audience"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Choose an audience</h3><p>After writing a post, the author can keep it private, show it to friends or share it with all members.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-feed">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-feed.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-feed.png" width="390" height="844" loading="lazy" alt="Personal feed"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Personal feed</h3><p>The personal feed collects all of the author’s posts. A grid makes it easy to find a picture, while the list shows more of the text.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>Sharing an image or link</h3><p>On some phones, starting the image export after a tap meant the share sheet never opened. I now prepare the image as soon as the reading is ready. A shared link includes the question and reading but leaves out the notes. It expires after 24 hours, or sooner if the reader turns it off.</p></div>
+        <div><h3>Photos that never get posted</h3><p>The browser re-encodes each photo to strip its original filename and camera metadata. Only the author can see it until publication. The service clears unused uploads and backs up published photos separately.</p></div>
+      </div>
+    </section>
+
+    <section id="engineering" class="case-section">
+      <p class="kicker kicker-cyan mb-4">05 / Engineering</p>
+      <h2 class="case-section__heading">What if the author made the post private?</h2>
+      <p class="case-section__copy">Returning to the community used to download posts I’d just read. Showing the old copy right away would be faster, but the author might have changed who could see it. I decided to cache only the all-members list and check access again before displaying it.</p>
+      <div class="oracluna-operations">
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Sign-in and community example">
+          <figure class="case-gallery__item" data-capture="en-login">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-login.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-login.png" width="390" height="844" loading="lazy" alt="Member sign-in"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Member sign-in</h3><p>Members can sign in with Google, Kakao or Naver. Two accounts can share a display name without sharing readings or balances.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="en-community">
+            <a class="case-capture" data-capture-open href="../../../assets/images/oracluna/en-community.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/oracluna/en-community.png" width="390" height="844" loading="lazy" alt="Returning to the community"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Returning to the community</h3><p>Explore lists posts visible to all members. Friends-only posts have their own tab and access rules.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>Checking access before using a cached list</h3><p>The list stays in memory in the current tab for up to two minutes. The server checks access and returns HTTP 304 if the list hasn’t changed. Editing a post or hiding the tab clears the copy. I leave private and friends-only lists out of the cache.</p></div>
+        <div><h3><span class="oracluna-delta">578 → 371 ms</span></h3><p>Median time for an unchanged post to appear after returning from the feed. I tested in Chrome on one PC at 390 × 844, with five visits in each language before the change and five in each language after it. I excluded first visits.</p></div>
+        <div><h3>Keeping one balance per account</h3><p>Cloudflare Workers serve the app and APIs. D1 stores accounts and readings, and R2 stores photos. When I combined the account and tarot services, I kept purchases and refunds in the original ledger so there was only one Moonstone balance to maintain.</p></div>
+      </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>When a reading request is interrupted</h3><p>If a connection drops and the reader tries again, the server checks the request ID for a finished reading. If only the basic explanation is available, it releases the Moonstones set aside for a personalized reading.</p></div>
+        <div><h3>When a refund overlaps a top-up</h3><p>A reading might finish after the customer has received a refund and added more Moonstones. I checked Toss Payments orders against the Moonstone ledger and tested those events in different orders to make sure the old request could never debit the new balance.</p></div>
+      </div>
+    </section>
+
+    <section class="relative border-y border-hairline bg-bg-elevated"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between"><div class="max-w-2xl"><div class="kicker kicker-cyan mb-4">next</div><h2 class="display-section text-text-primary">Related projects</h2></div><div class="flex flex-wrap gap-3"><a href="../genworld-ollama/" class="btn-cyan">GenWorld + Ollama <span aria-hidden="true">&rarr;</span></a><a href="../ops-cure/" class="btn-ghost">Ops-Cure <span aria-hidden="true">&nearr;</span></a><a href="../" class="btn-ghost">AI projects <span aria-hidden="true">&nearr;</span></a></div></div></section>
   </main>
 
-  <footer class="border-t border-hairline"><div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted"><div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span>· 2026</span></div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="../../" class="hover:text-accent-cyan">home</a><a href="../../projects/" class="hover:text-accent-cyan">industrial</a><a href="../" class="hover:text-accent-cyan">ai</a><a href="../../about/" class="hover:text-accent-cyan">profile</a><a href="../../../ai-systems/oracluna-tarot/" class="hover:text-accent-cyan">ko</a></div><div>oracluna tarot · mobile rag product · © 2026</div></div></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
 </div>
 <script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/project-captures.js"></script>
 </body>
 </html>

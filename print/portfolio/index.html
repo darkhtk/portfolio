@@ -3,338 +3,227 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Daeki Hong · Print Portfolio</title>
-  <meta name="description" content="Daeki Hong's A4 portfolio: Godeok Gangil 3D Community, DeskRelay, Oracluna Tarot, Ops-Cure, GenWorld, and ten years of industrial Unity and manufacturing software."/>
+  <title>Daeki Hong · Printable Portfolio</title>
+  <meta name="description" content="Daeki Hong’s portfolio. I built tools to measure road sections in WatchBIM, plan a move in Godeok Gangil 3 and share tarot readings without exposing private notes in Oracluna."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/css/print-docs.css"/>
   <link rel="stylesheet" href="../../assets/css/print-dark.css"/>
   <link rel="stylesheet" href="../../assets/css/sems-print.css"/>
 </head>
 <body class="print-portfolio">
   <div class="screen-toolbar">
-    <div>
-      <div class="screen-toolbar__title">Print Portfolio (EN)</div>
-      <div class="screen-toolbar__meta">A4 casebook layout. Print at 100% scale or save as PDF.</div>
-    </div>
+    <div class="screen-toolbar__title">Daeki Hong · Portfolio</div>
     <div class="screen-toolbar__actions">
-      <a class="screen-toolbar__link" href="../ko-portfolio/">Korean print version</a>
-      <a class="screen-toolbar__link" href="../../en/">Back to site</a>
+      <a class="screen-toolbar__link" href="../ko-portfolio/" lang="ko">한국어</a>
+      <a class="screen-toolbar__link" href="../../en/">Home</a>
       <button class="screen-toolbar__button screen-toolbar__button--primary" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
-  <div class="document">
-
-    <!-- PAGE 1 — COVER -->
-    <section class="page page--cover">
-      <div class="hero-grid">
-        <div class="stack-lg">
-          <div class="eyebrow">Print Portfolio</div>
-          <h1 class="display-name">A live 3D community, four AI projects, and industrial software work</h1>
-          <p class="display-title">I build industrial Unity systems and motor manufacturing MRP, and run a 3D community and AI tools.</p>
-          <p class="lead">
-            In the <strong>Godeok Gangil 3D Community</strong>, I connected 25 unit models and a 1,305-home complex to 105 furniture/appliance assets and airflow and temperature calculations. My recent work also includes <strong>DeskRelay</strong>, <strong>Oracluna Tarot</strong>, <strong>Ops-Cure</strong>, and <strong>GenWorld + Ollama</strong>.
-          </p>
-          <div class="token-list">
-            <span class="token token--accent">AI Systems × 4</span>
-            <span class="token token--accent">Ops-Cure · DeskRelay · GenWorld · Oracluna</span>
-            <span class="token token--accent">Godeok Gangil 3D Community</span>
-            <span class="token">Industrial Unity 10y</span>
-            <span class="token">Manufacturing ERP</span>
-            <span class="token">darkhtk.github.io/portfolio</span>
-          </div>
-        </div>
-
-        <aside class="panel panel--accent">
-          <div class="panel__eyebrow">AI Systems</div>
-          <div class="stack-md">
-            <p class="panel__copy">Ops-Cure — stores workflow state, approvals, execution records, and chat events through one kernel.</p>
-            <p class="panel__copy">DeskRelay — manages local Claude Code sessions from a browser or phone across multiple PCs.</p>
-            <p class="panel__copy">GenWorld + Ollama — uses local LLM dialogue and falls back to a rule-based graph when the service is unavailable.</p>
-            <p class="panel__copy">Oracluna Tarot — live mobile web app with 78-card selection, RAG interpretation, saving, and sharing.</p>
-          </div>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">Industrial software base</div>
-          <div class="stack-md">
-            <p class="panel__copy">BIFAN XR Beyond Reality Official Selection</p>
-            <p class="panel__copy">MSIT Minister Citation</p>
-            <p class="panel__copy">Samsung · LG · POSCO simulator delivery &amp; operation</p>
-            <p class="panel__copy">Lockheed Martin English briefing</p>
-          </div>
-          <div class="rule"></div>
-          <div class="panel__eyebrow">Hiring scope</div>
-          <p class="panel__copy">
-            AI systems, agent runtimes, self-host tools, and LLM workflow infrastructure. Industrial Unity, BIM, robotics, and manufacturing delivery experience.
-          </p>
-        </aside>
+  <main class="document">
+    <section class="page page--cover story">
+      <div class="byline">
+        <strong>Daeki Hong</strong>
+        <span>Seeking a tech lead role</span>
+        <a href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
       </div>
-
-      <section class="stack-md">
-        <div class="section-label">Case map — AI Systems × 4 + Industrial Software × 4</div>
-        <div class="proof-grid proof-grid--four">
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">AI Systems · Kernel</div>
-            <h3 class="proof-card__title">Ops-Cure</h3>
-            <p class="proof-card__copy">orchestration stores task state, remote_codex records approvals and execution, and chat handles general dialogue.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">AI Systems · Local LLM R&amp;D</div>
-            <h3 class="proof-card__title">GenWorld + Ollama</h3>
-            <p class="proof-card__copy">Local Ollama LLM-backed NPC cognition / dialogue, designed during a Phaser 3 TS → Unity 2D C# port.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">AI Systems · Developer Tool</div>
-            <h3 class="proof-card__title">DeskRelay</h3>
-            <p class="proof-card__copy">Self-host tool for checking and controlling Claude Code sessions across multiple PCs from a browser or phone.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">AI Systems · Mobile RAG</div>
-            <h3 class="proof-card__title">Oracluna Tarot</h3>
-            <p class="proof-card__copy">Live mobile web app for question entry, direct selection from 78 cards, interpretation, saving, and sharing.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Industrial Unity</div>
-            <h3 class="proof-card__title">VR Robot Teleoperation</h3>
-            <p class="proof-card__copy">Quest 3 + Unity + Flask + RoboDK + in-house Jacobian IK. Doosan A0912 industrial robot live demo.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Industrial Unity</div>
-            <h3 class="proof-card__title">DXCenter</h3>
-            <p class="proof-card__copy">Nine Unity EditorWindow tools and an operator-facing authoring flow for LG Energy Solution content.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Industrial Unity</div>
-            <h3 class="proof-card__title">WatchBIM</h3>
-            <p class="proof-card__copy">Custom hit engine, cross-section generation, 2D analysis viewer, and camera system — all designed in-house for the BIM runtime.</p>
-          </article>
-          <article class="proof-card">
-            <div class="proof-card__eyebrow">Manufacturing Software</div>
-            <h3 class="proof-card__title">SEMS ERP</h3>
-            <p class="proof-card__copy">Motor manufacturing MRP: BOM shortages, production, purchasing, and shipment. Fictional-order demo.</p>
-          </article>
-        </div>
-      </section>
-
-      <div class="note-strip">
-        I handled implementation, installation, validation, failure recovery, and operator handoff.
-      </div>
-
-      <div class="page__foot">
-        <span>Daeki Hong · Portfolio</span>
-        <span>Page 1 / 7</span>
-      </div>
+      <header class="story-head">
+        <h1>I’ve spent ten years <em>building tools in Unity</em>.</h1>
+        <p>I’ve reviewed road models with engineers and built editors for people who put exhibits together. What I enjoy most is learning how they work, talking through a problem together and turning an idea into something we can try.</p>
+      </header>
+      <nav class="work-index" aria-label="Selected projects">
+        <a href="#watchbim">
+          <img src="../../assets/images/watchbim_generated_crosssection.png" alt="A cross-section cut through a road model in WatchBIM"/>
+          <div>
+            <small>WatchBIM · Page 2</small>
+            <h2>Measuring a road section in place</h2>
+            <p>During design reviews, engineers needed dimensions at the exact spot we were looking at. I made the 3D cut available in 2D so they could measure it without finding the same point twice.</p>
+          </div>
+        </a>
+        <a href="#godeok">
+          <img src="../../assets/images/godeok/aerial.png" alt="An aerial view of the Godeok Gangil 3 apartment complex in 3D"/>
+          <div>
+            <small>Godeok Gangil 3 · Page 3</small>
+            <h2>Trying out furniture before moving in</h2>
+            <p>People preparing to move in told me how they found their building and arranged a bedroom. I retraced their steps on my phone to test the camera and furniture controls.</p>
+            <small>Live website · Android in closed testing on Google Play</small>
+          </div>
+        </a>
+        <a href="#oracluna">
+          <div class="cover-phones">
+            <img src="../../assets/images/oracluna/en-home.png" alt="Oracluna home screen"/>
+            <img src="../../assets/images/oracluna/en-two.png" alt="Two cards selected on the wheel"/>
+            <img src="../../assets/images/oracluna/en-reveal.png" alt="The cards revealed after the draw"/>
+          </div>
+          <div>
+            <small>Oracluna · Page 4</small>
+            <h2>Sharing a reading while keeping notes private</h2>
+            <p>I built feed posts from the summary and card images. The original question and personal notes stay in the reader’s library.</p>
+          </div>
+        </a>
+      </nav>
+      <aside class="contents">
+        <a href="#tools">Page 5 · DeskRelay, Ops-Cure, GenWorld + Ollama</a>
+        <span>Page 6 · SEMS ERP · Planning, building and shipping two motors for a fictional order</span>
+        <a href="#field">Page 7 · Robot control, exhibit tools and simulator installations</a>
+        <span><a href="../../en/projects/neostalgia/">Neostalgia</a> · BIFAN XR Beyond Reality Official Selection, MSIT Minister’s Citation</span>
+      </aside>
+      <div class="page__foot"><span><a href="https://darkhtk.github.io/portfolio/en/">darkhtk.github.io/portfolio/en/</a></span><span>Page 1 / 7</span></div>
     </section>
 
-    <!-- PAGE 2 — AI SYSTEMS · OPS-CURE + DESKRELAY -->
-    <section class="page">
-      <div class="stack-lg">
-        <div class="eyebrow">AI Systems · 1/2</div>
-        <h2 class="section-title">Agent workflow kernel · self-host developer tool</h2>
+    <section class="page story" id="watchbim">
+      <header class="story-head">
+        <div class="byline">WatchBIM · Road design tools in Unity and C#</div>
+        <h2>Engineers only have to find the section once</h2>
+        <p>During a road design review, an engineer might rotate the model to inspect a detail and then need its dimensions. I used the same geometry for the 3D cut and the 2D drawing so the engineer only had to find that spot once.</p>
+      </header>
+      <div class="story-pair">
+        <figure><a href="../../assets/images/watchbim_crosssection_highlight.png"><img src="../../assets/images/watchbim_crosssection_highlight.png" alt="A cutting plane highlighted on the road model"/></a><figcaption>The engineer sets the location and angle of the cut in 3D.</figcaption></figure>
+        <figure><a href="../../assets/images/watchbim_crosssection_Runtime2D.png"><img src="../../assets/images/watchbim_crosssection_Runtime2D.png" alt="A 2D cross-section with dimensions and slope"/></a><figcaption>The same section is ready to measure in 2D.</figcaption></figure>
       </div>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/orchestration-v1-loop.png" alt="Ops-Cure orchestration loop"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">Agent Workflow Kernel</div>
-          <h3 class="project-title">Ops-Cure Kernel</h3>
-          <p class="project-summary">
-            orchestration, remote_codex, and chat store their state and events through the same Space / Actor / Event / Behavior model.
-          </p>
-          <ul class="project-list">
-            <li>Agent tasks, remote execution, and chat use different commands and screens but need the same state and event records.</li>
-            <li>I built a Space / Actor / Event core on FastAPI + SQLite, then added Discord transport, a behavior registry, and three runtimes.</li>
-            <li>orchestration, remote_codex, and chat now write state and execution records through the same model.</li>
-          </ul>
+      <article class="split">
+        <figure><a href="../../assets/images/watchbim_generated_crosssection.png"><img src="../../assets/images/watchbim_generated_crosssection.png" alt="Exposed edges of the road model in WatchBIM"/></a><figcaption>I highlighted the edges where the plane intersects the model.</figcaption></figure>
+        <div>
+          <h3>Some visible parts didn’t respond to clicks</h3>
+          <p>Unity’s default raycast missed some components in large models. I cached the mesh triangles, narrowed the search to the area under the pointer and tested individual triangles for a hit.</p>
         </div>
       </article>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="DeskRelay mobile chat"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">Self-host Developer Tool</div>
-          <h3 class="project-title">DeskRelay</h3>
-          <p class="project-summary">
-            A self-host developer tool that remotes Claude Code sessions running on your own PC to a browser or mobile. A single server PC runs site-frontend, site-backend, and a connector daemon. Other PCs in the same LAN or Tailscale register as devices.
-          </p>
-          <ul class="project-list">
-            <li>I wanted to check my local Claude Code sessions elsewhere without moving repos, shells, or tokens off each PC.</li>
-            <li>I built the Solid + Vite UI, Hono + Bun server, PC connector, Claude behavior, and Capacitor Android app.</li>
-            <li>The tool is public at github.com/darkhtk/deskrelay, and I use it every day across my own PCs.</li>
-          </ul>
+      <article class="split">
+        <figure><a href="../../assets/images/watchbim_verticalgraph.png"><img src="../../assets/images/watchbim_verticalgraph.png" alt="An elevation profile overlaid on the road model"/></a><figcaption>The profile shows how elevation changes along the road.</figcaption></figure>
+        <div>
+          <h3>Letting engineers cancel a long calculation</h3>
+          <p>At each station along the road, I found the segments where a plane cut the mesh, joined them and projected them into 2D. I split the calculation into Unity jobs so engineers could see progress and cancel partway through.</p>
         </div>
       </article>
-
-      <div class="page__foot">
-        <span>Case studies — /en/ai-systems/ops-cure/ · /en/ai-systems/deskrelay/</span>
-        <span>Page 2 / 7</span>
-      </div>
+      <aside class="insight">
+        <h3>Comparing sections along the route</h3>
+        <p>I added mouse controls for the camera and a minimap so engineers could move to the next section. I kept the calculations in a separate C# module that other viewers could use.</p>
+      </aside>
+      <div class="page__foot"><span>Daeki Hong · <a href="../../en/projects/watchbim/">WatchBIM</a></span><span>Page 2 / 7</span></div>
     </section>
 
-    <!-- PAGE 3 — AI SYSTEMS · GENWORLD + ORACLUNA -->
-    <section class="page">
-      <div class="stack-lg">
-        <div class="eyebrow">AI Systems · 2/2</div>
-        <h2 class="section-title">Local LLM R&amp;D · mobile RAG product</h2>
+    <section class="page story" data-project="godeok-gangil-3d" id="godeok">
+      <header class="story-head">
+        <div class="byline">Godeok Gangil 3 · Live website · Android app in closed testing on Google Play</div>
+        <h2>From the garage to the apartment on foot</h2>
+        <p>I aligned 17 buildings, 1,305 apartments and 25 floor plans in one coordinate system. I linked 47 stairways from ground level to B1 and 29 from B1 to B2.</p>
+      </header>
+      <div class="three-views">
+        <figure><a href="../../assets/images/godeok/complex.png"><img src="../../assets/images/godeok/complex.png" alt="The apartment buildings and nearby roads"/></a><figcaption>The route into an apartment.</figcaption></figure>
+        <figure><a href="../../assets/images/godeok/facade.png"><img src="../../assets/images/godeok/facade.png" alt="Facades colored by hours of direct sunlight"/></a><figcaption>Sun exposure varies by floor and season.</figcaption></figure>
+        <figure><a href="../../assets/images/godeok/slide.png"><img src="../../assets/images/godeok/slide.png" alt="Space left in the passage with the sliding door open"/></a><figcaption>Testing clearance with 109 items and six door types.</figcaption></figure>
       </div>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/genworld-world.png" alt="GenWorld game world"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">Local LLM R&amp;D</div>
-          <h3 class="project-title">GenWorld + Ollama</h3>
-          <p class="project-summary">
-            Ported a Phaser 3 TS-based RPG to Unity 2D C# while designing a local Ollama LLM-backed NPC cognition / dialogue system. The game uses local LLM dialogue when available and a rule-based dialogue graph when the service is offline.
-          </p>
-          <ul class="project-list">
-            <li>The game and NPC conversations have to keep running when the local LLM stops responding.</li>
-            <li>I store NPC memory, mood, and skill state, and open a predefined dialogue graph on timeout or in offline mode.</li>
-            <li>The same NPC uses generated dialogue while Ollama is available and rule-based dialogue when it is not.</li>
-          </ul>
+      <article>
+        <h3>Checking saved layouts on a phone</h3>
+        <p>The site and app share models from my NAS. On a Galaxy A25, I saved a layout as a guest. I also used two test accounts to share a layout and visit it.</p>
+        <div class="phone-row">
+          <figure><a href="../../assets/images/godeok/guest.png"><img src="../../assets/images/godeok/guest.png" alt="The Android app opened without signing in"/></a><figcaption>Guest home screen</figcaption></figure>
+          <figure><a href="../../assets/images/godeok/app-3d.png"><img src="../../assets/images/godeok/app-3d.png" alt="The apartment complex in portrait mode"/></a><figcaption>Exploring the complex</figcaption></figure>
+          <figure><a href="../../assets/images/godeok/app-chair.png"><img src="../../assets/images/godeok/app-chair.png" alt="A list of chairs for the 59A floor plan"/></a><figcaption>Choosing a chair for 59A</figcaption></figure>
+          <figure><a href="../../assets/images/godeok/guest-save.png"><img src="../../assets/images/godeok/guest-save.png" alt="A guest’s 49A furniture layout saved on the device"/></a><figcaption>49A saved on the phone</figcaption></figure>
         </div>
       </article>
-
-      <article class="project-feature">
-        <div class="project-image project-image--contain">
-          <img src="../../assets/images/oracluna-three-card-reveal.jpg" alt="Oracluna three-card reveal"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">Mobile RAG Product</div>
-          <h3 class="project-title">Oracluna Tarot</h3>
-          <p class="project-summary">
-            At oracluna.com, users choose a concern, shuffle and cut the deck, pick from a 78-card wheel, receive an interpretation, and save or share the result.
-          </p>
-          <ul class="project-list">
-            <li>On a phone, users need to browse all 78 cards without losing their picks or their current place in the deck.</li>
-            <li>I built the card wheel and selection slots, then sent spread position, orientation, and Qdrant results to Ollama or OpenAI.</li>
-            <li>Question entry, card selection, readings, saving, deletion, and image sharing are live at oracluna.com.</li>
-          </ul>
+      <article class="split visit">
+        <figure><a href="../../assets/images/godeok/visit.png"><img src="../../assets/images/godeok/visit.png" alt="The shared 49I layout opened from a second account"/></a><figcaption>The visitor’s view of the 49I apartment</figcaption></figure>
+        <div>
+          <h3>Visitors see the version I shared</h3>
+          <p>I mirrored an L-shaped desk on its local X axis without rotating it, then checked the result from the second account. Later edits stay private until I share again.</p>
         </div>
       </article>
+      <aside class="usage">
+        <p><strong>Web visits</strong> Oct 26 to Dec 8: 9,946 browser-days. I counted each browser once per day, not each person.</p>
+        <p><strong>Furniture planner</strong> Nov 4 to Dec 8: 1,888 opens and 89 exports. I counted the 37,294 saved revisions separately.</p>
+        <p><strong>Airflow and temperature</strong> Nov 25 to Dec 8: 179 opens and 79 runs with AC, fan and window settings. I counted each run at its first result.</p>
+        <small>Dec 8, 2026, 00:07 KST (partial day). An independent model, not an official SH service, show home or as-built BIM.</small>
+      </aside>
+      <div class="page__foot"><span><a href="../../en/projects/godeok-gangil-3d/">Godeok Gangil 3</a> · Three.js · WebAssembly · Kotlin · Node.js · <a href="https://xn--3-9y5e2u86qrpal18gcld.com/">고덕강일3단지.com</a></span><span>Page 3 / 7</span></div>
+    </section>
 
-      <div class="snapshot-grid">
-        <article class="snapshot">
-          <img src="../../assets/images/genworld-npc-mood.png" alt="GenWorld NPC mood"/>
-          <div class="snapshot__body">
-            <div class="snapshot__label">NPC runtime state</div>
-            <p class="snapshot__copy">Mood and relationship values are shown inside the game loop for debugging.</p>
-          </div>
+    <section class="page story page--oracluna" id="oracluna">
+      <header class="story-head">
+        <div class="byline">Oracluna · Cloudflare Workers, Vectorize, D1 and R2</div>
+        <h2>What should someone else see when I share a reading?</h2>
+        <p>I built a mobile web app in Korean and English. Readers ask a question and draw from 78 tarot cards. I use the draw order, position and orientation of each card to look up reference material. Readers see the overall answer first and can open each card for more detail.</p>
+      </header>
+      <div class="phone-row">
+        <figure><a href="../../assets/images/oracluna/en-home.png"><img src="../../assets/images/oracluna/en-home.png" alt="Oracluna’s home screen"/></a><figcaption>Starting a reading</figcaption></figure>
+        <figure><a href="../../assets/images/oracluna/en-two.png"><img src="../../assets/images/oracluna/en-two.png" alt="Two selected cards and one empty slot on the wheel"/></a><figcaption>Two of three cards drawn</figcaption></figure>
+        <figure><a href="../../assets/images/oracluna/en-picker.png"><img src="../../assets/images/oracluna/en-picker.png" alt="Saved readings in the private library"/></a><figcaption>Choosing a reading to share</figcaption></figure>
+        <figure><a href="../../assets/images/oracluna/en-audience.png"><img src="../../assets/images/oracluna/en-audience.png" alt="The audience options for a community post"/></a><figcaption>Choosing who can read it</figcaption></figure>
+      </div>
+      <div class="story-pair">
+        <article>
+          <h3>A feed post and a private link serve different purposes</h3>
+          <p>I include only the summary and card images in a feed post. A private link can also carry the question along with the result. Personal notes stay in the library either way.</p>
         </article>
-        <article class="snapshot snapshot--contain snapshot--bottom">
-          <img src="../../assets/images/oracluna-save-share.jpg" alt="Oracluna save and share screen"/>
-          <div class="snapshot__body">
-            <div class="snapshot__label">Saved reading</div>
-            <p class="snapshot__copy">The result screen reopens saved readings and provides image sharing from the browser.</p>
-          </div>
+        <article>
+          <h3>Checking access before reusing a list</h3>
+          <p>I cache lists in the current tab for up to two minutes, excluding private and friends-only posts. Before reusing a list, the app asks the server to confirm that the reader still has access and the content hasn’t changed.</p>
         </article>
       </div>
-
-      <div class="page__foot">
-        <span>Case studies — /en/ai-systems/genworld-ollama/ · /en/ai-systems/oracluna-tarot/ · oracluna.com</span>
-        <span>Page 3 / 7</span>
-      </div>
-    </section>
-
-    <!-- PAGE 4 — GODEOK GANGIL 3D COMMUNITY -->
-    <section class="page">
-      <div class="stack-lg"><div class="eyebrow">Live 3D Community</div><h2 class="section-title">Godeok Gangil 3 · move-in 3D community</h2></div>
-
-      <article class="project-feature">
-        <div class="project-image"><img src="../../assets/images/godeok-live-complex-focused.jpg" alt="Full 3D view of the Godeok Gangil complex"/></div>
-        <div class="project-copy">
-          <div class="project-kicker">Three.js · WebAssembly · Node.js · NAS</div>
-          <h3 class="project-title">17 buildings · 1,305 homes · 25 unit types</h3>
-          <p class="project-summary">I turned official plans into a 3D complex and furniture editor, then added airflow and temperature calculations in the same scene. I also develop the server and operate the NAS.</p>
-          <ul class="project-list">
-            <li>A Python validation pipeline generates 25 unit GLBs; the editor integrates 105 furniture and appliance assets.</li>
-            <li>A WebAssembly solver in a Worker applies air-conditioner, fan, door, and window changes while running.</li>
-            <li>Built sunlight heatmaps and paired traffic comparisons; reviewed 45 pedestrian approaches across 17 buildings.</li>
-          </ul>
+      <p class="insight">I timed ten return visits before and after the change on a PC emulating a phone. With the same tab and an unchanged list, median time to display the posts fell from 578 to 371 ms.</p>
+      <article class="split examples">
+        <div class="cover-phones">
+          <img src="../../assets/images/oracluna/sample-pick.png" alt="A fictional tarot question about a picture book"/>
+          <img src="../../assets/images/oracluna/sample-astrology.png" alt="A sample astrological birth chart"/>
+          <img src="../../assets/images/oracluna/sample-palm.png" alt="A palm illustration with the lines marked"/>
+        </div>
+        <div>
+          <h3>Trying a reading without sharing personal details</h3>
+          <p>I made fictional examples in five categories so visitors can preview the results without entering personal details or uploading a photo. Members can get a personal reading for tarot only.</p>
         </div>
       </article>
-
-      <div class="snapshot-grid">
-        <article class="snapshot snapshot--contain"><img src="../../assets/images/godeok-airflow-ac-local-qa.png" width="1536" height="960" style="height:auto;filter:none" alt="Airflow around two ceiling units with temperature and horizontal-slice controls"/><div class="snapshot__body"><div class="snapshot__label">Airflow and temperature</div><p class="snapshot__copy">Two ceiling units and a 1.1 m horizontal slice. Local candidate check, Nov 24; not measured temperatures.</p></div></article>
-        <article class="snapshot snapshot--contain"><img src="../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" width="1440" height="900" style="height:auto;filter:none" alt="Chair catalog beside the apartment plan"/><div class="snapshot__body"><div class="snapshot__label">105 furniture/appliance assets</div><p class="snapshot__copy">Part of the chair category. All 105 GLBs passed decoding. Local integration check, Dec 4.</p></div></article>
-      </div>
-
-      <div class="program-grid">
-        <article class="program-card"><div class="proof-card__eyebrow">Operating visits</div><h3 class="program-card__title">9,946 browser-days</h3><p class="program-card__copy">Daily browser-deduplicated total, Oct 26-Dec 8. Not unique people.</p></article>
-        <article class="program-card"><div class="proof-card__eyebrow">Furniture planner</div><h3 class="program-card__title">1,888 opens · 89 exports</h3><p class="program-card__copy">Editor opens and exports, Nov 4-Dec 8. Separate from 37,294 save-revision events.</p></article>
-        <article class="program-card"><div class="proof-card__eyebrow">Airflow and temperature</div><h3 class="program-card__title">179 opens · 79 runs</h3><p class="program-card__copy">Nov 25-Dec 8. A run counts when the first physical result is returned.</p></article>
-      </div>
-
-      <div class="note-strip">Statistics queried Dec 8, 2026, 00:07 KST; the final day is partial. A resident-community reference service, not an official SH site, official showroom, or as-built BIM.</div>
-      <div class="page__foot"><span>Case — /en/projects/godeok-gangil-3d/ · 고덕강일3단지.com</span><span>Page 4 / 7</span></div>
+      <div class="page__foot"><span><a href="../../en/ai-systems/oracluna-tarot/">Oracluna</a> · <a href="https://www.oracluna.com/?lang=en">oracluna.com</a></span><span>Page 4 / 7</span></div>
     </section>
 
-    <!-- PAGE 5 — INDUSTRIAL SOFTWARE · VR ROBOT + DXCENTER -->
-    <section class="page">
-      <div class="stack-lg">
-        <div class="eyebrow">Industrial Software · 1/2</div>
-        <h2 class="section-title">Robotics control · operator tooling</h2>
-      </div>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/vr_robot_expo2.png" alt="VR Robot Teleoperation demo"/>
+    <section class="page story" id="tools">
+      <header class="story-head">
+        <div class="byline">Tools I use and experiments with local AI</div>
+        <h2>Picking up a coding session away from my desk</h2>
+        <p>I wanted to check Claude Code sessions on several PCs while away from my desk. With DeskRelay, I can send the next instruction from my phone and keep the work running on the original machine.</p>
+      </header>
+      <article class="split relay">
+        <div class="relay-shots">
+          <img src="../../assets/images/deskrelay-github-usage-mobile-sessions.png" alt="DeskRelay’s session list on a phone"/>
+          <img src="../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="A desktop coding conversation continued on a phone"/>
         </div>
-        <div class="project-copy">
-          <div class="project-kicker">Industrial XR × Robotics</div>
-          <h3 class="project-title">VR Robot Teleoperation</h3>
-          <p class="project-summary">
-            I passed Quest 3 input through Unity and a Flask bridge to a Doosan A0912. The first version used RoboDK; I later added calibration, safety rules, and an in-house Jacobian IK solver.
-          </p>
-          <ul class="project-list">
-            <li>I had to map Quest 3 input into robot coordinates and keep the robot inside defined movement limits.</li>
-            <li>I implemented input filtering, coordinate transforms, bridge APIs, safety boxes, deadman logic, resend control, and IK.</li>
-            <li>At BEXCO, I demonstrated the live robot with movement limits, calibration, and an operator stop control.</li>
-          </ul>
+        <div>
+          <h3>DeskRelay: switching between PCs</h3>
+          <p>I register PCs on my LAN or Tailscale network with one server. When I pick a session in a browser or the app, a connector on that PC runs the request. My repository, shell and tokens stay on that machine.</p>
+          <p>I used Solid and Vite for the interface, Hono and Bun for the server and Capacitor for Android. I’ve published the source and use DeskRelay every day.</p>
+          <a href="https://github.com/darkhtk/deskrelay">github.com/darkhtk/deskrelay</a>
         </div>
       </article>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/customeditor.png" alt="DXCenter custom editor"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">Simulation Tooling · Digital Twin</div>
-          <h3 class="project-title">DXCenter</h3>
-          <p class="project-summary">
-            I built nine Unity EditorWindow tools so LG Energy Solution content creators could map data and validate assets without editing code.
-          </p>
-          <ul class="project-list">
-            <li>Developers were repeating scene and data setup whenever production content changed.</li>
-            <li>I put state management, undo, data mapping, preview/runtime separation, and validation into EditorWindow tools.</li>
-            <li>Content creators and operators can now handle repeated setup and checks themselves.</li>
-          </ul>
+      <article class="split">
+        <figure><a href="../../assets/images/orchestration-v1-loop.png"><img src="../../assets/images/orchestration-v1-loop.png" alt="The Ops-Cure cycle from planning to handoff"/></a><figcaption>A task moves through planning, implementation and review before handoff.</figcaption></figure>
+        <div>
+          <h3>Ops-Cure: keeping approvals with the work</h3>
+          <p>To see who approved a remote task and what happened next, I needed the execution history and the conversation together. I used FastAPI and SQLite to record spaces, participants and events in a common format.</p>
+          <p>I kept the rules for tasks, remote execution and chat separate from the code that connects to Discord and runs commands on each PC.</p>
         </div>
       </article>
-
-      <div class="note-strip">
-        I developed robot control, BIM section tools, and EditorWindow tooling, including field installation, checks, and operator handoff.
-      </div>
-
-      <div class="page__foot">
-        <span>Case studies — /en/projects/vr-robot/ · /en/projects/dxcenter/</span>
-        <span>Page 5 / 7</span>
-      </div>
+      <article class="split">
+        <div class="game-shots">
+          <img src="../../assets/images/genworld-world.png" alt="The GenWorld RPG running in Unity 2D"/>
+          <img src="../../assets/images/genworld-npc-mood.png" alt="A character’s mood and relationships in GenWorld"/>
+        </div>
+        <div>
+          <h3>GenWorld: when Ollama stops responding</h3>
+          <p>As I ported a Phaser 3 and TypeScript RPG to Unity 2D and C#, I experimented with a local language model for NPC dialogue.</p>
+          <p>I kept each character’s memory, mood and skills in the game. If Ollama times out or goes offline, the same character carries on the conversation using a scripted dialogue tree.</p>
+        </div>
+      </article>
+      <div class="page__foot"><span><a href="../../en/ai-systems/deskrelay/">DeskRelay</a> · <a href="../../en/ai-systems/ops-cure/">Ops-Cure</a> · <a href="../../en/ai-systems/genworld-ollama/">GenWorld + Ollama</a></span><span>Page 5 / 7</span></div>
     </section>
-
 
     <!-- PAGE 6: MOTOR MANUFACTURING MRP -->
     <section class="page page--sems">
       <div class="stack-lg">
         <div class="eyebrow">Manufacturing MRP · Full-stack</div>
         <h2 class="section-title">SEMS ERP · Two motors, from order to shipment</h2>
-        <p class="lead">I calculate missing parts and materials from the BOM, then plan production, purchasing, and outsourcing. Component actuals move assembly readiness from zero to two. The completed shipment remains traceable to its sales order and work documents.</p>
+        <p class="lead">The shop has enough frames but needs two stators and two rotors. Once the team records the finished parts, both motors are ready for assembly. The order links each job to the final shipment.</p>
       </div>
       <figure class="sems-print-shot sems-print-shot--wide">
         <a href="../../assets/images/sems-v4/erp-v4-01-planning-overview.png"><img src="../../assets/images/sems-v4/erp-v4-01-planning-overview.png" width="2160" height="1500" alt="Planning overview with due dates, shortages, queued decisions, and issued work"/></a>
@@ -351,84 +240,49 @@
         </figure>
       </div>
       <div class="sems-print-details">
-        <p><strong>My work</strong> · Business rules and demand calculations, desktop/mobile UI, API, persistence, and demo/test deployment. Planned quantities stay separate from physical stock; partial receipts and shipments follow different outstanding-quantity rules.</p>
+        <p><strong>My work</strong> · I built the planner, desktop and mobile views, API and storage, and deployed the demo and test versions. I kept plans separate from stock and handled partial receipts differently from partial shipments.</p>
         <p><strong>Writes and retries</strong> · The server checks permission and version, then commits the change, audit event, and request result in one PostgreSQL transaction. A retry returns the saved result.</p>
         <p><strong>Stack</strong> · Vanilla JS · Node.js · PostgreSQL (JSONB) · Cloud Run / Cloud SQL</p>
-        <p class="sems-print-source">2026-12-17 local demo · fictional orders and aliases · functional build a2b40403<br/><a href="../../en/projects/sems-erp/">29 desktop + 7 mobile screens: darkhtk.github.io/portfolio/en/projects/sems-erp/</a></p>
+        <p class="sems-print-source">2026-12-17 local demo · fictional orders and aliases<br/><a href="../../en/projects/sems-erp/">29 desktop + 7 mobile screens: darkhtk.github.io/portfolio/en/projects/sems-erp/</a></p>
       </div>
       <div class="page__foot"><span>SEMS ERP · Manufacturing MRP · Fictional-order demo</span><span>Page 6 / 7</span></div>
     </section>
 
-    <!-- PAGE 7 — INDUSTRIAL SOFTWARE · WATCHBIM + FIELD DELIVERY -->
-    <section class="page">
-      <div class="stack-lg">
-        <div class="eyebrow">Industrial Software · 2/2</div>
-        <h2 class="section-title">BIM geometry · field delivery</h2>
-        <p class="lead">
-          Over the past ten years, I have built and installed large-model geometry tools, VR simulators, hardware setups, and operator-facing Unity tools.
-        </p>
-      </div>
-
-      <article class="project-feature">
-        <div class="project-image">
-          <img src="../../assets/images/watchbim_generated_crosssection.png" alt="WatchBIM cross section"/>
-        </div>
-        <div class="project-copy">
-          <div class="project-kicker">BIM Runtime Tooling</div>
-          <h3 class="project-title">WatchBIM</h3>
-          <p class="project-summary">
-            A Unity BIM runtime with a custom hit engine, station-based cross-section generation, a 2D analysis viewer, and camera controls for inspecting large models.
-          </p>
-          <ul class="project-list">
-            <li>Operators needed to pick the right element in a large BIM scene and inspect a section without leaving the runtime.</li>
-            <li>I implemented triangle caching, hit filters, geometry jobs, plane intersection, segment grouping, and 3D-to-2D conversion.</li>
-            <li>The same viewer now shows the selected section, linked 2D analysis, and slope labels.</li>
-          </ul>
+    <section class="page story" id="field">
+      <header class="story-head">
+        <div class="byline">Robot control, exhibit tools and training simulators</div>
+        <h2>Deciding what operators can change on site</h2>
+        <p>A robot operator needs to stop the arm immediately. An exhibit creator needs to update a scene without waiting for a developer. In each case, I had to decide which controls belonged in the operator’s hands and which limits belonged in code.</p>
+      </header>
+      <article class="split robot">
+        <figure><a href="../../assets/images/vr_robot_expo2.png"><img src="../../assets/images/vr_robot_expo2.png" alt="A VR operator controlling an industrial robot at BEXCO in Busan"/></a><figcaption>The Doosan A0912 at our public demo in Busan</figcaption></figure>
+        <div>
+          <h3>Releasing the button stops the arm</h3>
+          <p>I converted Quest 3 movements to robot coordinates in Unity and sent commands through Flask. I filtered out hand jitter, limited the arm’s travel and capped the number of retries.</p>
+          <p>At BEXCO, I calibrated the robot and demonstrated the travel limits and stop control. We used RoboDK for the demo. I later built a Jacobian inverse kinematics solver in-house.</p>
         </div>
       </article>
-
-      <div class="program-grid">
-        <article class="program-card">
-          <div class="proof-card__eyebrow">Naval training</div>
-          <h3 class="program-card__title">VR Ship Control Simulator</h3>
-          <p class="program-card__copy">Joystick control, HMD + PC RPC multiplayer, and LeapMotion cockpit interaction for training flow.</p>
-        </article>
-        <article class="program-card">
-          <div class="proof-card__eyebrow">Safety XR 4D</div>
-          <h3 class="program-card__title">Construction Safety Simulator</h3>
-          <p class="program-card__copy">Fall, collision, scaffold work, and 4D hardware feedback tied to safety training sequences.</p>
-        </article>
-        <article class="program-card">
-          <div class="proof-card__eyebrow">Factory safety</div>
-          <h3 class="program-card__title">LG Hausys Factory Training</h3>
-          <p class="program-card__copy">Printing machine and crane accident scenarios with hardware-linked response and procedural training.</p>
-        </article>
+      <article class="split">
+        <figure><a href="../../assets/images/customeditor.png"><img src="../../assets/images/customeditor.png" alt="The custom Unity window for linking data to a DXCenter scene"/></a><figcaption>One of the Unity editor windows I built for DXCenter</figcaption></figure>
+        <div>
+          <h3>Giving exhibit creators control of their data</h3>
+          <p>Whenever an LG Energy Solution exhibit changed, developers had to reconnect the data to Unity scenes. I moved that work into nine editor tools.</p>
+          <p>Creators can register assets, check data connections and undo mistakes. I kept the preview separate from the running exhibit.</p>
+        </div>
+      </article>
+      <div class="field-notes">
+        <h3>Matching the equipment to the exercise</h3>
+        <p>I visited factories and construction sites to see how people did each job. Across four simulator installations, I fabricated and assembled hardware, set up networks and handled installation, operation and teardown.</p>
+        <dl>
+          <dt>Ship handling</dt><dd>I used joystick and Leap Motion controls and kept the headset and PC in sync over RPC.</dd>
+          <dt>Construction</dt><dd>I timed the 4D equipment’s response to falls, impacts and each step of scaffold work.</dd>
+          <dt>LG Hausys</dt><dd>I matched equipment responses to the procedures for printing press and crane accidents.</dd>
+        </dl>
       </div>
-
-      <div class="section-grid">
-        <section class="panel panel--soft">
-          <div class="section-label">Field delivery</div>
-          <ul class="bullet-list">
-            <li>Four rounds of simulator installation, live operation, and teardown.</li>
-            <li>Factory and construction-site visits for real safety-training context.</li>
-            <li>Hands-on hardware assembly, network setup, fabrication, and repeated delivery preparation.</li>
-            <li>English product explanation in front of external stakeholders (Lockheed Martin and others).</li>
-          </ul>
-        </section>
-
-        <section class="closing-card">
-          <p>
-            I also install the AI projects myself, inspect failure logs and recovery steps, and document the handoff. It is the same routine I use for Unity software in the field.
-          </p>
-        </section>
-      </div>
-
-      <div class="page__foot">
-        <span>Portfolio — https://darkhtk.github.io/portfolio/</span>
-        <span>Page 7 / 7</span>
-      </div>
+      <aside class="insight">I helped deliver and operate simulators for Samsung, LG and POSCO and gave Lockheed Martin representatives a product briefing in English. Before I hand a tool over, I still install it myself, check the error logs and test the recovery steps.</aside>
+      <div class="page__foot"><span><a href="../../en/projects/vr-robot/">VR teleoperation</a> · <a href="../../en/projects/dxcenter/">DXCenter</a> · <a href="../../en/projects/vr-simulators/">Training simulators</a></span><span>Page 7 / 7</span></div>
     </section>
-  </div>
+  </main>
 <script src="../../assets/js/site.js"></script>
 </body>
 </html>

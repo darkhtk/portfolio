@@ -1,105 +1,87 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>DX Center · Case Study | Daeki Hong</title>
-<meta name="description" content="I built nine Unity EditorWindow tools so content creators and operators can handle data mapping, asset registration, digital-twin checks, and exhibition setup without code."/>
-<meta property="og:title" content="DX Center · Case Study"/>
-<meta property="og:description" content="Nine Unity EditorWindow tools for code-free data mapping, asset registration, digital-twin checks, and exhibition setup."/>
+<title>DXCenter · Unity tools for exhibition teams | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/dxcenter/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/dxcenter/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/dxcenter/"/>
+<meta name="description" content="I built nine Unity editor tools so exhibition teams could connect data to scene objects, check a digital twin and publish content without editing code."/>
+<meta property="og:title" content="DXCenter · Unity tools for exhibition teams"/>
+<meta property="og:description" content="I built nine Unity editor tools so exhibition teams could connect data to scene objects, check a digital twin and publish content without editing code."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/customeditor.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/dxcenter/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="DX Center · Case Study"/>
-<meta name="twitter:description" content="Nine Unity EditorWindow tools for code-free data mapping, asset registration, digital-twin checks, and exhibition setup."/>
+<meta name="twitter:title" content="DXCenter · Unity tools for exhibition teams"/>
+<meta name="twitter:description" content="I built nine Unity editor tools so exhibition teams could connect data to scene objects, check a digital twin and publish content without editing code."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/customeditor.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../projects/dxcenter/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../projects/dxcenter/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../projects/dxcenter/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <a href="./" class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/" aria-current="location">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// industrial · tooling · pipeline</div>
-          <h1 class="display-hero text-text-primary kr-balance">DX Center.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">9 editor windows · data mapping · digital twin</p>
+          <div class="kicker kicker-cyan">Unity · Exhibition tools</div>
+          <h1 class="display-hero">DXCenter</h1>
+          <p class="project-tools">Unity · EditorWindow · Digital twin</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            I built nine Unity EditorWindow tools for content creators and operators. Each window handles data mapping, asset registration, digital-twin checks, exhibition lineup editing, or operator alerts. <strong class="text-text-primary font-semibold">Buttons and validation rules replaced setup work the team had been repeating by hand.</strong>
+            Each time the exhibit changed, the team had to register new assets, connect data to objects in Unity and check the setup again. <strong class="text-text-primary font-semibold">I built nine editor tools so creators and on-site staff could do that work without touching the code.</strong>
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#tools" class="btn-cyan">9 tools <span aria-hidden="true">↓</span></a>
-            <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+            <a href="#tools" class="btn-cyan">Explore the tools <span aria-hidden="true">↓</span></a>
+            <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>unity editor</span>
-            <span class="dot"></span><span>9 editor windows</span>
-            <span class="dot"></span><span>data mapping</span>
-            <span class="dot"></span><span>digital twin ops</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>EDITOR</span><span class="text-text-muted">CUSTOM WINDOW</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/customeditor.png" alt="Custom EditorWindow"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>Unity Editor</span><span class="text-text-muted">Exhibit setup</span></div>
+            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/customeditor.png" alt="DXCenter settings panels flanking the scene and game views in the Unity Editor"/></div>
           </div>
         </div>
       </div>
@@ -107,33 +89,33 @@
 
     <section id="tools" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ TOOLS ]</span>
-        <span class="kicker text-text-secondary">9 EDITOR WINDOWS</span>
+        <span class="tag">Exhibition workflow</span>
+        <span class="kicker text-text-secondary">Nine editor tools</span>
         <span class="line"></span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12 mb-10">
         <div class="lg:col-span-5">
-          <div class="kicker mb-4">// design intent</div>
-          <h2 class="display-section text-text-primary kr-balance">Cutting repeated cost<br/>with tools.</h2>
+          <div class="kicker mb-4">Tool design</div>
+          <h2 class="display-section text-text-primary kr-balance">One editor window<br/>for each task</h2>
         </div>
         <div class="lg:col-span-7 lg:pt-2">
-          <p class="text-text-secondary text-[15px] leading-[1.85] kr-balance max-w-2xl">I assigned one EditorWindow to each job: data mapping, asset registration, digital-twin checks, lineup management, and operator alerts. Content creators can prepare and validate the data without opening the code.</p>
+          <p class="text-text-secondary text-[15px] leading-[1.85] kr-balance max-w-2xl">A creator needs to know which object a data source drives. An operator needs to check the digital twin or change what plays next. I gave each task its own EditorWindow and turned recurring manual checks into validation rules.</p>
         </div>
       </div>
 
-      <div class="card ticks p-6 sm:p-8">
-        <span class="tr"></span><span class="bl"></span>
+      <div class="card p-6 sm:p-8">
+
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-hairline border border-hairline">
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 01</div><div class="font-display font-bold text-text-primary">Data Mapper</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Maps external data → Unity objects.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 02</div><div class="font-display font-bold text-text-primary">Asset Registry</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Registers and validates content assets.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 03</div><div class="font-display font-bold text-text-primary">Twin Monitor</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Real-time digital twin status checks.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 04</div><div class="font-display font-bold text-text-primary">Content Lineup</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Edits and deploys the exhibition content lineup.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 05</div><div class="font-display font-bold text-text-primary">Scene Composer</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Scene composition done by non-developers, directly.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 06</div><div class="font-display font-bold text-text-primary">Event Recorder</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Records and replays operational events.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 07</div><div class="font-display font-bold text-text-primary">Operator Alerts</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">On-site operator alerts and handoff.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 08</div><div class="font-display font-bold text-text-primary">Build Validator</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Automated pre-release validation.</div></div>
-          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">// tool 09</div><div class="font-display font-bold text-text-primary">Delivery Bundler</div><div class="text-[12px] text-text-secondary mt-1.5 leading-relaxed">Bundles on-site delivery packages.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Data setup</div><div class="font-display font-bold text-text-primary">Data Mapper</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Links an external data source to the Unity object it drives.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Data setup</div><div class="font-display font-bold text-text-primary">Asset Registry</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Checks assets as creators register them for the exhibit.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Operations</div><div class="font-display font-bold text-text-primary">Twin Monitor</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Shows staff how the digital twin is behaving in real time.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Scheduling</div><div class="font-display font-bold text-text-primary">Content Lineup</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Staff can change what plays next and publish the updated sequence.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Authoring</div><div class="font-display font-bold text-text-primary">Scene Composer</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Creators can assemble a Unity scene without writing code.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Operations</div><div class="font-display font-bold text-text-primary">Event Recorder</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Records events during the exhibition so staff can replay them later.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Operations</div><div class="font-display font-bold text-text-primary">Operator Alerts</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Sends alerts to staff on site and helps them hand over to the next operator.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Release checks</div><div class="font-display font-bold text-text-primary">Build Validator</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Runs validation checks on the build before deployment.</div></div>
+          <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">Delivery</div><div class="font-display font-bold text-text-primary">Delivery Bundler</div><div class="text-[13px] text-text-secondary mt-1.5 leading-relaxed">Packages the files the team needs to deliver to the venue.</div></div>
         </div>
       </div>
     </section>
@@ -141,31 +123,28 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">Related work.</h2>
+          <div class="kicker kicker-cyan mb-4">Unity</div>
+          <h2 class="display-section text-text-primary kr-balance">Related projects</h2>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="../watchbim/" class="btn-ghost">WatchBIM <span aria-hidden="true">↗</span></a>
-          <a href="../vr-simulators/" class="btn-ghost">VR Simulators <span aria-hidden="true">↗</span></a>
-          <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+          <a href="../vr-simulators/" class="btn-ghost">VR safety training <span aria-hidden="true">↗</span></a>
+          <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../projects/dxcenter/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">dx center · 9 editor windows · © 2026</div>
     </div>
   </footer>
 

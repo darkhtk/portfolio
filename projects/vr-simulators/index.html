@@ -1,105 +1,87 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>VR Safety Simulators · 케이스 스터디 | 홍대기</title>
-<meta name="description" content="함정·건설·공장 안전 교육을 위한 VR 시뮬레이터 묶음. Samsung·LG·POSCO 안전체험관 납품. 듀얼 액시스 비계 장치까지 직접 설계."/>
-<meta property="og:title" content="VR Safety Simulators · 케이스 스터디"/>
-<meta property="og:description" content="함정·건설·공장 안전 교육을 위한 VR 시뮬레이터 묶음. Samsung·LG·POSCO 안전체험관 납품. 듀얼 액시스 비계 장치까지 직접 설계."/>
+<title>산업 안전 VR 시뮬레이터 · 함정, 건설 현장, 공장 | 홍대기</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/projects/vr-simulators/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/vr-simulators/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/vr-simulators/"/>
+<meta name="description" content="함정과 건설 현장, 공장의 안전 훈련용 VR 시뮬레이터를 개발해 삼성·LG·포스코 안전체험관에 납품했습니다. 비계 훈련용 2축 발판은 직접 설계하고 제작했습니다."/>
+<meta property="og:title" content="산업 안전 VR 시뮬레이터 · 함정, 건설 현장, 공장"/>
+<meta property="og:description" content="함정과 건설 현장, 공장의 안전 훈련용 VR 시뮬레이터를 개발해 삼성·LG·포스코 안전체험관에 납품했습니다. 비계 훈련용 2축 발판은 직접 설계하고 제작했습니다."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/vr_lghaus_safety.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/projects/vr-simulators/"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="VR Safety Simulators · 케이스 스터디"/>
-<meta name="twitter:description" content="함정·건설·공장 안전 교육을 위한 VR 시뮬레이터 묶음. Samsung·LG·POSCO 안전체험관 납품. 듀얼 액시스 비계 장치까지 직접 설계."/>
+<meta name="twitter:title" content="산업 안전 VR 시뮬레이터 · 함정, 건설 현장, 공장"/>
+<meta name="twitter:description" content="함정과 건설 현장, 공장의 안전 훈련용 VR 시뮬레이터를 개발해 삼성·LG·포스코 안전체험관에 납품했습니다. 비계 훈련용 2축 발판은 직접 설계하고 제작했습니다."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/vr_lghaus_safety.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../assets/css/portfolio-dark.css"/>
+<script src="../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../#ch01" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../#profile" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>홍대기<span class="signature">Daeki Hong</span></a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="../../" class="nav-link">홈</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">프로젝트</a>
+        <a href="../../engineering/" class="nav-link">기술 노트</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">프로필</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">KO</span>
-          <a href="../../en/projects/vr-simulators/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">EN</a>
-        </div>
-        <button data-mobile-menu-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="언어"><span aria-current="true">KO</span><a href="../../en/projects/vr-simulators/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="메인 메뉴">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="메뉴 닫기" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span>→</span></a>
-        <a href="../../#ch01" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span>→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span>→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span>→</span></a>
-        <a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span>→</span></a>
-        <a href="../../#profile" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span>→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">KO</span>
-        <a href="../../en/projects/vr-simulators/" class="px-3 py-2 text-text-secondary border border-hairline">EN</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="메뉴">
+      <div class="drawer-top">홍대기<button type="button" class="menu-button" data-mobile-menu-close aria-label="메뉴 닫기"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">홈</a>
+        <a href="../../projects/" aria-current="location">프로젝트</a>
+        <a href="../../engineering/">기술 노트</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">프로필</a>
+        <a href="../../print/resume/" class="text-link">이력서</a>
+        <a href="../../print/ko-portfolio/" class="text-link">인쇄용 포트폴리오</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// industrial · safety · simulation</div>
-          <h1 class="display-hero text-text-primary kr-balance">VR Safety Simulators.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">naval · construction · factory · multi-unit</p>
+          <div class="kicker kicker-cyan">Unity · 안전 훈련</div>
+          <h1 class="display-hero">산업 안전 VR 시뮬레이터</h1>
+          <p class="project-tools">함정 · 건설 현장 · 공장</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            함정, 건설, 공장 안전 교육용 VR 시뮬레이터를 개발해 <strong class="text-text-primary font-semibold">Samsung · LG · POSCO 안전체험관에 납품했습니다.</strong> 네 차례 현장에서 설치, 운영과 철수를 맡았고, 듀얼 액시스 비계 장치는 직접 설계·제작했습니다.
+            함정 조종 훈련과 건설 현장 및 공장의 안전 교육을 위한 VR 시뮬레이터를 개발해 <strong class="text-text-primary font-semibold">삼성·LG·포스코 안전체험관에 납품했습니다.</strong> 비계 작업을 훈련할 때는 발밑이 흔들리는 감각도 중요했습니다. 화면 속 비계에 맞춰 움직이는 발판을 직접 설계하고 제작했습니다.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#sims" class="btn-cyan">시뮬레이터 라인 <span>↓</span></a>
-            <a href="../../#ch01" class="btn-ghost">Industrial <span>↗</span></a>
+            <a href="#sims" class="btn-cyan">훈련 장면 <span>↓</span></a>
+            <a href="../../projects/" class="btn-ghost">프로젝트 목록 <span>↗</span></a>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>samsung · lg · posco</span>
-            <span class="dot"></span><span>4 delivery cycles</span>
-            <span class="dot"></span><span>dual-axis scaffold</span>
-            <span class="dot"></span><span>safety training</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>SCENE</span><span class="text-text-muted">SAFETY</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../assets/images/vr_lghaus_safety.png" alt="VR safety"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>LG하우시스</span><span class="text-text-muted">작업 전 준비</span></div>
+            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../assets/images/vr_lghaus_safety.png" alt="공장 설비 앞에서 안전장갑 착용 안내와 장갑을 낀 양손이 보이는 화면"/></div>
           </div>
         </div>
       </div>
@@ -107,106 +89,106 @@
 
     <section id="sims" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ LINEUP ]</span>
-        <span class="kicker text-text-secondary">SIMULATOR LINE</span>
+        <span class="tag">훈련 장면</span>
+        <span class="kicker text-text-secondary">공장 작업부터 함정 조종까지</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_01</span><span class="text-text-muted">LG-HAUS · SAFETY</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_safety.png" alt="LG-Haus safety"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">LG-Haus 안전체험</h3><p class="text-[13px] text-text-secondary leading-relaxed">전기·가스 사고 시나리오 훈련 시뮬레이터.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>LG하우시스</span><span class="text-text-muted">안전 교육</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_safety.png" alt="롤러 설비 앞에서 안전장갑 착용을 안내하는 VR 화면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">작업 전 보호구 확인</h3><p class="text-[13px] text-text-secondary leading-relaxed">전기·가스 사고를 다루는 공장 안전 교육입니다. 이 장면에서는 작업을 시작하기 전에 안전장갑을 착용합니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_02</span><span class="text-text-muted">LG-HAUS · ACCIDENT</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_accident.png" alt="LG-Haus accident"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">LG-Haus 사고 대응</h3><p class="text-[13px] text-text-secondary leading-relaxed">사고 직후 대응 절차 훈련.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>LG하우시스</span><span class="text-text-muted">사고 대응</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_accident.png" alt="작업자의 손 위에 베임 사고가 발생했다는 경고가 뜬 장면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">베임 사고 직후의 대응</h3><p class="text-[13px] text-text-secondary leading-relaxed">작업 중 손을 베었다는 경고가 뜨면 사고 직후에 취할 조치를 순서대로 연습합니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_03</span><span class="text-text-muted">LG-HAUS · MAINTENANCE</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_maintenance.png" alt="LG-Haus maintenance"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">설비 유지보수</h3><p class="text-[13px] text-text-secondary leading-relaxed">정기 유지보수 절차 시뮬레이션.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>LG하우시스</span><span class="text-text-muted">정기 점검</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_maintenance.png" alt="장갑을 낀 손에 공구를 들고 설비 앞에서 작업 도구를 확인하는 모습"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">설비 유지보수</h3><p class="text-[13px] text-text-secondary leading-relaxed">작업에 맞는 공구를 확인하고 설비를 정기적으로 점검하는 절차를 익힙니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_04</span><span class="text-text-muted">LG-HAUS · PRINTER</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_printer.png" alt="LG-Haus printer"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">설비 운전</h3><p class="text-[13px] text-text-secondary leading-relaxed">대형 설비 운전 인터페이스 훈련.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>LG하우시스</span><span class="text-text-muted">설비 운전</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lghaus_printer.png" alt="대형 롤 옆에서 한 손으로 조작기를 들고 다른 손으로 버튼을 누르는 장면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">대형 설비 조작</h3><p class="text-[13px] text-text-secondary leading-relaxed">손에 든 조작기의 버튼을 눌러 대형 설비를 다루는 법을 연습합니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_05</span><span class="text-text-muted">CONSTRUCTION · SCAFFOLD</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_scaffold.png" alt="construction scaffold"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">비계 작업 안전</h3><p class="text-[13px] text-text-secondary leading-relaxed">건설 비계 작업 훈련. 듀얼 액시스 비계 장치 하드웨어 직접 설계.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>건설 현장</span><span class="text-text-muted">비계 작업</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_scaffold.png" alt="높은 비계 위의 통로와 실제 발판에 서 있는 체험자를 함께 보여 주는 화면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">비계 위에서 이동하기</h3><p class="text-[13px] text-text-secondary leading-relaxed">헤드셋에는 좁은 통로가 보이고, 발밑에서는 실제 발판이 비계의 움직임에 맞춰 흔들립니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_06</span><span class="text-text-muted">CONSTRUCTION · FALL</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_falling.png" alt="construction fall"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">추락 사고 시나리오</h3><p class="text-[13px] text-text-secondary leading-relaxed">고소 작업 추락 위험 인지 훈련.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>건설 현장</span><span class="text-text-muted">고소 작업</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_falling.png" alt="비계 가장자리에 추락 위험 구간이 붉게 표시된 장면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">추락 위험 구간 확인</h3><p class="text-[13px] text-text-secondary leading-relaxed">비계 가장자리에서 추락 위험이 있는 곳을 붉게 표시해 훈련자가 위치를 확인할 수 있게 했습니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_07</span><span class="text-text-muted">CONSTRUCTION · STANDBY</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_standby.png" alt="construction standby"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">대기 시나리오</h3><p class="text-[13px] text-text-secondary leading-relaxed">작업 대기·동선 안전 훈련.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>건설 현장</span><span class="text-text-muted">작업 대기</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_construction_standby.png" alt="비계 입구에 체험 대기 문구와 이동 방향을 알리는 화살표가 보이는 화면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">대기 위치와 이동 경로</h3><p class="text-[13px] text-text-secondary leading-relaxed">작업을 기다릴 때 어디에 서고 어느 길로 이동할지 확인합니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_08</span><span class="text-text-muted">LCM · COCKPIT</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lcm_cockpit.png" alt="LCM cockpit"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">LCM 콕핏</h3><p class="text-[13px] text-text-secondary leading-relaxed">함정 콕핏 시뮬레이터. 하드웨어와 Unity 입력 동기, 운영자 안전 로직 책임.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>함정</span><span class="text-text-muted">LCM 조타실</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lcm_cockpit.png" alt="상륙정 조타실의 조작반과 해상 시점, 헤드셋을 쓴 훈련자의 모습"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">상륙정 조작반</h3><p class="text-[13px] text-text-secondary leading-relaxed">실제 조작 장치를 움직이면 Unity 화면의 조작반도 동시에 반응하도록 했습니다. 조작자를 위한 안전 기능도 구현했습니다.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SIM_09</span><span class="text-text-muted">LCM · STEERING</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lcm_steering.png" alt="LCM steering"/></div>
-          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">LCM 조종</h3><p class="text-[13px] text-text-secondary leading-relaxed">조종 인터페이스 훈련.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>함정</span><span class="text-text-muted">LCM 조종</span></div>
+          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/vr_lcm_steering.png" alt="바다 위 목표 지점과 훈련자가 조종하는 상륙정을 함께 보여 주는 화면"/></div>
+          <div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary mb-2">목표 지점까지 조종하기</h3><p class="text-[13px] text-text-secondary leading-relaxed">화면에 표시된 지점을 향해 상륙정을 움직이며 방향을 조절하는 법을 익힙니다.</p></div>
         </article>
       </div>
     </section>
 
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ MEDIA ]</span>
-        <span class="kicker text-accent-cyan">PUBLIC VIDEOS</span>
+        <span class="tag">시연 영상</span>
+        <span class="kicker text-accent-cyan">세 가지 훈련 환경</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-8 lg:grid-cols-2">
-        <article class="card ticks p-4 sm:p-5"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>VIDEO_01</span><span class="text-text-muted">LCM</span></div>
-          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/2B9dkIrQQGA" title="Landing ship VR simulator video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">Landing ship VR</h3>
+        <article class="card p-4 sm:p-5">
+          <div class="card-bar"><span>함정</span><span class="text-text-muted">LCM</span></div>
+          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/2B9dkIrQQGA" title="상륙정 조타실과 해상 조종을 재현한 VR 훈련 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">상륙정 조종 훈련</h3>
         </article>
-        <article class="card ticks p-4 sm:p-5"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>VIDEO_02</span><span class="text-text-muted">CONSTRUCTION 4D</span></div>
-          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/wXEKO1hqaUQ" title="Construction site VR 4D video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">Construction site VR 4D</h3>
+        <article class="card p-4 sm:p-5">
+          <div class="card-bar"><span>건설 현장</span><span class="text-text-muted">4D VR</span></div>
+          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/wXEKO1hqaUQ" title="건설 현장의 비계 작업을 재현한 4D VR 시뮬레이터 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">움직이는 발판 위에서 하는 비계 훈련</h3>
         </article>
-        <article class="card ticks p-4 sm:p-5 lg:col-span-2"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>VIDEO_03</span><span class="text-text-muted">LG HAUSYS</span></div>
-          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/mvcWCmhqc4Q" title="LG Hausys factory VR 4D video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">LG Hausys factory VR 4D</h3>
+        <article class="card p-4 sm:p-5 lg:col-span-2">
+          <div class="card-bar"><span>공장</span><span class="text-text-muted">LG하우시스</span></div>
+          <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/mvcWCmhqc4Q" title="LG하우시스 공장 안전 교육용 4D VR 시뮬레이터 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <h3 class="mt-4 font-display font-bold text-lg text-text-primary">LG하우시스 공장 안전 훈련</h3>
         </article>
       </div>
     </section>
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ DELIVERY ]</span>
-          <span class="kicker text-text-secondary">DUAL-AXIS SCAFFOLD HARDWARE</span>
+          <span class="tag">현장 설치</span>
+          <span class="kicker text-text-secondary">2축 비계 장치</span>
           <span class="line"></span>
         </div>
-        <div class="card ticks p-6 sm:p-10">
-          <span class="tr"></span><span class="bl"></span>
+        <div class="card p-6 sm:p-10">
+
           <div class="grid gap-8 lg:grid-cols-12">
             <div class="lg:col-span-5">
-              <div class="kicker kicker-cyan mb-4">// hardware</div>
-              <h2 class="display-section text-text-primary kr-balance">소프트웨어만으로는<br/>훈련이 안 되는 영역.</h2>
+              <div class="kicker kicker-cyan mb-4">장치 설계와 제작</div>
+              <h2 class="display-section text-text-primary kr-balance">VR 속 비계에 맞춰 움직이는 발판</h2>
             </div>
             <div class="lg:col-span-7 space-y-4 text-text-secondary text-[14px] leading-[1.85] kr-balance">
-              <p>VR 안에서 비계를 흔들고 추락 위험을 인지시키려면 실제로 흔들리는 발판이 필요했습니다. 듀얼 액시스 비계 장치는 그 요구를 충족시키기 위해 직접 설계·제작한 하드웨어입니다.</p>
-              <p>이 장치를 시뮬레이터와 함께 Samsung·LG·POSCO 안전체험관에 납품했습니다. 네 차례의 설치·운영·철수에서 소프트웨어, 하드웨어와 현장 대응을 함께 맡았습니다.</p>
-              <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 font-mono text-[11px] uppercase tracking-widest">
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">delivery cycles</div><div class="text-accent-cyan mt-1">4 rounds</div></div>
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">clients</div><div class="text-accent-amber mt-1">samsung · lg · posco</div></div>
-                <div class="bg-bg-primary p-4"><div class="text-text-muted">hardware</div><div class="text-success-green mt-1">dual-axis scaffold</div></div>
+              <p>훈련자가 비계 위에서 추락 위험을 체감하려면 화면이 흔들리는 순간 발밑도 함께 움직여야 했습니다. 그래서 실제 발판을 두 축으로 움직이는 장치를 만들었습니다.</p>
+              <p>시뮬레이터와 발판을 함께 납품했습니다. 현장에서는 네 차례에 걸쳐 설치와 운영, 철수를 맡았고 소프트웨어와 하드웨어 문제에 직접 대응했습니다.</p>
+              <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 text-[13px] uppercase">
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">설치·운영·철수</div><div class="text-accent-cyan mt-1">4회</div></div>
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">납품처</div><div class="text-accent-amber mt-1">삼성 · LG · 포스코</div></div>
+                <div class="bg-bg-primary p-4"><div class="text-text-muted">직접 제작</div><div class="text-success-green mt-1">2축 비계 장치</div></div>
               </div>
             </div>
           </div>
@@ -217,31 +199,28 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">관련 작업.</h2>
+          <div class="kicker kicker-cyan mb-4">Unity</div>
+          <h2 class="display-section text-text-primary kr-balance">관련 프로젝트</h2>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="../vr-robot/" class="btn-ghost">VR Robot <span>↗</span></a>
-          <a href="../dxcenter/" class="btn-ghost">DX Center <span>↗</span></a>
-          <a href="../../#ch01" class="btn-ghost">Industrial <span>↗</span></a>
+          <a href="../vr-robot/" class="btn-ghost">VR 로봇 원격 조작 <span>↗</span></a>
+          <a href="../dxcenter/" class="btn-ghost">DXCenter <span>↗</span></a>
+          <a href="../../projects/" class="btn-ghost">프로젝트 목록 <span>↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../#ch01" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../#profile" class="hover:text-accent-cyan">profile</a>
-        <a href="../../en/projects/vr-simulators/" class="hover:text-accent-cyan">en</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../print/resume/">이력서</a>
+        <a href="../../print/ko-portfolio/">인쇄용 포트폴리오</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">vr safety simulators · samsung · lg · posco · © 2026</div>
     </div>
   </footer>
 

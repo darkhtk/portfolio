@@ -1,97 +1,63 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>DeskRelay · Case Study | Daeki Hong</title>
-<meta name="description" content="I use DeskRelay to control Claude Code sessions running on my PCs from a browser or phone. One server hosts the UI and backend; registered PCs connect over LAN or Tailscale."/>
-<meta property="og:title" content="DeskRelay · Case Study | Daeki Hong"/>
-<meta property="og:description" content="Server PC + registered PCs + connector daemon + LAN/Tailscale — self-host AI developer tool case study."/>
+<title>DeskRelay: Using Claude Code from a phone | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/ai-systems/deskrelay/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/ai-systems/deskrelay/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/ai-systems/deskrelay/"/>
+<meta name="description" content="I built DeskRelay to pick up Claude Code sessions from my phone or browser. Each session runs on the PC where it started, over my LAN or Tailscale."/>
+<meta property="og:title" content="DeskRelay: Using Claude Code from a phone | Daeki Hong"/>
+<meta property="og:description" content="I built DeskRelay to pick up Claude Code sessions from my phone or browser. Each session runs on the PC where it started, over my LAN or Tailscale."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/deskrelay-connection-status.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/ai-systems/deskrelay/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="DeskRelay · Case Study"/>
-<meta name="twitter:description" content="Remote your local Claude Code sessions from browser and mobile, safely. Codex adapter is in prototype, shipping soon."/>
+<meta name="twitter:title" content="DeskRelay: Using Claude Code from a phone"/>
+<meta name="twitter:description" content="I use DeskRelay to follow up on Claude Code sessions from my phone or browser. The Codex adapter is a prototype, with integration still planned."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/deskrelay-connection-status.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
   <!-- NAV -->
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">
-        daeki.hong<span class="caret"></span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../" class="nav-link">ai</a>
-        <a href="./" class="nav-link is-active">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link" aria-current="location">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../ai-systems/deskrelay/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <a href="https://github.com/darkhtk/deskrelay" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">
-          [ GitHub <span aria-hidden="true">↗</span> ]
-        </a>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan">
-          <span class="material-symbols-outlined">menu</span>
-        </button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../ai-systems/deskrelay/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div>
-          <div class="kicker">// menu</div>
-          <div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div>
-        </div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">→</span></a>
-        <a href="./" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../ai-systems/deskrelay/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span>
-      </div>
-      <div class="mt-auto pt-6 border-t border-hairline">
-        <div class="kicker">// connect</div>
-        <a href="https://github.com/darkhtk/deskrelay" target="_blank" rel="noopener" class="mt-3 block btn-cyan w-full justify-center">GitHub README ↗</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/" aria-current="location">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
@@ -99,76 +65,65 @@
 
     <!-- HERO -->
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid gap-10 lg:gap-16 lg:grid-cols-12 items-center">
 
         <div class="lg:col-span-7 flex flex-col gap-7">
-          <div class="kicker kicker-cyan border border-accent-cyan/30 bg-accent-cyan/5 px-3 py-1.5 w-fit">// ai dev tool · shipping</div>
+          <div class="kicker kicker-cyan">AI developer tools</div>
 
           <img src="../../../assets/images/deskrelay-logo-lockup.png" alt="DeskRelay logo" class="h-12 sm:h-16 w-auto self-start max-w-full object-contain" loading="eager"/>
 
-          <h1 class="display-hero text-text-primary max-w-3xl">
-            Don't open the laptop —<br/>
-            resume your local <span class="text-accent-cyan">Claude Code</span> sessions<br/>
-            right where you left off.
-          </h1>
+          <h1 class="display-hero">DeskRelay</h1>
 
           <p class="font-body text-[15px] sm:text-base text-text-secondary leading-[1.85] max-w-2xl border-l-2 border-accent-cyan/40 pl-5">
-            I built DeskRelay to check and control Claude Code sessions running on my PCs from a browser or phone. One server PC runs <code>site-frontend</code>, <code>site-backend</code>, and a local connector daemon. I register the other PCs as devices over the same LAN or Tailscale tailnet.
+            I wanted to check the results of a Claude Code task and send a follow-up from my phone. I set up one PC to serve the web app through <code>site-frontend</code> and route requests through <code>site-backend</code>. From there I can open sessions on any of my registered PCs.
           </p>
 
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://github.com/darkhtk/deskrelay" target="_blank" rel="noopener" class="btn-cyan">GitHub README <span aria-hidden="true">↗</span></a>
-            <a href="#architecture" class="btn-ghost">Architecture <span aria-hidden="true">↓</span></a>
+            <a href="#architecture" class="btn-ghost">How it works <span aria-hidden="true">↓</span></a>
           </div>
 
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>v0.0.0 · self-host</span>
-            <span class="dot"></span><span>solid + vite SPA</span>
-            <span class="dot"></span><span>hono + bun backend</span>
-            <span class="dot"></span><span>capacitor android app</span>
-            <span class="dot"></span><span>tailscale / LAN</span>
-            <span class="dot"></span><span class="text-accent-amber">codex adapter · prototype</span>
-          </div>
+
         </div>
 
         <!-- Hero device composition -->
         <div class="lg:col-span-5">
           <div class="grid gap-3">
             <!-- desktop window -->
-            <div class="term-window ticks scanlines">
-              <span class="tr"></span><span class="bl"></span>
+            <div class="term-window">
+
               <div class="term-bar">
                 <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-                <span class="term-title">deskrelay &mdash; chat ui</span>
+                <span class="term-title">Desktop conversation</span>
               </div>
               <div class="media-frame frame-contain border-t border-hairline aspect-[16/11]">
-                <img src="../../../assets/images/deskrelay-chat-ui.png" alt="DeskRelay desktop chat UI"/>
+                <img src="../../../assets/images/deskrelay-chat-ui.png" alt="DeskRelay with recent sessions on the left and two images in the open conversation"/>
               </div>
             </div>
             <!-- mobile + meta strip -->
             <div class="grid grid-cols-5 gap-3">
-              <div class="col-span-2 term-window ticks">
-                <span class="tr"></span><span class="bl"></span>
-                <div class="card-bar"><span>SHOT</span><span class="text-text-muted">MOBILE</span></div>
+              <div class="col-span-2 term-window">
+
+                <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Chat</span></div>
                 <div class="media-frame frame-contain aspect-[3/5]">
-                  <img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="DeskRelay mobile chat"/>
+                  <img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="A reply from Claude with links to its sources and a message field below"/>
                 </div>
               </div>
               <div class="col-span-3 flex flex-col gap-3">
-                <div class="grid grid-cols-2 gap-px bg-hairline border border-hairline font-mono text-[10px] uppercase tracking-widest">
-                  <div class="bg-bg-primary p-3"><span class="text-text-muted">v:</span> <span class="text-accent-cyan">0.0.0</span></div>
-                  <div class="bg-bg-primary p-3"><span class="text-text-muted">auth:</span> <span class="text-accent-amber">site token</span></div>
-                  <div class="bg-bg-primary p-3"><span class="text-text-muted">app:</span> <span class="text-text-primary">capacitor</span></div>
-                  <div class="bg-bg-primary p-3 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-success-green rounded-full animate-pulse"></span><span class="text-success-green">running</span></div>
+                <div class="grid grid-cols-2 gap-px bg-hairline border border-hairline text-[13px] uppercase">
+                  <div class="bg-bg-primary p-3"><span class="text-text-muted">Version</span> <span class="text-accent-cyan">0.0.0</span></div>
+                  <div class="bg-bg-primary p-3"><span class="text-text-muted">Login</span> <span class="text-accent-amber">Site token</span></div>
+                  <div class="bg-bg-primary p-3"><span class="text-text-muted">App</span> <span class="text-text-primary">Capacitor</span></div>
+                  <div class="bg-bg-primary p-3 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-success-green rounded-full animate-pulse"></span><span class="text-success-green">Running</span></div>
                 </div>
-                <div class="term-window p-4 flex-1 font-mono text-[11px] leading-relaxed">
+                <div class="term-window p-4 flex-1 text-[13px] leading-relaxed">
                   <div><span class="text-accent-amber">$</span> deskrelay --status</div>
                   <div class="text-text-secondary">site-frontend  :18193  <span class="text-success-green">OK</span></div>
                   <div class="text-text-secondary">site-backend   :18192  <span class="text-success-green">OK</span></div>
                   <div class="text-text-secondary">connector srv  :18191  <span class="text-success-green">OK</span></div>
                   <div class="text-text-secondary">connector pc   :18091  <span class="text-success-green">OK</span></div>
-                  <div class="text-success-green mt-1">&gt; 2 devices registered_</div>
+                  <div class="text-success-green mt-1">2 PCs registered</div>
                 </div>
               </div>
             </div>
@@ -180,20 +135,20 @@
     <!-- CH.01 — WHAT IT DOES -->
     <section id="capabilities" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.01 ]</span>
-        <span class="kicker text-text-secondary">WHAT IT DOES</span>
+        <span class="tag">01</span>
+        <span class="kicker text-text-secondary">Using DeskRelay</span>
         <span class="line"></span>
-        <span class="tail">3 capabilities</span>
+        <span class="tail">Phone and desktop</span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12 mb-14">
         <div class="lg:col-span-5">
-          <div class="kicker mb-4">// product · capabilities</div>
-          <h2 class="display-section text-text-primary">Slots into the workspace<br/>you use every day.</h2>
+          <div class="kicker mb-4">Remote access</div>
+          <h2 class="display-section text-text-primary">Picking up a session on my phone</h2>
         </div>
         <div class="lg:col-span-7 lg:pt-2">
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl">
-            The tool supports mobile use, self-hosting, and multiple PCs.
+            I choose a PC, open a recent conversation, and send the next instruction. Claude Code runs it on the same machine that handled the previous one.
           </p>
         </div>
       </div>
@@ -201,44 +156,44 @@
       <div class="grid gap-6 md:grid-cols-3">
 
         <!-- 01 Mobile -->
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">CAP_01</span><span class="text-text-muted">MOBILE</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">01</span><span class="text-text-muted">Mobile</span></div>
           <div class="media-frame frame-contain aspect-[4/5] border-b border-hairline">
-            <img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="DeskRelay mobile chat"/>
+            <img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="A Claude Code response and message field on a phone"/>
           </div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker mb-2">// 01 · mobile</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Same session on the move.</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The Android Capacitor app and mobile browser pick up the same session you left on the desktop. Chat, sessions, permissions, instructions, and skills tabs are arranged for the mobile flow.</p>
+            <div class="kicker mb-2">Android and mobile web</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">Reopening a conversation</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The Android app and mobile browser open the same sessions. I built the app with Capacitor and put sessions, permissions, instructions, and skills in a side panel next to the chat.</p>
           </div>
         </article>
 
         <!-- 02 Self-host -->
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">CAP_02</span><span class="text-text-muted">SELF-HOST</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">02</span><span class="text-text-muted">Self-hosting</span></div>
           <div class="media-frame frame-contain aspect-[4/5] border-b border-hairline">
-            <img src="../../../assets/images/deskrelay-connection-status.png" alt="DeskRelay connection status"/>
+            <img src="../../../assets/images/deskrelay-connection-status.png" alt="Diagnostics showing a running connector and a connection retry"/>
           </div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker mb-2">// 02 · self-host</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Your PC is the server.</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">No external server needed — your own desktop runs <code>site-frontend(:18193)</code>, <code>site-backend(:18192)</code>, and the connector daemon together. No tokens or keys handed off to a third party.</p>
+            <div class="kicker mb-2">Server setup</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">Hosting it on my desktop</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">My desktop runs <code>site-frontend(:18193)</code>, <code>site-backend(:18192)</code>, and the connector daemon. I can host the relay myself without giving a third party my tokens or keys.</p>
           </div>
         </article>
 
         <!-- 03 Multi-PC -->
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">CAP_03</span><span class="text-text-muted">MULTI-PC</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">03</span><span class="text-text-muted">Multiple PCs</span></div>
           <div class="media-frame frame-contain aspect-[4/5] border-b border-hairline">
-            <img src="../../../assets/images/deskrelay-device-switcher.png" alt="DeskRelay device switcher"/>
+            <img src="../../../assets/images/deskrelay-device-switcher.png" alt="The device menu with two Windows PCs to choose from"/>
           </div>
           <div class="p-5 flex-1 flex flex-col">
-            <div class="kicker mb-2">// 03 · multi-pc</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary mb-3">Many PCs, one screen.</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Register Windows PCs in your Tailscale tailnet or LAN as devices and switch between them in a single browser UI. Each PC runs its own <code>:18091</code> connector daemon.</p>
+            <div class="kicker mb-2">LAN and Tailscale</div>
+            <h3 class="font-display font-bold text-lg text-text-primary mb-3">Switching computers</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I register Windows PCs on the same LAN or Tailscale network and switch between them in the browser. Each registered PC listens on <code>:18091</code> through its own connector.</p>
           </div>
         </article>
 
@@ -247,24 +202,24 @@
 
     <!-- CH.02 — ARCHITECTURE -->
     <section id="architecture" class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
 
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.02 ]</span>
-          <span class="kicker text-text-secondary">ARCHITECTURE</span>
+          <span class="tag">02</span>
+          <span class="kicker text-text-secondary">Architecture</span>
           <span class="line"></span>
-          <span class="tail">4 layers</span>
+          <span class="tail">Four steps</span>
         </div>
 
         <div class="grid gap-10 lg:grid-cols-12 mb-12">
           <div class="lg:col-span-5">
-            <div class="kicker mb-4">// architecture</div>
-            <h2 class="display-section text-text-primary">Built for<br/>my own daily work.</h2>
+            <div class="kicker mb-4">Request routing</div>
+            <h2 class="display-section text-text-primary">Where does a message from my phone go?</h2>
           </div>
           <div class="lg:col-span-7 lg:pt-2">
             <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl">
-              Browser requests pass through the connector and run on a registered PC. Repositories and tokens remain on that PC and are not sent to an external server.
+              The server forwards the request to the connector on the PC I selected. Claude Code runs there, so DeskRelay can leave the repository and credentials on that machine.
             </p>
           </div>
         </div>
@@ -276,57 +231,57 @@
           <div class="lg:col-span-7 grid gap-3">
             <div class="lane">
               <span class="lane-num">01</span>
-              <div class="kicker kicker-cyan mb-2">// site-frontend</div>
-              <div class="font-display font-bold text-lg text-text-primary">Browser SPA &middot; <code>:18193</code></div>
-              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Solid + Vite screens for chat, sessions, devices, and settings.</p>
+              <div class="kicker kicker-cyan mb-2">site-frontend</div>
+              <div class="font-display font-bold text-lg text-text-primary">Web app (SPA) &middot; <code>:18193</code></div>
+              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">I used Solid and Vite to build the chat view and the controls for sessions, devices, and settings.</p>
             </div>
             <div class="lane-arrow">↓</div>
             <div class="lane">
               <span class="lane-num">02</span>
-              <div class="kicker kicker-cyan mb-2">// site-backend</div>
+              <div class="kicker kicker-cyan mb-2">site-backend</div>
               <div class="font-display font-bold text-lg text-text-primary">Hono + Bun &middot; <code>:18192</code></div>
-              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Self-host backend that bridges the browser and the connector-daemon URLs the user has registered. State registry in <code>.self-server/state</code>.</p>
+              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">The server looks up the selected PC in <code>.self-server/state</code> and forwards the request to its registered connector URL.</p>
             </div>
             <div class="lane-arrow">↓</div>
             <div class="lane">
               <span class="lane-num">03</span>
-              <div class="kicker kicker-cyan mb-2">// connector daemon</div>
+              <div class="kicker kicker-cyan mb-2">Connector daemon</div>
               <div class="font-display font-bold text-lg text-text-primary">pc-connector-daemon &middot; <code>:18191</code> / <code>:18091</code></div>
-              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Private HTTP API that exposes local Claude Code behavior. Runs on both the server PC and every registered PC.</p>
+              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">A connector runs on the server PC and on each registered PC. It accepts requests over a private HTTP API and passes them to the local Claude Code process.</p>
             </div>
             <div class="lane-arrow">↓</div>
             <div class="lane">
               <span class="lane-num">04</span>
-              <div class="kicker kicker-cyan mb-2">// behavior-remote-claude</div>
+              <div class="kicker kicker-cyan mb-2">behavior-remote-claude</div>
               <div class="font-display font-bold text-lg text-text-primary">Claude Code CLI</div>
-              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Spawns the local <code>claude</code> CLI on the user's PC and streams stream-json output as kernel events.</p>
+              <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">This module runs the <code>claude</code> CLI on the selected PC and converts each line of stream-json output into a kernel event as it arrives.</p>
             </div>
           </div>
 
           <!-- Engineering decisions -->
           <div class="lg:col-span-5">
             <div class="card p-6 lg:p-7 h-full">
-              <div class="kicker kicker-amber mb-4">// engineering decisions</div>
-              <div class="space-y-5 font-mono text-[13px]">
+              <div class="kicker kicker-amber mb-4">Managing a self-hosted setup</div>
+              <div class="space-y-5 text-[13px]">
                 <div>
-                  <div class="text-accent-amber">[t] transport</div>
-                  <div class="text-text-secondary text-[12px] mt-1.5 leading-relaxed">Private network first. Designed to operate only inside a LAN or a Tailscale tailnet.</div>
+                  <div class="text-accent-amber">Network access</div>
+                  <div class="text-text-secondary text-[13px] mt-1.5 leading-relaxed">I designed DeskRelay to run inside a LAN or a private Tailscale network called a tailnet.</div>
                 </div>
                 <div class="border-t border-hairline pt-4">
-                  <div class="text-accent-amber">[s] session</div>
-                  <div class="text-text-secondary text-[12px] mt-1.5 leading-relaxed">Site-token login. Device registration data lives in <code>.self-server/state</code>.</div>
+                  <div class="text-accent-amber">Sign-in and devices</div>
+                  <div class="text-text-secondary text-[13px] mt-1.5 leading-relaxed">Users sign in with a site token. The server keeps device registrations in <code>.self-server/state</code>.</div>
                 </div>
                 <div class="border-t border-hairline pt-4">
-                  <div class="text-accent-amber">[r] registration</div>
-                  <div class="text-text-secondary text-[12px] mt-1.5 leading-relaxed">Paste the registration command from the main screen into the target PC's PowerShell — repo install, connector launch, address detection, validation, and device registration all run automatically.</div>
+                  <div class="text-accent-amber">Adding a PC</div>
+                  <div class="text-text-secondary text-[13px] mt-1.5 leading-relaxed">One PowerShell command installs the connector, starts it, detects the network address, checks connectivity, and registers the PC.</div>
                 </div>
                 <div class="border-t border-hairline pt-4">
-                  <div class="text-accent-amber">[l] logging</div>
-                  <div class="text-text-secondary text-[12px] mt-1.5 leading-relaxed">Local connector validation report. Never sent off the machine.</div>
+                  <div class="text-accent-amber">Diagnostics</div>
+                  <div class="text-text-secondary text-[13px] mt-1.5 leading-relaxed">The connector keeps its validation report on the PC that ran the check.</div>
                 </div>
                 <div class="border-t border-hairline pt-4">
-                  <div class="text-accent-amber">[u] update</div>
-                  <div class="text-text-secondary text-[12px] mt-1.5 leading-relaxed">Self-host release channel — users update directly. Separate from the Play Store channel.</div>
+                  <div class="text-accent-amber">Updates</div>
+                  <div class="text-text-secondary text-[13px] mt-1.5 leading-relaxed">People who host their own server update it directly through a release channel separate from Google Play.</div>
                 </div>
               </div>
             </div>
@@ -339,55 +294,55 @@
     <!-- CH.03 — DEVICE LIFECYCLE -->
     <section id="lifecycle" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.03 ]</span>
-        <span class="kicker text-text-secondary">DEVICE LIFECYCLE</span>
+        <span class="tag">03</span>
+        <span class="kicker text-text-secondary">Setup</span>
         <span class="line"></span>
-        <span class="tail">install → register → operate</span>
+        <span class="tail">From installation to first chat</span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12 mb-12">
         <div class="lg:col-span-5">
-          <div class="kicker mb-4">// device lifecycle</div>
-          <h2 class="display-section text-text-primary">Install &amp; registration<br/>are the product's spine.</h2>
+          <div class="kicker mb-4">Installation guide</div>
+          <h2 class="display-section text-text-primary">Connecting another PC</h2>
         </div>
         <div class="lg:col-span-7 lg:pt-2">
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl">
-            The README follows the order I use: install the server, open the URL, enter the token, register another PC, check the report, update, and troubleshoot. On a new PC, I can follow it from installation to a working connection in under 30 minutes.
+            I wrote the README so someone without a development background could go from a fresh install to a working connection in under 30 minutes. It covers the server URL and token, PC registration, how to read the connection report, updates, and troubleshooting.
           </p>
         </div>
       </div>
 
       <div class="grid gap-6 md:grid-cols-3">
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">STEP_01</span><span class="text-text-muted">INSTALL</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">01</span><span class="text-text-muted">Install</span></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
-            <div class="kicker">// start on the server PC</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary">One install script.</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Run the install script from Windows PowerShell or macOS Terminal. After install, the default browser auto-opens to <code>http://127.0.0.1:18193</code>.</p>
-            <div class="font-mono text-[11px] text-success-green border-l-2 border-success-green/40 pl-3 leading-relaxed">$ curl -L ... | sh<br/>&gt; opened http://127.0.0.1:18193</div>
+            <div class="kicker">Server PC</div>
+            <h3 class="font-display font-bold text-lg text-text-primary">Run the installer</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The script runs in Windows PowerShell or macOS Terminal. When it finishes, the default browser opens <code>http://127.0.0.1:18193</code>.</p>
+            <div class="text-[13px] text-success-green border-l-2 border-success-green/40 pl-3 leading-relaxed">$ curl -L ... | sh<br/>&gt; opened http://127.0.0.1:18193</div>
           </div>
         </article>
 
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">STEP_02</span><span class="text-text-muted">REGISTER</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">02</span><span class="text-text-muted">Register</span></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
-            <div class="kicker">// register another PC</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary">Install and connect with the registration command</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Paste the registration command from the main screen into the target Windows PC's PowerShell. Repo install/update, connector launch, Tailscale/LAN address detection, server reachability check, and device registration happen in one shot.</p>
-            <div class="font-mono text-[11px] text-accent-cyan border-l-2 border-accent-cyan/40 pl-3 leading-relaxed">&gt; registering PC...<br/>&gt; connector :18091 OK<br/>&gt; device added_</div>
+            <div class="kicker">Second Windows PC</div>
+            <h3 class="font-display font-bold text-lg text-text-primary">Connect from PowerShell</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I copy the registration command from the main screen and run it on the second PC. It installs or updates DeskRelay, starts the connector, finds the LAN or Tailscale address, and checks that the server is reachable before registering the PC.</p>
+            <div class="text-[13px] text-accent-cyan border-l-2 border-accent-cyan/40 pl-3 leading-relaxed">Registering PC<br/>Connector ready on :18091<br/>PC registered</div>
           </div>
         </article>
 
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span class="text-accent-cyan">STEP_03</span><span class="text-text-muted">OPERATE</span></div>
+        <article class="card group flex flex-col">
+
+          <div class="card-bar"><span class="text-accent-cyan">03</span><span class="text-text-muted">Verify</span></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
-            <div class="kicker">// device · session · perms · skills</div>
-            <h3 class="font-display font-bold text-lg tracking-tight text-text-primary">Daily operation.</h3>
-            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Pick a PC from the left dropdown, choose a working directory for a new chat, and inspect the current Claude environment in the Permissions and Skills tabs.</p>
-            <div class="font-mono text-[11px] text-text-muted border-l-2 border-hairline-strong pl-3 leading-relaxed">device &middot; session &middot; perms &middot; skills</div>
+            <div class="kicker">Browser</div>
+            <h3 class="font-display font-bold text-lg text-text-primary">Choose a working folder</h3>
+            <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I select the PC from the menu on the left and choose a folder for the new chat. The Permissions and Skills tabs show what Claude Code can use in that session.</p>
+            <div class="text-[13px] text-text-muted border-l-2 border-hairline-strong pl-3 leading-relaxed">Start a chat on the selected PC</div>
           </div>
         </article>
       </div>
@@ -396,26 +351,26 @@
     <!-- CH.04 — TRUST BOUNDARY -->
     <section id="boundary" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.04 ]</span>
-        <span class="kicker text-text-secondary">TRUST BOUNDARY</span>
+        <span class="tag">04</span>
+        <span class="kicker text-text-secondary">Network access</span>
         <span class="line"></span>
-        <span class="tail">private-network first</span>
+        <span class="tail">LAN and Tailscale</span>
       </div>
 
-      <div class="card ticks p-6 sm:p-10 lg:p-12">
-        <span class="tr"></span><span class="bl"></span>
+      <div class="card p-6 sm:p-10 lg:p-12">
+
         <div class="grid gap-10 lg:grid-cols-12 items-start">
           <div class="lg:col-span-5">
-            <div class="kicker kicker-cyan mb-4">// trust boundary</div>
-            <h2 class="display-section text-text-primary">Private network first.<br/>Local authority stays local.</h2>
+            <div class="kicker kicker-cyan mb-4">Private connections</div>
+            <h2 class="display-section text-text-primary">Why I keep the connector off the public internet</h2>
           </div>
           <div class="lg:col-span-7 space-y-5 text-text-secondary text-[14px] leading-[1.85]">
-            <p>The README states it plainly: do not expose connector ports directly to the public internet. If external access is needed, use a private network like Tailscale. Registering another PC also requires the same LAN or the same Tailscale tailnet.</p>
-            <p>Troubleshooting stays inside that boundary too. If a device doesn't appear in the list, check — in order — the server URL, same LAN/Tailscale, the target PC's <code>18091</code> port, firewall, registration report, then the connector validation report.</p>
-            <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 font-mono text-[11px] uppercase tracking-widest">
-              <div class="bg-bg-primary p-4"><div class="text-text-muted">expose to public</div><div class="text-danger-red mt-1">never</div></div>
-              <div class="bg-bg-primary p-4"><div class="text-text-muted">required network</div><div class="text-accent-cyan mt-1">LAN / Tailscale</div></div>
-              <div class="bg-bg-primary p-4"><div class="text-text-muted">token scope</div><div class="text-accent-amber mt-1">per-user</div></div>
+            <p>The connector can run Claude Code on my PC, so I keep its ports off the public internet. Each PC must be on the same LAN or Tailscale tailnet as the server. I use Tailscale to connect from outside the LAN.</p>
+            <p>If a PC doesn't appear in the list, I check the server URL and confirm that both machines are on the same network. Then I check port <code>18091</code> on the target PC, its firewall, the registration report, and finally the connector's validation report.</p>
+            <div class="grid sm:grid-cols-3 gap-px bg-hairline border border-hairline mt-6 text-[13px] uppercase">
+              <div class="bg-bg-primary p-4"><div class="text-text-muted">Connector ports</div><div class="text-danger-red mt-1">Private only</div></div>
+              <div class="bg-bg-primary p-4"><div class="text-text-muted">Network</div><div class="text-accent-cyan mt-1">LAN / Tailscale</div></div>
+              <div class="bg-bg-primary p-4"><div class="text-text-muted">Site token</div><div class="text-accent-amber mt-1">Per user</div></div>
             </div>
           </div>
         </div>
@@ -425,92 +380,92 @@
     <!-- SCREENSHOT GALLERY -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ SHOTS ]</span>
-        <span class="kicker text-accent-cyan">PRODUCT SCREENSHOTS</span>
+        <span class="tag">Screenshots</span>
+        <span class="kicker text-accent-cyan">DeskRelay on mobile and desktop</span>
         <span class="line"></span>
-        <span class="tail">scroll →</span>
+        <span class="tail">More views →</span>
       </div>
 
       <div class="h-scroll">
         <figure class="w-64 sm:w-72">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>M_01</span><span class="text-text-muted">CHAT</span></div>
-            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="Mobile chat"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Chat</span></div>
+            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-chat.png" alt="Claude's reply with reference links above the message field"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mobile · chat</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Following up on a reply from Claude</figcaption>
         </figure>
         <figure class="w-64 sm:w-72">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>M_02</span><span class="text-text-muted">SESSIONS</span></div>
-            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-sessions.png" alt="Mobile sessions list"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Sessions</span></div>
+            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-sessions.png" alt="Recent conversations grouped by folder on the selected PC"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mobile · sessions</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Finding an earlier session by project folder</figcaption>
         </figure>
         <figure class="w-64 sm:w-72">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>M_03</span><span class="text-text-muted">PERMISSIONS</span></div>
-            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-permissions.png" alt="Mobile permissions tab"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Permissions</span></div>
+            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-permissions.png" alt="Claude Code permissions grouped by user and project"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mobile · permissions</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Checking which tools Claude can use</figcaption>
         </figure>
         <figure class="w-64 sm:w-72">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>M_04</span><span class="text-text-muted">INSTRUCTIONS</span></div>
-            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-instructions.png" alt="Mobile instructions tab"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Instructions</span></div>
+            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-instructions.png" alt="Project and local instructions for the current working directory"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mobile · instructions</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Reviewing the instructions for this session</figcaption>
         </figure>
         <figure class="w-64 sm:w-72">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>M_05</span><span class="text-text-muted">SKILLS</span></div>
-            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-skills.png" alt="Mobile skills tab"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Mobile</span><span class="text-text-muted">Skills</span></div>
+            <div class="media-frame frame-contain aspect-[3/5]"><img src="../../../assets/images/deskrelay-github-usage-mobile-skills.png" alt="List of available Claude skills on the selected machine"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">mobile · skills</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Checking which skills are installed</figcaption>
         </figure>
         <figure class="w-72 sm:w-80">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>D_01</span><span class="text-text-muted">CHAT UI</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-chat-ui.png" alt="Desktop chat UI"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Desktop</span><span class="text-text-muted">Chat</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-chat-ui.png" alt="Recent sessions beside a conversation with two inline image previews"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">desktop · chat</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Viewing image files Claude has read</figcaption>
         </figure>
         <figure class="w-72 sm:w-80">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>D_02</span><span class="text-text-muted">NEW CHAT DIR</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-new-chat-directory.png" alt="New chat directory selector"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Desktop</span><span class="text-text-muted">Working folder</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-new-chat-directory.png" alt="A path field and subfolders in the new chat dialog"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">desktop · new chat dir</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Choosing where a new session will run</figcaption>
         </figure>
         <figure class="w-72 sm:w-80">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>D_03</span><span class="text-text-muted">DEVICE SWITCH</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-device-switcher.png" alt="Device switcher"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Desktop</span><span class="text-text-muted">Devices</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-device-switcher.png" alt="A menu listing two registered Windows PCs"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">desktop · device switch</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Switching to another PC</figcaption>
         </figure>
         <figure class="w-72 sm:w-80">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>D_04</span><span class="text-text-muted">SETTINGS</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-settings-ui.png" alt="Settings screen"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Desktop</span><span class="text-text-muted">Settings</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-settings-ui.png" alt="General settings with four language options and a force reload button"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">desktop · settings</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Setting the display language for this browser</figcaption>
         </figure>
         <figure class="w-72 sm:w-80">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>D_05</span><span class="text-text-muted">CONNECTION</span></div>
-            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-connection-status.png" alt="Connection status diagnostics"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Desktop</span><span class="text-text-muted">Diagnostics</span></div>
+            <div class="media-frame frame-contain aspect-[4/3]"><img src="../../../assets/images/deskrelay-connection-status.png" alt="Connector status, a WebSocket reconnection attempt, and the last error"/></div>
           </div>
-          <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">desktop · connection status</figcaption>
+          <figcaption class="mt-2 text-[13px] text-text-muted">Finding where a connection failed</figcaption>
         </figure>
       </div>
     </section>
@@ -518,23 +473,23 @@
     <!-- ENGINEERING NOTES -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ NOTES ]</span>
-        <span class="kicker text-text-secondary">ENGINEERING DEPTH</span>
+        <span class="tag">Development notes</span>
+        <span class="kicker text-text-secondary">Changes from daily use</span>
         <span class="line"></span>
-        <span class="tail">daily-use changes</span>
+        <span class="tail">Android and server</span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7 space-y-5 text-text-secondary text-[15px] leading-[1.9]">
-          <div class="kicker mb-2">// notes</div>
-          <h2 class="display-section text-text-primary">What daily use<br/>made me add.</h2>
-          <p>It started as a small remote controller. Daily use led me to add authentication, logging, recovery, and update handling.</p>
-          <p>I built the Android app as a Capacitor wrapper and set up its permissions, signing, and release channels. A non-developer can follow the README from server install to the first connected PC in under 30 minutes.</p>
-          <p>I use DeskRelay in my own work and maintain it as an everyday tool for checking and controlling sessions across my PCs.</p>
+          <div class="kicker mb-2">Maintenance</div>
+          <h2 class="display-section text-text-primary">Why I added connection diagnostics</h2>
+          <p>The first version let me send a request and read the result. In daily use, I also needed to know whether the connector had stopped or the network connection was still recovering.</p>
+          <p>I put the connector status, connection retries, and the last error in the same diagnostics panel. I also added authentication, logging, updates, and recovery tools.</p>
+          <p>I wrapped the web app in Capacitor for Android and configured permissions, signing, and release channels. I use Claude Code for day-to-day work. The Codex adapter is still a prototype.</p>
         </div>
         <div class="lg:col-span-5 lg:pt-12">
           <blockquote class="pullquote">
-            <span class="colon">&ldquo;</span>I use it every day<br/>across my PCs.
+            <span class="colon">&ldquo;</span>I use DeskRelay every day<br/>to check on work across my PCs.
           </blockquote>
         </div>
       </div>
@@ -543,24 +498,24 @@
     <!-- ROADMAP / STATUS -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ STATUS ]</span>
-        <span class="kicker text-text-secondary">ROADMAP</span>
+        <span class="tag">Development status</span>
+        <span class="kicker text-text-secondary">What's available and what's planned</span>
         <span class="line"></span>
         <span class="tail">v0.0.0</span>
       </div>
 
-      <div class="card ticks p-6 sm:p-8 lg:p-10">
-        <span class="tr"></span><span class="bl"></span>
+      <div class="card p-6 sm:p-8 lg:p-10">
+
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="check"><span class="mark">[x]</span><span class="label">site-frontend</span><span class="desc">— Solid + Vite SPA · shipping</span></div>
-          <div class="check"><span class="mark">[x]</span><span class="label">site-backend</span><span class="desc">— Hono + Bun · shipping</span></div>
-          <div class="check"><span class="mark">[x]</span><span class="label">connector daemon</span><span class="desc">— private API · shipping</span></div>
-          <div class="check"><span class="mark">[x]</span><span class="label">android capacitor app</span><span class="desc">— shipping</span></div>
-          <div class="check"><span class="mark">[x]</span><span class="label">device registration</span><span class="desc">— one-command flow · shipping</span></div>
-          <div class="check"><span class="mark">[x]</span><span class="label">self-host guide</span><span class="desc">— README + docs/MANUAL · shipping</span></div>
-          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">codex adapter</span><span class="desc">— prototype · integrating soon</span></div>
-          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">team sessions</span><span class="desc">— planned</span></div>
-          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">desktop overlay</span><span class="desc">— planned</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">Web app</span><span class="desc">Solid and Vite SPA</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">Server</span><span class="desc">Hono and Bun</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">PC connector</span><span class="desc">Private HTTP API</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">Android app</span><span class="desc">Built with Capacitor</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">PC registration</span><span class="desc">One command</span></div>
+          <div class="check"><span class="mark">[x]</span><span class="label">Setup guide</span><span class="desc">README and docs/MANUAL</span></div>
+          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">Codex adapter</span><span class="desc">Prototype, integration planned</span></div>
+          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">Team sessions</span><span class="desc">Planned</span></div>
+          <div class="check"><span class="mark mark-pending">[&middot;]</span><span class="label label-pending">Desktop overlay</span><span class="desc">Planned</span></div>
         </div>
       </div>
     </section>
@@ -569,8 +524,8 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary">Install DeskRelay<br/>and connect one PC.</h2>
+          <div class="kicker kicker-cyan mb-4">Setup guide</div>
+          <h2 class="display-section text-text-primary">Connecting the first PC</h2>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="https://github.com/darkhtk/deskrelay" target="_blank" rel="noopener" class="btn-cyan">GitHub README <span aria-hidden="true">↗</span></a>
@@ -582,43 +537,43 @@
 
     <!-- RELATED -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-      <div class="kicker mb-6">// related</div>
+      <div class="kicker mb-6">Related projects</div>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <a href="../ops-cure/" class="card ticks group flex items-center justify-between p-5">
-          <span class="tr"></span><span class="bl"></span>
+        <a href="../ops-cure/" class="card group flex items-center justify-between p-5">
+
           <div>
-            <div class="font-mono text-[11px] text-accent-amber uppercase tracking-widest">// ai-systems</div>
+            <div class="text-[13px] text-accent-amber uppercase">Automation</div>
             <div class="mt-2 font-display font-bold text-text-primary">Ops-Cure</div>
-            <div class="text-[12px] text-text-secondary mt-1">Operations-grade LLM kernel</div>
+            <div class="text-[13px] text-text-secondary mt-1">Task history and approvals for AI agents</div>
           </div>
-          <span class="font-mono text-accent-cyan">↗</span>
+          <span class="text-accent-cyan material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </a>
-        <a href="../genworld-ollama/" class="card ticks group flex items-center justify-between p-5">
-          <span class="tr"></span><span class="bl"></span>
+        <a href="../genworld-ollama/" class="card group flex items-center justify-between p-5">
+
           <div>
-            <div class="font-mono text-[11px] text-accent-amber uppercase tracking-widest">// ai-systems</div>
+            <div class="text-[13px] text-accent-amber uppercase">Game development</div>
             <div class="mt-2 font-display font-bold text-text-primary">GenWorld + Ollama</div>
-            <div class="text-[12px] text-text-secondary mt-1">Local LLM NPC pipeline</div>
+            <div class="text-[13px] text-text-secondary mt-1">How mood shapes NPC dialogue</div>
           </div>
-          <span class="font-mono text-accent-cyan">↗</span>
+          <span class="text-accent-cyan material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </a>
-        <a href="../oracluna-tarot/" class="card ticks group flex items-center justify-between p-5">
-          <span class="tr"></span><span class="bl"></span>
+        <a href="../oracluna-tarot/" class="card group flex items-center justify-between p-5">
+
           <div>
-            <div class="font-mono text-[11px] text-accent-amber uppercase tracking-widest">// ai-systems</div>
-            <div class="mt-2 font-display font-bold text-text-primary">Oracluna Tarot</div>
-            <div class="text-[12px] text-text-secondary mt-1">Mobile RAG tarot product</div>
+            <div class="text-[13px] text-accent-amber uppercase">Mobile apps</div>
+            <div class="mt-2 font-display font-bold text-text-primary">Oracluna</div>
+            <div class="text-[13px] text-text-secondary mt-1">Tarot readings, a private journal, and a community feed</div>
           </div>
-          <span class="font-mono text-accent-cyan">↗</span>
+          <span class="text-accent-cyan material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </a>
-        <a href="../../projects/" class="card ticks group flex items-center justify-between p-5">
-          <span class="tr"></span><span class="bl"></span>
+        <a href="../../projects/" class="card group flex items-center justify-between p-5">
+
           <div>
-            <div class="font-mono text-[11px] text-text-muted uppercase tracking-widest">// industrial</div>
-            <div class="mt-2 font-display font-bold text-text-primary">10 years industrial Unity</div>
-            <div class="text-[12px] text-text-secondary mt-1">XR · BIM · robotics</div>
+            <div class="text-[13px] text-text-muted uppercase">Industrial projects</div>
+            <div class="mt-2 font-display font-bold text-text-primary">10 years of Unity development</div>
+            <div class="text-[13px] text-text-secondary mt-1">XR simulators, BIM, and robotics</div>
           </div>
-          <span class="font-mono text-accent-cyan">↗</span>
+          <span class="text-accent-cyan material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
     </section>
@@ -626,22 +581,14 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3">
-        <span class="text-accent-cyan">daeki.hong<span class="caret"></span></span>
-        <span class="text-text-muted">· 2026</span>
-      </div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../" class="hover:text-accent-cyan">ai</a>
-        <a href="./" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../ai-systems/deskrelay/" class="hover:text-accent-cyan">ko</a>
-      </div>
-      <div class="text-text-muted">
-        sys.version: deskrelay v0.0.0 &middot; © 2026
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
     </div>
   </footer>

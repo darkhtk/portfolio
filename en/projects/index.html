@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Projects | Daeki Hong</title>
-<meta name="description" content="Industrial projects by Daeki Hong: VR robot control, BIM runtime tools, manufacturing ERP, safety simulators, and Unity EditorWindow tools."/>
+<meta name="description" content="Unity engineering tools, industrial XR, Godeok Gangil 3 for web and Android, Oracluna and manufacturing ERP by Daeki Hong."/>
 <meta property="og:title" content="Projects | Daeki Hong"/>
-<meta property="og:description" content="DeskRelay, GenWorld, robotics control, BIM runtime, manufacturing ERP, and Unity tools."/>
+<meta property="og:description" content="Unity engineering tools, industrial XR, Godeok Gangil 3 for web and Android, Oracluna and manufacturing ERP by Daeki Hong."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/profile.jpg"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Projects | Daeki Hong"/>
-<meta name="twitter:description" content="DeskRelay, GenWorld, robotics control, BIM runtime, manufacturing ERP, and Unity tools."/>
+<meta name="twitter:description" content="Unity engineering tools, industrial XR, Godeok Gangil 3 for web and Android, Oracluna and manufacturing ERP by Daeki Hong."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/profile.jpg"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/"/>
@@ -23,337 +23,176 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../assets/css/portfolio-dark.css"/>
+<script src="../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../assets/css/portfolio.css"/>
+<link rel="stylesheet" href="../../assets/css/collection.css"/>
 </head>
-<body class="overflow-x-hidden font-body antialiased">
+<body class="font-body antialiased">
 <div class="relative">
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../" class="nav-link">home</a>
-        <a href="./" class="nav-link is-active">industrial</a>
-        <a href="../engineering/" class="nav-link">engineering</a>
-        <a href="../ai-systems/" class="nav-link">ai</a>
-        <a href="../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../" class="nav-link">Home</a>
+        <a href="../projects/" class="nav-link" aria-current="page">Projects</a>
+        <a href="../engineering/" class="nav-link">Engineering</a>
+        <a href="../ai-systems/" class="nav-link">AI</a>
+        <a href="../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../projects/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <a href="./" class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</a>
-        </div>
-        <a href="mailto:darkhtk@gmail.com" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">
-          [ Connect <span aria-hidden="true">&nearr;</span> ]
-        </a>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan">
-          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../projects/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div>
-          <div class="kicker">// menu</div>
-          <div class="mt-3 font-mono text-xl text-accent-cyan">daeki.hong<span class="caret"></span></div>
-        </div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">&rarr;</span></a>
-        <a href="./" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span aria-hidden="true">&rarr;</span></a>
-        <a href="../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">&rarr;</span></a>
-        <a href="../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">&rarr;</span></a>
-        <a href="../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../projects/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <a href="./" class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</a>
-      </div>
-      <div class="mt-auto pt-6 border-t border-hairline">
-        <div class="kicker">// connect</div>
-        <a href="mailto:darkhtk@gmail.com" class="mt-3 block btn-cyan w-full justify-center">darkhtk@gmail.com</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../">Home</a>
+        <a href="../projects/" aria-current="page">Projects</a>
+        <a href="../engineering/">Engineering</a>
+        <a href="../ai-systems/">AI</a>
+        <a href="../about/">Profile</a>
+        <a href="../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
-  <main class="relative pt-16">
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
-      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-        <div class="min-w-0 lg:col-span-7 flex flex-col gap-7">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// selected work</div>
-          <h1 class="display-hero max-w-3xl text-text-primary">Projects</h1>
-          <p class="max-w-2xl border-l-2 border-accent-cyan/40 pl-5 text-[15px] leading-[1.85] text-text-secondary sm:text-base">
-            These are Unity systems delivered to exhibitions, factories, and construction sites, plus a live resident 3D community, manufacturing ERP, and EditorWindow tooling.
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-cyan">Industrial XR</span>
-            <span class="chip">Robotics · IK</span>
-            <span class="chip">BIM Runtime</span>
-            <span class="chip">Manufacturing ERP</span>
-            <span class="chip">Editor Tooling</span>
-            <span class="chip">Three.js · WebGL</span>
-            <span class="chip">AI Systems</span>
-          </div>
+  <main class="collection pt-16">
+    <div class="collection-intro">
+      <div class="wrap">
+        <h1>Projects</h1>
+        <p>I’ve reviewed road models with engineers, built editing tools for exhibit teams and connected my software to training equipment in factories and on construction sites.</p>
+        <nav aria-label="Shortcuts">
+          <a href="#core-proof">Unity and industrial XR</a><a href="#services">Web and business systems</a><a href="#systems">AI projects</a>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap">
+      <section id="core-proof">
+        <h2>Unity and industrial XR</h2>
+        <div class="projects-list">
+          <a class="project-row" id="watchbim" href="./watchbim/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/watchbim_generated_crosssection.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · C# · BIM</small>
+              <h3>WatchBIM <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>Road designers can cut a cross-section anywhere on a 3D model and measure it immediately in 2D.</p>
+            </div>
+          </a>
+          <a class="project-row" id="vr-robot" href="./vr-robot/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/vr_robot_expo1.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · Quest 3 · Doosan A0912</small>
+              <h3>VR Robot Teleoperation <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>I mapped a Quest 3 controller to a Doosan robot arm so it could follow hand movements within a defined workspace.</p>
+            </div>
+          </a>
+          <a class="project-row" id="neostalgia" href="./neostalgia/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/neostalgia_skybox.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · XR</small>
+              <h3>Neostalgia <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>Visitors described a memory and saw it become an XR scene. I built a dashboard so staff could follow each session as the scene took shape.</p>
+            </div>
+          </a>
+          <a class="project-row" id="vr-simulators" href="./vr-simulators/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/vr_construction_scaffold.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · VR</small>
+              <h3>VR Safety Training <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>I built VR drills for construction sites, factories and ships, including a moving platform that simulates losing your balance on scaffolding.</p>
+            </div>
+          </a>
+          <a class="project-row" id="dxcenter" href="./dxcenter/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/customeditor.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · EditorWindow</small>
+              <h3>DXCenter <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>I built nine Unity editor tools so exhibit teams could change content, connect data and spot errors without waiting for a developer.</p>
+            </div>
+          </a>
         </div>
-
-        <aside class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="term-bar">
-              <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-              <span class="term-title">recommended cases</span>
+      </section>
+      <section id="services">
+        <h2>Web and business systems</h2>
+        <div class="projects-list">
+          <a class="project-row" id="godeok-gangil-3d" href="./godeok-gangil-3d/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/godeok/aerial.png" alt=""/></div>
+            <div class="project-description">
+              <small>Three.js · Web · Android</small>
+              <h3>Godeok Gangil 3 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>Before moving in, residents can compare sunlight in different apartments, arrange furniture and share a layout with neighbors.</p>
             </div>
-            <div class="grid gap-3 p-4 sm:p-5">
-              <a href="./godeok-gangil-3d/" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// 01</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">Godeok Gangil 3D Community</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary">1,305-home 3D · furniture planner · metaverse · operating data.</div>
-              </a>
-              <a href="./vr-robot/" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// 02</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">VR Robot Teleoperation</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary">Industrial XR · robotics · in-house IK.</div>
-              </a>
-              <a href="./sems-erp/" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// 03</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">SEMS ERP</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary">Motor manufacturing MRP: component demand, production, purchasing, and shipment.</div>
-              </a>
-              <a href="../engineering/" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// 04</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">Engineering — problems solved directly</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary">IK · BIM section · tooling · hardware sync.</div>
-              </a>
-              <a href="../ai-systems/deskrelay/" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// 05</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">DeskRelay</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary">Self-host tool for remote Claude Code control.</div>
-              </a>
+          </a>
+          <a class="project-row" id="sems-erp" href="./sems-erp/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/sems-v4/erp-v4-01-planning-overview.png" alt=""/></div>
+            <div class="project-description">
+              <small>Manufacturing MRP · Full-stack</small>
+              <h3>SEMS ERP <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>A sample order for two motors shows how the shop identifies missing parts, buys materials and tracks each job through assembly and shipment.</p>
             </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="core-proof" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-10">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ CORE PROOF ]</span>
-        <span class="line"></span>
-        <span class="tail">delivery first / ai on top</span>
-      </div>
-      <div class="max-w-3xl">
-        <h2 class="display-section text-text-primary">Projects I built and operated</h2>
-        <p class="mt-4 text-[15px] leading-8 text-text-secondary">I handled 3D models and user tools as well as hardware connections, site installation, deployment, and operator handoff.</p>
-      </div>
-
-      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>godeok-gangil-3d</span><span class="text-text-muted">live community</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline"><img src="../../assets/images/godeok-live-complex-focused.jpg" alt="Full 3D view of the Godeok Gangil complex"/></div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2"><span class="chip chip-cyan">Three.js</span><span class="chip">3D Pipeline</span><span class="chip">Self-host</span></div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">Godeok Gangil 3D Community</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">I connected 25 unit models and a 1,305-home complex to 105 furniture/appliance assets. The layout editor runs airflow and temperature calculations; the service also compares sunlight and entrance-traffic assumptions.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Three.js / WebAssembly / Node.js / NAS</div>
-            <a href="./godeok-gangil-3d/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>vr-robot</span><span class="text-text-muted">industrial xr</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/vr_robot_expo1.png" alt="VR robot teleoperation"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">XR</span>
-              <span class="chip">Robotics</span>
-              <span class="chip">IK</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">VR Robot Teleoperation</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">Quest 3 to Doosan A0912 control pipeline with safety logic, calibration, and in-house IK extension.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Industrial XR / Robotics</div>
-            <a href="./vr-robot/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>dxcenter</span><span class="text-text-muted">tooling</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/customeditor.png" alt="DXCenter editor"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">Editor</span>
-              <span class="chip">Pipeline</span>
-              <span class="chip">Operations</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">DXCenter</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">Nine EditorWindow tools for non-developer authoring, data mapping, and digital twin operations.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Simulation Tooling / Digital Twin</div>
-            <a href="./dxcenter/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>sems-erp</span><span class="text-text-muted">manufacturing erp</span></div>
-          <div class="media-frame frame-contain aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/sems-v4/erp-v4-01-planning-overview.png" alt="SEMS ERP order-based production planning"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">MRP</span>
-              <span class="chip">Node.js</span>
-              <span class="chip">PostgreSQL</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">SEMS ERP</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">Motor manufacturing MRP, from order and BOM to shortages, production, purchasing, and shipment. Feature screens follow a fictional order.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Manufacturing MRP / Full-stack</div>
-            <a href="./sems-erp/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>neostalgia</span><span class="text-text-muted">interactive xr</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/neostalgia_skybox.png" alt="Neostalgia XR"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">XR</span>
-              <span class="chip">Generative AI</span>
-              <span class="chip">Exhibition</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">Neostalgia</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">An XR exhibition system that interviews visitors, generates content, and runs with a real operations dashboard.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Interactive XR / Applied AI</div>
-            <a href="./neostalgia/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>vr-simulators</span><span class="text-text-muted">safety xr</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/vr_construction_scaffold.png" alt="Legacy VR simulators"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">VR 4D</span>
-              <span class="chip">Training</span>
-              <span class="chip">Delivery</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">VR Simulator Collection</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">A set of training simulators covering naval, construction, and factory safety contexts.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Safety XR / Training Simulators</div>
-            <a href="./vr-simulators/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card ticks group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>watchbim</span><span class="text-text-muted">bim runtime</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/watchbim_generated_crosssection.png" alt="WatchBIM cross section"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">BIM</span>
-              <span class="chip">Cross-section</span>
-              <span class="chip">Viewer</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">WatchBIM</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">A Unity BIM runtime with custom geometry tooling, interaction logic, and cross-section analysis.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Simulation Tooling / BIM Systems</div>
-            <a href="./watchbim/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card card-amber ticks ticks-amber group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>deskrelay</span><span class="text-accent-amber">ai · sub</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/deskrelay-github-chat-session.png" alt="DeskRelay GitHub manual chat session screenshot" style="object-position:left top;"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-amber">Self-host</span>
-              <span class="chip">LAN · Tailscale</span>
-              <span class="chip">Connector</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">DeskRelay</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">A GitHub-backed self-host browser control tool for Claude Code running on your own server PC and registered PCs.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Self-host Tool / Remote Claude Code</div>
-            <a href="../ai-systems/deskrelay/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-amber hover:text-accent-cyan">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-
-        <article class="card card-amber ticks ticks-amber group flex flex-col">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>genworld</span><span class="text-accent-amber">ai · sub</span></div>
-          <div class="media-frame aspect-[4/3] border-b border-hairline">
-            <img src="../../assets/images/genworld-world.png" alt="GenWorld + Ollama world"/>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-amber">R&amp;D</span>
-              <span class="chip">Local LLM</span>
-              <span class="chip">NPC Systems</span>
-            </div>
-            <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-text-primary">GenWorld + Ollama</h3>
-            <p class="mt-3 text-sm leading-7 text-text-secondary">Local Ollama NPC dialogue with a rule-based fallback graph.</p>
-            <div class="mt-4 font-mono text-[11px] uppercase tracking-widest text-text-muted">Applied AI / Local LLM R&amp;D</div>
-            <a href="../ai-systems/genworld-ollama/" class="mt-auto pt-6 inline-flex font-mono text-[11px] uppercase tracking-widest text-accent-amber hover:text-accent-cyan">Read case study <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:py-20">
-        <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// background</div>
-          <h2 class="display-section text-text-primary">Field context behind the portfolio</h2>
-          <p class="mt-4 text-[15px] leading-8 text-text-secondary">I visited factories and construction sites, assembled hardware, and installed the systems. I fixed problems during public demos and stayed through operator handoff.</p>
+          </a>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="../about/" class="btn-ghost">Read profile <span aria-hidden="true">&nearr;</span></a>
+      </section>
+      <section id="systems">
+        <h2>AI projects</h2>
+        <div class="projects-list">
+          <a class="project-row" id="oracluna-tarot" href="../ai-systems/oracluna-tarot/">
+            <div class="project-art phones"><img loading="lazy" src="../../assets/images/oracluna/en-home.png" alt=""/><img loading="lazy" src="../../assets/images/oracluna/en-two.png" alt=""/><img loading="lazy" src="../../assets/images/oracluna/en-reveal.png" alt=""/></div>
+            <div class="project-description">
+              <small>Web · RAG</small>
+              <h3>Oracluna <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>Readers can preview a post before sharing it. The original question and private notes stay in the library.</p>
+            </div>
+          </a>
+          <a class="project-row" id="deskrelay" href="../ai-systems/deskrelay/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/deskrelay-github-settings-updates.png" alt=""/></div>
+            <div class="project-description">
+              <small>Claude Code · Self-hosted</small>
+              <h3>DeskRelay <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>I can switch between Claude Code sessions on different PCs from my phone. The code and credentials stay on each machine.</p>
+            </div>
+          </a>
+          <a class="project-row" id="ops-cure" href="../ai-systems/ops-cure/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/ops-cure-discord-thread.jpg" alt=""/></div>
+            <div class="project-description">
+              <small>Discord · Codex</small>
+              <h3>Ops-Cure <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>I gave each Discord task a history so I can check who approved it and how far it got without scrolling through the whole thread.</p>
+            </div>
+          </a>
+          <a class="project-row" id="genworld-ollama" href="../ai-systems/genworld-ollama/">
+            <div class="project-art"><img loading="lazy" src="../../assets/images/genworld-world.png" alt=""/></div>
+            <div class="project-description">
+              <small>Unity · Ollama</small>
+              <h3>GenWorld + Ollama <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+              <p>When the local language model doesn’t respond, characters switch to scripted dialogue so the conversation can continue.</p>
+            </div>
+          </a>
         </div>
+      </section>
+    </div>
+    <div class="collection-next">
+      <div class="wrap">
+        <h2>Installing the equipment on site</h2>
+        <p>In factories and on construction sites, I assembled the equipment, ran demonstrations and showed operators how to run the system on their own.</p>
+        <nav><a href="../about/">Profile</a><a href="../engineering/">Engineering notes</a></nav>
       </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 font-mono text-[11px] uppercase tracking-widest text-text-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span>project archive</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../" class="hover:text-accent-cyan">home</a>
-        <a href="./" class="hover:text-accent-cyan">industrial</a>
-        <a href="../engineering/" class="hover:text-accent-cyan">engineering</a>
-        <a href="../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../print/resume-en/">Resume</a>
+        <a href="../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div>sys.version: projects.dark.1</div>
     </div>
   </footer>
 </div>

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Engineering · 직접 풀어낸 문제들 | 홍대기</title>
-<meta name="description" content="홍대기가 Unity 프로젝트에서 직접 만든 자코비안 IK 솔버, BIM 런타임 단면, EditorWindow 도구와 하드웨어 동기화."/>
-<meta property="og:title" content="Engineering · 직접 풀어낸 문제들"/>
-<meta property="og:description" content="직접 구현한 자코비안 IK, BIM 런타임 단면, EditorWindow 툴링, 하드웨어 동기 작업."/>
+<title>기술 노트 · 직접 풀어낸 문제들 | 홍대기</title>
+<meta name="description" content="도로 단면에서 치수를 재는 법, 로봇 팔이 갑자기 꺾이지 않게 한 방법 등 Unity 프로젝트에서 직접 풀어낸 다섯 가지 문제입니다."/>
+<meta property="og:title" content="기술 노트 · 직접 풀어낸 문제들"/>
+<meta property="og:description" content="도로 단면에서 치수를 재는 법, 로봇 팔이 갑자기 꺾이지 않게 한 방법 등 Unity 프로젝트에서 직접 풀어낸 다섯 가지 문제입니다."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/ik_tcp_tracking.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/engineering/"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Engineering · 직접 풀어낸 문제들"/>
-<meta name="twitter:description" content="사내 자코비안 IK, BIM 런타임 단면, EditorWindow 툴링, 하드웨어 동기 — OVERVIEW / DEEP 모드 전환."/>
+<meta name="twitter:title" content="기술 노트 · 직접 풀어낸 문제들"/>
+<meta name="twitter:description" content="도로 단면에서 치수를 재는 법, 로봇 팔이 갑자기 꺾이지 않게 한 방법 등 Unity 프로젝트에서 직접 풀어낸 다섯 가지 문제입니다."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/ik_tcp_tracking.png"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/engineering/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/engineering/"/>
@@ -23,20 +23,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../assets/css/portfolio-dark.css"/>
+<script src="../assets/js/theme.js"></script>
 <!-- mode init (pre-paint, flash 방지). JS 없으면 속성 미설정 → DEEP 포함 전체 표시. -->
 <script>
   (function () {
@@ -44,325 +33,107 @@
     catch (e) { document.documentElement.setAttribute("data-eng-mode", "overview"); }
   })();
 </script>
-<style>
-  /* === mode visibility — OVERVIEW 일 때만 DEEP 숨김 (속성 없으면 = no-JS = 전체 표시) === */
-  html[data-eng-mode="overview"] [data-deep] { display: none; }
-  /* === segmented mode toggle === */
-  .seg { display: inline-flex; border: 1px solid rgba(230,237,243,0.16); background: rgba(17,22,29,0.6); }
-  .seg button { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 16px; color: #8A94A6; background: transparent; border: 0; cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
-  .seg button[aria-pressed="true"] { color: #0B0F14; background: #6FE3FF; font-weight: 700; }
-  .seg button:not([aria-pressed="true"]):hover { color: #6FE3FF; }
-  /* === sticky mode bar (nav 64px 아래) === */
-  .mode-bar { position: sticky; top: 64px; z-index: 40; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(11,15,20,0.82); border-bottom: 1px solid rgba(230,237,243,0.08); }
-  /* === code / formula blocks === */
-  .code-block { font-family: "JetBrains Mono", monospace; font-size: 12.5px; line-height: 1.75; color: #C7D2D6; background: #0B0F14; border: 1px solid rgba(230,237,243,0.10); padding: 16px 18px; overflow-x: auto; white-space: pre; }
-  .code-block .c { color: #5B6573; }
-  .code-block .k { color: #6FE3FF; }
-  .code-block .s { color: #F5C26B; }
-  .formula { font-family: "JetBrains Mono", monospace; color: #E6EDF3; background: rgba(111,227,255,0.06); border: 1px solid rgba(111,227,255,0.18); padding: 14px 18px; font-size: 14px; line-height: 1.6; overflow-x: auto; }
-  .deep-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #6FE3FF; }
-  .deep-block + .deep-block { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(230,237,243,0.08); }
-  /* DEEP 전개 시 부드러운 진입 (모션 선호 사용자만) */
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-eng-mode="deep"] [data-deep] { animation: deepin 240ms ease both; }
-  }
-  @keyframes deepin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  /* DEEP 모드에서만 보이는 안내 텍스트 토글 */
-  html[data-eng-mode="deep"] .when-overview { display: none; }
-  html[data-eng-mode="overview"] .when-deep { display: none; }
-</style>
+<link rel="stylesheet" href="../assets/css/portfolio.css"/>
+<link rel="stylesheet" href="../assets/css/engineering.css"/>
 </head>
-<body class="overflow-x-hidden font-body antialiased">
+<body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../" class="nav-link">home</a>
-        <a href="../projects/" class="nav-link">industrial</a>
-        <a href="./" class="nav-link is-active">engineering</a>
-        <a href="../ai-systems/" class="nav-link">ai</a>
-        <a href="../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><i class="brand-mark" aria-hidden="true"></i>홍대기<span class="signature">Daeki Hong</span></a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="../" class="nav-link">홈</a>
+        <a href="../projects/" class="nav-link">프로젝트</a>
+        <a href="../engineering/" class="nav-link" aria-current="page">기술 노트</a>
+        <a href="../ai-systems/" class="nav-link">AI</a>
+        <a href="../about/" class="nav-link">프로필</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="./" class="px-2 py-1 text-bg-primary bg-accent-cyan">KO</a>
-          <a href="../en/engineering/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">EN</a>
-        </div>
-        <a href="mailto:darkhtk@gmail.com" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">
-          [ Connect <span aria-hidden="true">&nearr;</span> ]
-        </a>
-        <button data-mobile-menu-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan">
-          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="언어"><span aria-current="true">KO</span><a href="../en/engineering/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="메인 메뉴">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div>
-          <div class="kicker">// menu</div>
-          <div class="mt-3 font-mono text-xl text-accent-cyan">daeki.hong<span class="caret"></span></div>
-        </div>
-        <button data-mobile-menu-close aria-label="메뉴 닫기" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">&rarr;</span></a>
-        <a href="../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">&rarr;</span></a>
-        <a href="./" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">engineering <span aria-hidden="true">&rarr;</span></a>
-        <a href="../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">&rarr;</span></a>
-        <a href="../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="./" class="px-3 py-2 text-bg-primary bg-accent-cyan">KO</a>
-        <a href="../en/engineering/" class="px-3 py-2 text-text-secondary border border-hairline">EN</a>
-      </div>
-      <div class="mt-auto pt-6 border-t border-hairline">
-        <div class="kicker">// connect</div>
-        <a href="mailto:darkhtk@gmail.com" class="mt-3 block btn-cyan w-full justify-center">darkhtk@gmail.com</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="메뉴">
+      <div class="drawer-top">홍대기<button type="button" class="menu-button" data-mobile-menu-close aria-label="메뉴 닫기"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../">홈</a>
+        <a href="../projects/">프로젝트</a>
+        <a href="../engineering/" aria-current="page">기술 노트</a>
+        <a href="../ai-systems/">AI</a>
+        <a href="../about/">프로필</a>
+        <a href="../print/resume/" class="text-link">이력서</a>
+        <a href="../print/ko-portfolio/" class="text-link">인쇄용 포트폴리오</a>
+      </nav>
     </div>
   </header>
 
-  <!-- === STICKY MODE BAR === -->
-  <div class="mode-bar mt-16">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="kicker hidden sm:inline">// view</span>
-        <div class="seg" role="group" aria-label="설명 깊이 모드 전환" data-mode-toggle>
-          <button type="button" data-mode="overview" aria-pressed="true">Overview</button>
-          <button type="button" data-mode="deep" aria-pressed="false">Deep</button>
-        </div>
+  <div class="mode-bar">
+    <div class="eng-wrap">
+      <button class="eng-index" type="button" aria-expanded="false" aria-controls="eng-links">사례 목록</button>
+      <nav class="eng-links" id="eng-links" aria-label="기술 사례">
+        <a href="#mod-bim">BIM 단면</a>
+        <a href="#mod-ik">로봇 제어</a>
+        <a href="#mod-editor">제작 도구</a>
+        <a href="#mod-hardware">모션 발판</a>
+        <a href="#mod-neostalgia">XR 전시</a>
+      </nav>
+      <div class="eng-segments" role="group" aria-label="설명 범위" data-mode-toggle>
+        <button type="button" data-mode="overview" aria-pressed="true">요약</button>
+        <button type="button" data-mode="deep" aria-pressed="false">구현 과정</button>
       </div>
-      <p class="hidden sm:block font-mono text-[11px] uppercase tracking-widest text-text-muted truncate">
-        <span class="when-overview">채용 담당자용 요약 · DEEP 으로 전체 설명 &rarr;</span>
-        <span class="when-deep text-accent-cyan">$ render --mode=deep · 문제·접근·수식·코드</span>
-      </p>
     </div>
   </div>
 
-  <main class="relative">
-
-    <!-- === HERO === -->
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
-      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-20">
-        <div class="min-w-0 lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// engineering · deep-dive</div>
-          <h1 class="display-hero max-w-3xl text-text-primary kr-balance">직접 풀어낸 문제들.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">jacobian ik · bim cross-section · editor tooling · hardware sync</p>
-          <p class="max-w-2xl border-l-2 border-accent-cyan/40 pl-5 text-[15px] leading-[1.85] text-text-secondary sm:text-base kr-balance">
-            기성 도구로 해결되지 않아 납품 과정에서 직접 만든 모듈입니다. <span class="text-accent-cyan font-medium">OVERVIEW</span>에는 결과를, <span class="text-accent-cyan font-medium">DEEP</span>에는 구현 이유와 방식을 적었습니다.
-          </p>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>jacobian ik solver</span>
-            <span class="dot"></span><span>bim runtime section</span>
-            <span class="dot"></span><span>editor tooling</span>
-            <span class="dot"></span><span>hardware sync</span>
-          </div>
-        </div>
-        <aside class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="term-bar">
-              <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-              <span class="term-title">hard modules · index</span>
-            </div>
-            <div class="grid gap-3 p-4 sm:p-5">
-              <a href="#mod-ik" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// mod.01</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">사내 자코비안 IK 솔버</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary kr-balance">특이점에서도 안정적인 실시간 역기구학.</div>
-              </a>
-              <a href="#mod-bim" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// mod.02</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">BIM 런타임 단면 생성</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary kr-balance">임의 평면으로 메시를 잘라 2D 분석까지.</div>
-              </a>
-              <a href="#mod-editor" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// mod.03</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">커스텀 EditorWindow 툴링</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary kr-balance">비개발자가 코드 없이 운영하는 도구 묶음.</div>
-              </a>
-              <a href="#mod-hardware" class="block border border-hairline bg-bg-primary p-4 transition-colors hover:border-accent-cyan/40">
-                <div class="kicker kicker-cyan">// mod.04</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">하드웨어-Unity 동기</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary kr-balance">직접 만든 모션 장치와 안전 인터록.</div>
-              </a>
-              <a href="#mod-neostalgia" class="block border border-accent-amber/30 bg-accent-amber/5 p-4 transition-colors hover:border-accent-amber/60">
-                <div class="kicker kicker-amber">// mod.05 &#9733; awarded</div>
-                <div class="mt-2 font-display text-sm font-bold tracking-tight text-text-primary">Neostalgia · 생성 AI 전시</div>
-                <div class="mt-1 text-sm leading-6 text-text-secondary kr-balance">장관표창 · BIFAN. 실시간 생성 파이프라인.</div>
-              </a>
-            </div>
-          </div>
-        </aside>
+  <main class="engineering">
+    <div class="eng-intro">
+      <div class="eng-wrap">
+        <h1 class="display-hero">직접 풀어낸 문제들</h1>
+        <p>설계자가 도면에서 치수를 재는 순간이나 로봇 팔이 끝까지 펴지는 순간에 어떤 문제가 생겼는지, 제가 어떻게 풀었는지 적었습니다.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- ============================================================ -->
-    <!-- MOD.01 — JACOBIAN IK SOLVER                                   -->
-    <!-- ============================================================ -->
-    <section id="mod-ik" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 scroll-mt-28">
-      <div class="chapter-rule mb-12">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MOD.01 ]</span>
-        <span class="kicker text-text-secondary">JACOBIAN IK</span>
-        <span class="line"></span>
-        <span class="tail">vr robot · robotics</span>
-      </div>
-
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-        <div class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks lg:sticky lg:top-32"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>IK_SOLVER</span><span class="text-text-muted">TCP TRACKING</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../assets/images/ik_tcp_tracking.png" alt="자코비안 IK TCP 트래킹"/></div>
+    <section id="mod-bim" class="eng-case" aria-labelledby="title-bim">
+      <div class="eng-wrap">
+        <div class="eng-summary">
+          <div class="eng-copy">
+            <div class="eng-subject">WatchBIM</div>
+            <h2 id="title-bim" class="display-section">3D에서 자르고 2D에서 치수 재기</h2>
+            <p>설계자가 3D 모델을 자르고 나서 2D 도면에서 같은 위치를 다시 찾을 필요가 없게 했습니다. 자른 자리의 좌표를 그대로 넘기면 그 자리에서 치수를 잴 수 있습니다.</p>
+            <div class="eng-actions">
+              <a href="../projects/watchbim/">WatchBIM 프로젝트 보기 <span aria-hidden="true">&rarr;</span></a>
+              <details class="eng-film">
+                <summary>시연 영상</summary>
+                <iframe src="https://www.youtube-nocookie.com/embed/ajJKPro7008" title="WatchBIM 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </details>
+            </div>
+          </div>
+          <div>
+            <a class="eng-photo" href="../assets/images/watchbim_generated_crosssection.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+              <img src="../assets/images/watchbim_generated_crosssection.png" width="1916" height="1080" alt="WatchBIM에서 절단한 모델과 강조된 단면 모서리"/>
+            </a>
           </div>
         </div>
 
-        <div class="min-w-0 lg:col-span-7 flex flex-col gap-5">
-          <div class="kicker kicker-cyan">// jacobian ik solver</div>
-          <h2 class="display-section text-text-primary kr-balance">사내 자코비안 IK 솔버.</h2>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-cyan">Robotics</span>
-            <span class="chip">Damped Least Squares</span>
-            <span class="chip">6-DOF</span>
-            <span class="chip">Realtime</span>
-          </div>
-          <p class="text-[15px] leading-[1.85] text-text-secondary kr-balance">
-            VR 컨트롤러 6DOF 입력으로 산업용 6축 로봇을 실시간 제어하기 위한 역기구학 솔버. RoboDK 의존을 줄이면서, 특이점 근처에서도 발산하지 않는 안정적인 거동을 직접 구현했습니다.
-          </p>
-          <a href="../projects/vr-robot/" class="inline-flex w-fit font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">관련 케이스 · VR Robot <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-
-          <div class="mt-1">
-            <div class="kicker kicker-cyan mb-3">// demo <span class="text-text-muted">— 실제 시연 영상</span></div>
-            <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/B_E7O60NLO4" title="커스텀 IK + 댐핑 피직스 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-            <div data-deep class="mt-4 grid gap-4 sm:grid-cols-2">
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/rUuPAdEcB7o" title="TCP IK 트래킹" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/PuKlRUS_AKY" title="IK + 티칭" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/pGh_t7gy27I" title="다중 로봇 VR 제어" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/Z6EnF1AfZWA" title="BEXCO 엑스포 시연 / HMD 뷰" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div data-deep>
+          <div class="eng-detail">
+            <div>
+              <h3>치수를 재려면 단면에 선이 필요합니다</h3>
+              <p>모델의 앞부분만 가려도 속은 보입니다. 하지만 그 상태로는 어디서부터 어디까지 재야 할지 기준이 될 선이 없습니다. Habrador의 메시 절단, 폴리곤 클리핑, 삼각분할 기능으로 단면을 만들고 경계선을 강조했습니다.</p>
+              <p>2D 뷰어에서는 외적의 부호로 두 선분이 교차하는지 판정했습니다. 정점이 많은 모델은 Unity Job System으로 계산을 나눠서 처리하고 Burst로 컴파일했습니다.</p>
+              <h3>큰 모델에서 원하는 부재를 고르는 법</h3>
+              <p>Unity의 Physics.Raycast로는 마우스로 짚어도 선택되지 않는 부재가 있었습니다. 마우스를 올리거나 클릭한 지점이 어느 삼각형에 닿는지 직접 계산했습니다. 카메라는 HMMouseController로 제어하고, 높이별 구조물 분포는 수직 그래프로 나타냈습니다.</p>
             </div>
-          </div>
-
-          <!-- DEEP -->
-          <div data-deep class="mt-2 border-l border-accent-cyan/30 pl-5 sm:pl-6">
-            <div class="deep-block">
-              <div class="deep-label">// problem</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                목표 자세(TCP)를 주면 각 관절 각도를 역으로 풀어야 하는데, 해는 여럿이거나 없을 수 있습니다. 특히 팔이 일직선으로 펴지는 <strong class="text-text-primary font-medium">특이점(singularity)</strong> 근처에서는 순수 역행렬 방식이 관절 속도를 폭주시켜 로봇이 튑니다. 외부 솔버(RoboDK)에 매 프레임 의존하면 실시간성·이식성도 떨어졌습니다.
-              </p>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label">// approach</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                자코비안 전치(transpose)가 아니라 <strong class="text-text-primary font-medium">감쇠 최소자승(Damped Least Squares)</strong> 으로 풀었습니다. 특이점에 가까워질수록 감쇠를 키워, 정확도를 약간 희생하는 대신 해가 발산하지 않게 만듭니다. VR 입력은 이 솔버의 목표 자세로 직접 매핑되고, 잘못된 명령은 로봇으로 흐르기 전에 1차 필터링됩니다.
-              </p>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label">// live <span class="text-text-muted">— 캔버스를 드래그하세요 · 실제 솔버가 구동됩니다</span></div>
-              <figure class="mt-3" data-ik-demo>
-                <div class="relative border border-hairline bg-bg-primary">
-                  <canvas data-ik-canvas class="block w-full" style="aspect-ratio:16/9;touch-action:none;cursor:crosshair"></canvas>
-                  <div data-ik-readout class="absolute left-3 top-3 font-mono text-[10px] uppercase tracking-widest text-text-muted"></div>
-                </div>
-                <figcaption class="mt-2 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-text-muted">
-                  <button type="button" data-ik-damping aria-pressed="true" class="px-2 py-1 border border-hairline-strong text-accent-cyan hover:bg-accent-cyan/10">damping: on</button>
-                  <span>3-link planar arm · jacobian ik solver</span>
-                  <span class="text-text-secondary">damping off → 특이점에서 불안정</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label">// result</div>
-              <ul class="mt-3 grid gap-2 text-[14px] leading-relaxed text-text-secondary">
-                <li class="check"><span class="mark">[x]</span><span class="label">특이점 근처에서도 발산 없이 안정적인 추종</span></li>
-                <li class="check"><span class="mark">[x]</span><span class="label">RoboDK 의존을 줄인 사내 솔버로 이식</span></li>
-                <li class="check"><span class="mark">[x]</span><span class="label">VR 6DOF · TCP 트래킹 · 다중 로봇 검증</span></li>
-              </ul>
-              <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                  <div class="media-frame aspect-square"><img src="../assets/images/ik_damping_physics.png" alt="IK 감쇠 물리"/></div>
-                  <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">damping</figcaption>
-                </figure>
-                <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                  <div class="media-frame aspect-square"><img src="../assets/images/ik_vr_control.png" alt="IK VR 제어"/></div>
-                  <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">vr control</figcaption>
-                </figure>
-                <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                  <div class="media-frame aspect-square"><img src="../assets/images/ik_debug_ui.png" alt="IK 디버그 UI"/></div>
-                  <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">debug ui</figcaption>
-                </figure>
-                <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                  <div class="media-frame aspect-square"><img src="../assets/images/ik_multi_robot.png" alt="IK 다중 로봇"/></div>
-                  <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">multi robot</figcaption>
-                </figure>
+            <figure class="eng-demo" data-sec-demo>
+              <canvas data-sec-canvas role="img" aria-label="절단선이 건물 윤곽을 지나며 교점과 단면이 바뀌는 예시" tabindex="0"></canvas>
+              <div class="eng-controls">
+                <span data-sec-readout></span>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- MOD.02 — BIM RUNTIME CROSS-SECTION                            -->
-    <!-- ============================================================ -->
-    <section id="mod-bim" class="relative bg-grid-dots scroll-mt-28">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
-      <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div class="chapter-rule mb-12">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MOD.02 ]</span>
-          <span class="kicker text-text-secondary">BIM CROSS-SECTION</span>
-          <span class="line"></span>
-          <span class="tail">watchbim · runtime geometry</span>
-        </div>
-
-        <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-          <div class="min-w-0 lg:col-span-7 flex flex-col gap-5 lg:order-2">
-            <div class="kicker kicker-cyan">// bim runtime cross-section</div>
-            <h2 class="display-section text-text-primary kr-balance">런타임 단면 생성 엔진.</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">Computational Geometry</span>
-              <span class="chip">Mesh Slicing</span>
-              <span class="chip">Custom Hit Engine</span>
-              <span class="chip">2D Viewer</span>
-            </div>
-            <p class="text-[15px] leading-[1.85] text-text-secondary kr-balance">
-              외부 BIM 도구가 못 다루는 운영 요구 — 런타임에서 임의 평면으로 단면을 만들고, 그 결과를 2D 뷰어에서 측정·분석하는 기능을 직접 구현했습니다. 대용량 모델에서의 픽킹·hover 도 표준 Raycast 대신 커스텀 히트 엔진으로 처리했습니다.
-            </p>
-            <a href="../projects/watchbim/" class="inline-flex w-fit font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">관련 케이스 · WatchBIM <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-
-            <div class="mt-1">
-              <div class="kicker kicker-cyan mb-3">// demo <span class="text-text-muted">— 실제 시연 영상</span></div>
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/ajJKPro7008" title="WatchBIM 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-            </div>
-
-            <!-- DEEP -->
-            <div data-deep class="mt-2 border-l border-accent-cyan/30 pl-5 sm:pl-6">
-              <div class="deep-block">
-                <div class="deep-label">// problem</div>
-                <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                  운영자는 "이 위치를 잘라서 단면을 보고 치수를 재고 싶다" 고 요구하지만, 일반 BIM 뷰어는 런타임 단면 생성·실시간 2D 분석을 제공하지 않습니다. 게다가 대용량 모델에서는 표준 <code>Physics.Raycast</code> 만으로 안정적인 선택이 어려웠습니다.
-                </p>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// approach</div>
-                <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                  외부 BIM 도구가 막힌 부분이라 필요한 기하 연산을 직접 짰습니다. 2D 분석의 선분 교차 판정은 <strong class="text-text-primary font-medium">외적 부호(orientation) 기반</strong>으로 구현했고, 메시 절단·클리핑은 컴퓨테이셔널 지오메트리 라이브러리(Habrador — cut-mesh-with-plane · 폴리곤 클리핑 · ear-clipping 삼각분할) 위에 올렸습니다. 대용량 정점 처리는 Unity Job System·Burst 로 병렬화했고, 3D 모델과 2D 뷰어는 같은 데이터 모델로 연동됩니다.
-                </p>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// live <span class="text-text-muted">— 캔버스를 드래그하세요 · 단면 개념 시각화</span></div>
-                <figure class="mt-3" data-sec-demo>
-                  <div class="relative border border-hairline bg-bg-primary">
-                    <canvas data-sec-canvas class="block w-full" style="aspect-ratio:16/9;touch-action:none;cursor:crosshair"></canvas>
-                    <div data-sec-readout class="absolute left-3 top-3 font-mono text-[10px] uppercase tracking-widest text-text-muted"></div>
-                  </div>
-                  <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">building section · concept illustration</figcaption>
-                </figure>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// code <span class="text-text-muted">— 실제 구현 기반 (WBExtensions)</span></div>
-<pre class="code-block mt-3"><span class="c">// 2D 선분 교차 판정 — 외적 부호(orientation) 기반</span>
+              <figcaption>절단선이 건물 윤곽과 만나는 점을 두 개씩 이으면 단면에 남는 선을 구할 수 있습니다.</figcaption>
+            </figure>
+            <div class="eng-code">
+              <h3 id="code-bim">두 선분의 교차 판정 예시 (WBExtensions, 공선 처리 생략)</h3>
+<pre class="code-block" role="region" aria-labelledby="code-bim" tabindex="0"><span class="c">// 2D 선분 교차 판정: 외적 부호(orientation) 기반</span>
 <span class="k">int</span> Orient(Pt p, Pt q, Pt r) {
     <span class="k">float</span> v = (q.Y - p.Y) * (r.X - q.X) - (q.X - p.X) * (r.Y - q.Y);
     <span class="k">return</span> v == 0 ? 0 : (v &gt; 0 ? 1 : 2);     <span class="c">// 공선 / CW / CCW</span>
@@ -374,101 +145,142 @@
 }
 <span class="c">// 메시 절단·삼각분할: Habrador (cut-mesh-with-plane, ear-clipping)</span>
 <span class="c">// 대용량 정점 처리: Unity Job System + Burst</span></pre>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// result</div>
-                <ul class="mt-3 grid gap-2 text-[14px] leading-relaxed text-text-secondary">
-                  <li class="check"><span class="mark">[x]</span><span class="label">런타임 임의 평면 단면 + 하이라이트</span></li>
-                  <li class="check"><span class="mark">[x]</span><span class="label">3D ↔ 2D 뷰어 연동 측정·분석</span></li>
-                  <li class="check"><span class="mark">[x]</span><span class="label">커스텀 히트 엔진 · 수직 그래프 · <code>HMMouseController</code> 카메라</span></li>
-                </ul>
-              </div>
             </div>
           </div>
-
-          <div class="min-w-0 lg:col-span-5 lg:order-1">
-            <div class="term-window ticks lg:sticky lg:top-32"><span class="tr"></span><span class="bl"></span>
-              <div class="card-bar"><span>VIEWER</span><span class="text-text-muted">GENERATED SECTION</span></div>
-              <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../assets/images/watchbim_generated_crosssection.png" alt="생성된 BIM 단면"/></div>
-            </div>
-            <div data-deep class="mt-3 grid grid-cols-3 gap-3">
-              <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                <div class="media-frame aspect-square"><img src="../assets/images/watchbim_clipping.png" alt="BIM 클리핑"/></div>
-                <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">clip</figcaption>
-              </figure>
-              <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                <div class="media-frame aspect-square"><img src="../assets/images/watchbim_crosssection_Runtime2D.png" alt="런타임 2D 뷰어"/></div>
-                <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">2d view</figcaption>
-              </figure>
-              <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                <div class="media-frame aspect-square"><img src="../assets/images/watchbim_verticalgraph.png" alt="수직 그래프 분석"/></div>
-                <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">graph</figcaption>
-              </figure>
-            </div>
+          <div class="eng-gallery" style="--count:3">
+            <figure>
+              <a class="eng-photo" href="../assets/images/watchbim_clipping.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/watchbim_clipping.png" width="1916" height="1080" alt="모델 절단" loading="lazy"/>
+              </a>
+              <figcaption>모델 절단</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/watchbim_crosssection_Runtime2D.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/watchbim_crosssection_Runtime2D.png" width="1916" height="1080" alt="2D 분석 뷰어" loading="lazy"/>
+              </a>
+              <figcaption>2D 분석 뷰어</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/watchbim_verticalgraph.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/watchbim_verticalgraph.png" width="1916" height="1080" alt="수직 그래프" loading="lazy"/>
+              </a>
+              <figcaption>수직 그래프</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- MOD.03 — CUSTOM EDITOR TOOLING                                -->
-    <!-- ============================================================ -->
-    <section id="mod-editor" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 scroll-mt-28">
-      <div class="chapter-rule mb-12">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MOD.03 ]</span>
-        <span class="kicker text-text-secondary">EDITOR TOOLING</span>
-        <span class="line"></span>
-        <span class="tail">dx center · pipeline</span>
-      </div>
-
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-        <div class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks lg:sticky lg:top-32"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>EDITOR</span><span class="text-text-muted">CUSTOM WINDOW</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../assets/images/customeditor.png" alt="커스텀 EditorWindow"/></div>
+    <section id="mod-ik" class="eng-case" aria-labelledby="title-ik">
+      <div class="eng-wrap">
+        <div class="eng-summary">
+          <div class="eng-copy">
+            <div class="eng-subject">VR Robot</div>
+            <h2 id="title-ik" class="display-section">로봇 팔이 다 펴질 때 관절이 튀는 이유</h2>
+            <p>벡스코 시연 때는 RoboDK를 거쳐 실제 로봇을 움직였습니다. 이후 RoboDK에 덜 의존하려고 자코비안 역기구학(IK) 솔버를 만들면서, 팔이 거의 다 펴진 상태에서 관절이 갑자기 돌아가는 문제에 집중했습니다.</p>
+            <div class="eng-actions">
+              <a href="../projects/vr-robot/">VR Robot 프로젝트 보기 <span aria-hidden="true">&rarr;</span></a>
+              <details class="eng-film">
+                <summary>시연 영상</summary>
+                <iframe src="https://www.youtube-nocookie.com/embed/B_E7O60NLO4" title="커스텀 IK + 댐핑 피직스 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="eng-more-films" data-deep>
+                  <iframe src="https://www.youtube-nocookie.com/embed/rUuPAdEcB7o" title="TCP IK 트래킹" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe src="https://www.youtube-nocookie.com/embed/PuKlRUS_AKY" title="IK + 티칭" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe src="https://www.youtube-nocookie.com/embed/pGh_t7gy27I" title="다중 로봇 VR 제어" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe src="https://www.youtube-nocookie.com/embed/Z6EnF1AfZWA" title="BEXCO 엑스포 시연 / HMD 뷰" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="eng-square">
+            <a class="eng-photo" href="../assets/images/ik_tcp_tracking.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+              <img src="../assets/images/ik_tcp_tracking.png" width="586" height="585" alt="로봇 팔 끝의 공구 중심점이 목표 위치를 따라가는 모습" loading="lazy"/>
+            </a>
           </div>
         </div>
 
-        <div class="min-w-0 lg:col-span-7 flex flex-col gap-5">
-          <div class="kicker kicker-cyan">// custom editor tooling</div>
-          <h2 class="display-section text-text-primary kr-balance">비개발자를 위한 도구 묶음.</h2>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-cyan">Editor Scripting</span>
-            <span class="chip">9 EditorWindows</span>
-            <span class="chip">Data Mapping</span>
-            <span class="chip">Digital Twin</span>
+        <div data-deep>
+          <div class="eng-detail">
+            <div>
+              <h3>특이점 근처에서 허용한 오차</h3>
+              <p>VR 컨트롤러가 가리키는 위치와 방향에 6축 로봇 팔을 맞추는 방법은 여럿일 수도, 아예 없을 수도 있습니다. 특히 팔이 일자로 펴지는 특이점 근처에서는 손을 조금만 움직여도 계산한 관절 각도가 크게 달라집니다.</p>
+              <p>이때는 손을 정확히 따라가는 것보다 관절이 갑자기 꺾이지 않는 게 더 중요했습니다. 감쇠 최소제곱법으로 한 번에 보정하는 각도를 줄이고 목표와의 작은 오차는 허용했습니다.</p>
+              <h3>목표를 따라가는지 확인하는 법</h3>
+              <p>Unity에서 잘못된 명령을 먼저 걸렀습니다. 컨트롤러를 움직이고 돌렸을 때 공구 중심점(TCP)이 목표를 따라가는지, 로봇 여러 대를 함께 제어할 때도 제대로 움직이는지 확인했습니다.</p>
+            </div>
+            <figure class="eng-demo" data-ik-demo>
+              <canvas data-ik-canvas role="img" aria-label="목표점을 따라가는 세 마디 로봇 팔과 감쇠에 따른 오차 비교" tabindex="0"></canvas>
+              <div class="eng-controls">
+                <span data-ik-readout></span>
+                <button type="button" data-ik-damping aria-pressed="true">감쇠 켜짐</button>
+              </div>
+              <figcaption>세 마디로 단순화한 평면 로봇 팔입니다. 감쇠를 끄면 팔이 뻗는 지점에서 움직임이 불안정해질 수 있습니다.</figcaption>
+            </figure>
           </div>
-          <p class="text-[15px] leading-[1.85] text-text-secondary kr-balance">
-            콘텐츠가 바뀔 때마다 개발자가 데이터 매핑, 자산 등록과 검증을 다시 하고 있었습니다. 콘텐츠 제작자와 운영자가 <strong class="text-text-primary font-medium">코드를 열지 않고</strong> 직접 처리하도록 EditorWindow 9개를 만들었습니다.
-          </p>
-          <a href="../projects/dxcenter/" class="inline-flex w-fit font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">관련 케이스 · DX Center <span aria-hidden="true" class="ml-2">&nearr;</span></a>
+          <div class="eng-gallery" style="--count:4">
+            <figure>
+              <a class="eng-photo" href="../assets/images/ik_damping_physics.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/ik_damping_physics.png" width="586" height="585" alt="감쇠 적용" loading="lazy"/>
+              </a>
+              <figcaption>감쇠 적용</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/ik_vr_control.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/ik_vr_control.png" width="586" height="585" alt="VR 제어" loading="lazy"/>
+              </a>
+              <figcaption>VR 제어</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/ik_debug_ui.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/ik_debug_ui.png" width="586" height="585" alt="디버그 화면" loading="lazy"/>
+              </a>
+              <figcaption>디버그 화면</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/ik_multi_robot.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/ik_multi_robot.png" width="586" height="585" alt="다중 로봇" loading="lazy"/>
+              </a>
+              <figcaption>다중 로봇</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- DEEP -->
-          <div data-deep class="mt-2 border-l border-accent-cyan/30 pl-5 sm:pl-6">
-            <div class="deep-block">
-              <div class="deep-label">// problem</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                전시·디지털 트윈 운영에서 같은 수작업(데이터 매핑, 자산 등록, 라인업 교체)이 반복됐고, 매번 개발자가 붙어야 했습니다. 운영자가 직접 못 하면 도구가 아니라 병목이 됩니다.
-              </p>
+    <section id="mod-editor" class="eng-case" aria-labelledby="title-editor">
+      <div class="eng-wrap">
+        <div class="eng-summary">
+          <div class="eng-copy">
+            <div class="eng-subject">Unity 제작 도구</div>
+            <h2 id="title-editor" class="display-section">전시를 바꿀 때마다 개발자를 불러야 할까?</h2>
+            <p>전시가 바뀔 때마다 개발자가 새 콘텐츠를 등록하고 데이터를 다시 연결했습니다. 반복하던 일을 Unity 편집 창 9개로 나눠 제작자와 운영자가 코드 수정 없이 처리할 수 있게 했습니다.</p>
+            <div class="eng-actions">
+              <a href="../projects/dxcenter/">DXCenter 프로젝트 보기 <span aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="deep-block">
-              <div class="deep-label">// approach</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                데이터 매핑, 자산 등록, 라인업 교체와 검증에 각각 화면을 만들었습니다. <code>EditorWindow</code>, <code>SerializedObject</code>와 커스텀 인스펙터로 외부 데이터를 씬 오브젝트에 매핑하고, 적용 전 검증과 <code>Undo</code> 등록도 같은 창에서 처리합니다.
-              </p>
+          </div>
+          <div>
+            <a class="eng-photo" href="../assets/images/customeditor.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+              <img src="../assets/images/customeditor.png" width="2559" height="1080" alt="Unity에서 제작자가 데이터 연결과 자산 등록을 관리하는 전용 편집 창" loading="lazy"/>
+            </a>
+          </div>
+        </div>
+
+        <div data-deep>
+          <div class="eng-detail">
+            <div>
+              <h3>잘못 연결한 데이터 되돌리기</h3>
+              <p>제작자가 직접 데이터를 연결해도 매번 개발자에게 제대로 됐는지 물어봐야 한다면 여전히 기다려야 합니다. 같은 창에서 잘못 연결한 항목을 찾고, 이미 적용한 변경도 되돌릴 수 있게 했습니다.</p>
+              <p>EditorWindow와 SerializedObject, 커스텀 인스펙터로 외부 데이터와 씬 오브젝트를 연결했습니다. 검사를 통과하면 Unity의 Undo에 이전 상태를 기록한 다음 새 설정을 저장합니다.</p>
+              <h3>제작자와 운영자가 직접 하는 일</h3>
+              <ul><li>데이터 연결, 자산 등록과 납품용 번들 준비</li><li>디지털 트윈 상태 확인과 전시 콘텐츠 교체</li><li>운영 알림과 이벤트 기록 확인</li></ul>
             </div>
-            <div class="deep-block">
-              <div class="deep-label">// viz <span class="text-text-muted">— 외부 데이터 → 씬 오브젝트 매핑·검증 흐름</span></div>
-              <figure class="mt-3" data-editor-demo>
-                <div class="relative border border-hairline bg-bg-primary">
-                  <canvas data-editor-canvas class="block w-full" style="aspect-ratio:16/9"></canvas>
-                </div>
-                <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">editor window · data mapping (schematic)</figcaption>
-              </figure>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label">// code <span class="text-text-muted">— 개념 코드 (핵심 패턴)</span></div>
-<pre class="code-block mt-3"><span class="c">// 비개발자용 EditorWindow 의 핵심 패턴</span>
+            <figure class="eng-demo" data-editor-demo>
+              <canvas data-editor-canvas role="img" aria-label="외부 데이터 다섯 항목이 씬 오브젝트에 차례로 연결되는 예시"></canvas>
+              <figcaption>각 행의 데이터가 어느 오브젝트에 연결됐는지 확인한 뒤 설정을 적용합니다.</figcaption>
+            </figure>
+            <div class="eng-code">
+              <h3 id="code-editor">설정을 검증한 뒤 적용하는 EditorWindow 예시</h3>
+<pre class="code-block" role="region" aria-labelledby="code-editor" tabindex="0"><span class="c">// 비개발자용 EditorWindow 의 핵심 패턴</span>
 <span class="k">public class</span> DataMapperWindow : EditorWindow {
     [<span class="k">MenuItem</span>(<span class="s">"DXCenter/Data Mapper"</span>)]
     <span class="k">static void</span> Open() =&gt; GetWindow&lt;DataMapperWindow&gt;(<span class="s">"Data Mapper"</span>);
@@ -485,251 +297,149 @@
     }
 }</pre>
             </div>
-            <div class="deep-block">
-              <div class="deep-label">// result</div>
-              <ul class="mt-3 grid gap-2 text-[14px] leading-relaxed text-text-secondary">
-                <li class="check"><span class="mark">[x]</span><span class="label">데이터 매핑·등록·검증을 9개 EditorWindow로 분리</span></li>
-                <li class="check"><span class="mark">[x]</span><span class="label">콘텐츠 제작자가 코드 없이 제작·운영</span></li>
-                <li class="check"><span class="mark">[x]</span><span class="label">검증·번들·납품 준비를 버튼으로 처리</span></li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- MOD.04 — HARDWARE ↔ UNITY SYNC                                -->
-    <!-- ============================================================ -->
-    <section id="mod-hardware" class="relative bg-grid-dots scroll-mt-28">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
-      <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div class="chapter-rule mb-12">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MOD.04 ]</span>
-          <span class="kicker text-text-secondary">HARDWARE SYNC</span>
-          <span class="line"></span>
-          <span class="tail">vr simulators · co-design</span>
-        </div>
-
-        <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-          <div class="min-w-0 lg:col-span-7 flex flex-col gap-5 lg:order-2">
-            <div class="kicker kicker-cyan">// hardware ↔ unity sync</div>
-            <h2 class="display-section text-text-primary kr-balance">움직이는 발판과 안전 인터록.</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="chip chip-cyan">HW/SW Co-design</span>
-              <span class="chip">Motion Platform</span>
-              <span class="chip">Safety Interlock</span>
-              <span class="chip">Delivery</span>
-            </div>
-            <p class="text-[15px] leading-[1.85] text-text-secondary kr-balance">
-              VR 안에서 비계를 흔들고 추락 위험을 체감시키려면, 실제로 흔들리는 발판이 필요했습니다. <strong class="text-text-primary font-medium">듀얼 액시스 비계 장치</strong> 를 직접 설계·제작하고, 그 모션을 Unity 입력과 동기화하면서 운영자 안전 인터록까지 책임졌습니다.
-            </p>
-            <a href="../projects/vr-simulators/" class="inline-flex w-fit font-mono text-[11px] uppercase tracking-widest text-accent-cyan hover:text-accent-amber">관련 케이스 · VR Simulators <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-
-            <div class="mt-1">
-              <div class="kicker kicker-cyan mb-3">// demo <span class="text-text-muted">— 실제 시연 영상</span></div>
-              <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/wXEKO1hqaUQ" title="건설 현장 VR 4D" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-              <div data-deep class="mt-4 grid gap-4 sm:grid-cols-2">
-                <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/2B9dkIrQQGA" title="함정 VR 시뮬레이터 · LCM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-                <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/mvcWCmhqc4Q" title="LG Hausys 공장 VR 4D" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-              </div>
-            </div>
-
-            <!-- DEEP -->
-            <div data-deep class="mt-2 border-l border-accent-cyan/30 pl-5 sm:pl-6">
-              <div class="deep-block">
-                <div class="deep-label">// problem</div>
-                <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                  소프트웨어만으로는 "흔들림" 과 "균형을 잃는 감각" 을 훈련시킬 수 없습니다. 그렇다고 물리 장치를 붙이면, 하드웨어 모션과 VR 시야가 어긋나는 순간 멀미·사고 위험이 생깁니다. 둘을 정확히 맞추고, 위험 시 즉시 멈출 방법이 필요했습니다.
-                </p>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// approach</div>
-                <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                  2축 모션 발판을 직접 설계하고, 하드웨어 센서/액추에이터와 Unity 시뮬레이션을 한 루프로 동기화했습니다. 시야와 발판 기울기가 같은 타임라인 위에서 움직이고, 작동 범위를 벗어나면 소프트웨어·하드웨어 양쪽에서 정지하는 안전 인터록을 넣었습니다.
-                </p>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// loop <span class="text-text-muted">— 동기화 · 안전 흐름</span></div>
-                <div class="mt-3 grid gap-2">
-                  <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-1">// hardware</div><div class="font-display font-bold text-text-primary">듀얼 액시스 발판</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">2축 기울기 센서 + 액추에이터. 직접 설계·제작.</p></div>
-                  <div class="lane-arrow">↓ ↑</div>
-                  <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-1">// unity</div><div class="font-display font-bold text-text-primary">시야 · 물리 동기</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">발판 기울기 ↔ VR 시야를 같은 타임라인으로 맞춤.</p></div>
-                  <div class="lane-arrow">↓</div>
-                  <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-1">// safety</div><div class="font-display font-bold text-text-primary">안전 인터록</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">작동 범위 초과 시 SW·HW 양쪽에서 즉시 정지.</p></div>
+    <section id="mod-hardware" class="eng-case" aria-labelledby="title-hardware">
+      <div class="eng-wrap">
+        <div class="eng-summary">
+          <div class="eng-copy">
+            <div class="eng-subject">VR 안전 교육</div>
+            <h2 id="title-hardware" class="display-section">발판의 기울기에 맞춰 움직이는 VR 화면</h2>
+            <p>비계 위에서 균형을 잃는 순간을 체험할 수 있도록 두 축으로 움직이는 발판을 설계하고 제작에 참여했습니다. 발판이 기울면 VR 속 시야도 같이 기울고, 정해진 범위를 벗어나면 발판이 멈춥니다.</p>
+            <div class="eng-actions">
+              <a href="../projects/vr-simulators/">VR 훈련 시뮬레이터 보기 <span aria-hidden="true">&rarr;</span></a>
+              <details class="eng-film">
+                <summary>시연 영상</summary>
+                <iframe src="https://www.youtube-nocookie.com/embed/wXEKO1hqaUQ" title="건설 현장 VR 4D" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="eng-more-films" data-deep>
+                  <iframe src="https://www.youtube-nocookie.com/embed/2B9dkIrQQGA" title="함정 VR 시뮬레이터 · LCM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe src="https://www.youtube-nocookie.com/embed/mvcWCmhqc4Q" title="LG Hausys 공장 VR 4D" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// viz <span class="text-text-muted">— 발판 기울기 ↔ VR 수평선 동기 + 범위 초과 인터록</span></div>
-                <figure class="mt-3" data-hw-demo>
-                  <div class="relative border border-hairline bg-bg-primary">
-                    <canvas data-hw-canvas class="block w-full" style="aspect-ratio:16/9"></canvas>
-                  </div>
-                  <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">hardware ↔ unity sync · safety interlock (schematic)</figcaption>
-                </figure>
-              </div>
-              <div class="deep-block">
-                <div class="deep-label">// result</div>
-                <ul class="mt-3 grid gap-2 text-[14px] leading-relaxed text-text-secondary">
-                  <li class="check"><span class="mark">[x]</span><span class="label">Samsung · LG · POSCO 안전체험관 납품</span></li>
-                  <li class="check"><span class="mark">[x]</span><span class="label">SW · HW · 현장 운영을 함께 맡은 4차례 납품</span></li>
-                  <li class="check"><span class="mark">[x]</span><span class="label">LCM 콕핏 등 하드웨어 입력 동기로 확장</span></li>
-                </ul>
-              </div>
+              </details>
             </div>
           </div>
+          <div>
+            <a class="eng-photo" href="../assets/images/vr_construction_scaffold.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+              <img src="../assets/images/vr_construction_scaffold.png" width="1916" height="1080" alt="건설 현장 안전 교육에 사용한 2축 비계 시뮬레이터" loading="lazy"/>
+            </a>
+          </div>
+        </div>
 
-          <div class="min-w-0 lg:col-span-5 lg:order-1">
-            <div class="term-window ticks lg:sticky lg:top-32"><span class="tr"></span><span class="bl"></span>
-              <div class="card-bar"><span>SCAFFOLD</span><span class="text-text-muted">DUAL-AXIS</span></div>
-              <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../assets/images/vr_construction_scaffold.png" alt="듀얼 액시스 비계 시뮬레이터"/></div>
+        <div data-deep>
+          <div class="eng-detail">
+            <div>
+              <h3>기울기를 읽는 주기와 정지 조건</h3>
+              <p>몸은 이미 기울었는데 눈앞의 수평선이 그대로라면, 잠깐의 차이도 느껴집니다. 그래서 Unity가 시뮬레이션을 한 번 갱신할 때마다 발판 센서의 값도 함께 읽었습니다.</p>
+              <ol><li>센서로 발판의 두 축 기울기를 읽습니다.</li><li>구동 장치의 움직임과 VR 시야를 맞춥니다.</li><li>움직임이 정해 둔 범위를 넘으면 소프트웨어와 하드웨어 양쪽에서 멈추도록 인터록을 넣었습니다.</li></ol>
+              <h3>설치부터 철수까지</h3>
+              <p>삼성·LG·포스코 안전체험관에 시뮬레이터를 납품했습니다. 네 차례에 걸쳐 현장 설치와 운영, 철수를 맡았습니다. LCM 함정 조종석 시뮬레이터에서도 실제 장비 조작에 맞춰 Unity 화면이 반응하게 했습니다.</p>
             </div>
-            <div data-deep class="mt-3 grid grid-cols-2 gap-3">
-              <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                <div class="media-frame aspect-[4/3]"><img src="../assets/images/vr_lcm_cockpit.png" alt="LCM 콕핏"/></div>
-                <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">lcm cockpit</figcaption>
-              </figure>
-              <figure class="card ticks group"><span class="tr"></span><span class="bl"></span>
-                <div class="media-frame aspect-[4/3]"><img src="../assets/images/vr_construction_falling.png" alt="추락 시나리오"/></div>
-                <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">fall scenario</figcaption>
-              </figure>
-            </div>
+            <figure class="eng-demo" data-hw-demo>
+              <canvas data-hw-canvas role="img" aria-label="발판과 VR 수평선의 동기화와 인터록 정지 예시"></canvas>
+              <figcaption>발판과 VR 속 수평선이 동시에 기울다가 미리 정한 한계에 이르면 멈춥니다.</figcaption>
+            </figure>
+          </div>
+          <div class="eng-gallery" style="--count:2">
+            <figure>
+              <a class="eng-photo" href="../assets/images/vr_lcm_cockpit.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/vr_lcm_cockpit.png" width="1916" height="1080" alt="LCM 함정 콕핏" loading="lazy"/>
+              </a>
+              <figcaption>LCM 함정 콕핏</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/vr_construction_falling.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/vr_construction_falling.png" width="1916" height="1080" alt="추락 상황 훈련" loading="lazy"/>
+              </a>
+              <figcaption>추락 상황 훈련</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- MOD.05 — NEOSTALGIA · AWARDED (HIGHLIGHT)                     -->
-    <!-- ============================================================ -->
-    <section id="mod-neostalgia" class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 scroll-mt-28">
-      <div class="chapter-rule mb-12">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MOD.05 &#9733; ]</span>
-        <span class="kicker text-accent-amber">NEOSTALGIA · AWARDED</span>
-        <span class="line"></span>
-        <span class="tail">generative xr pipeline</span>
-      </div>
-
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-        <div class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks ticks-amber lg:sticky lg:top-32"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>NEOSTALGIA</span><span class="text-text-muted">GENERATED WORLD</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../assets/images/neostalgia_skybox.png" alt="Neostalgia 생성 스카이박스"/></div>
+    <section id="mod-neostalgia" class="eng-case" aria-labelledby="title-neostalgia">
+      <div class="eng-wrap">
+        <div class="eng-summary">
+          <div class="eng-copy">
+            <div class="eng-subject">Neostalgia</div>
+            <h2 id="title-neostalgia" class="display-section">관람객을 얼마나 기다리게 할 수 있을까?</h2>
+            <p>관람객이 들려준 기억을 그 자리에서 XR 장면으로 만드는 전시였습니다. 이야기나 그림을 만드는 시간이 매번 달랐습니다. 각 단계에서 기다릴 시간을 정하고, 그 시간을 넘기면 미리 준비한 이야기나 그림으로 다음 장면을 이어 갔습니다.</p>
+            <div class="eng-actions">
+              <a href="../projects/neostalgia/">Neostalgia 프로젝트 보기 <span aria-hidden="true">&rarr;</span></a>
+              <details class="eng-film">
+                <summary>시연 영상</summary>
+                <iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </details>
+            </div>
           </div>
-          <div data-deep class="mt-3 grid grid-cols-3 gap-3">
-            <figure class="card ticks ticks-amber group"><span class="tr"></span><span class="bl"></span>
-              <div class="media-frame aspect-square"><img src="../assets/images/neostalgia_object.png" alt="Meshy 생성 오브젝트"/></div>
-              <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">object</figcaption>
-            </figure>
-            <figure class="card ticks ticks-amber group"><span class="tr"></span><span class="bl"></span>
-              <div class="media-frame aspect-square"><img src="../assets/images/neostalgia_dialogue.png" alt="서사 다이얼로그"/></div>
-              <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">dialogue</figcaption>
-            </figure>
-            <figure class="card ticks ticks-amber group"><span class="tr"></span><span class="bl"></span>
-              <div class="media-frame aspect-square"><img src="../assets/images/neostalgia_drawing.png" alt="관람객 드로잉"/></div>
-              <figcaption class="p-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">drawing</figcaption>
-            </figure>
+          <div class="eng-square">
+            <a class="eng-photo" href="../assets/images/neostalgia_skybox.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+              <img src="../assets/images/neostalgia_skybox.png" width="1078" height="1080" alt="관람객의 이야기를 바탕으로 생성한 Neostalgia의 XR 배경" loading="lazy"/>
+            </a>
           </div>
         </div>
 
-        <div class="min-w-0 lg:col-span-7 flex flex-col gap-5">
-          <div class="kicker kicker-amber">// generative xr pipeline · awarded</div>
-          <h2 class="display-section text-text-primary kr-balance">실시간 생성 AI 전시 파이프라인.</h2>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-amber">BIFAN Selection</span>
-            <span class="chip chip-amber">과기정통부 장관표창</span>
+        <div data-deep>
+          <div class="eng-detail">
+            <div>
+              <h3>장면이 늦어질 때 운영자가 보는 화면</h3>
+              <p>준비해 둔 장면으로 넘어가도 운영자는 어디서 지연이 생겼는지 알아야 했습니다. 각 단계는 비동기로 실행하고, 대시보드에는 진행 상황과 실패 원인을 남겼습니다.</p>
+              <ol><li>관람객의 음성을 Whisper로 받아 적습니다.</li><li>GPT로 기억 속 장소와 이야기를 정리합니다.</li><li>Skybox와 Meshy로 배경과 오브젝트를 만듭니다.</li><li>생성 결과나 대체 자산을 Unity XR 장면에 배치합니다.</li></ol>
+              <h3>현장 운영</h3>
+              <p>현장 대시보드를 만들고 130명 이상이 참여한 전시를 운영했습니다. 작품은 BIFAN XR에 공식 선정됐고 과학기술정보통신부 장관 표창을 받았습니다.</p>
+            </div>
+            <figure class="eng-demo" data-pipe-demo>
+              <canvas data-pipe-canvas role="img" aria-label="인터뷰에서 XR 장면까지의 다섯 단계와 시간 초과 시 대체 경로"></canvas>
+              <figcaption>이야기 생성이 늦어지면 미리 만든 콘텐츠를 사용하는 경로를 점선으로 표시했습니다.</figcaption>
+            </figure>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-cyan">Generative Pipeline</span>
-            <span class="chip">Whisper STT</span>
-            <span class="chip">GPT</span>
-            <span class="chip">Skybox · Meshy</span>
-          </div>
-          <p class="text-[15px] leading-[1.85] text-text-secondary kr-balance">
-            관람객 인터뷰, Whisper/GPT 서사 생성, 시각 자산 생성, XR 배치를 전시장 운영 시스템에 연결했습니다. 이 프로젝트는 <strong class="text-text-primary font-semibold">BIFAN XR 공식 선정</strong>과 <strong class="text-text-primary font-semibold">과학기술정보통신부 장관 표창</strong>을 받았습니다.
-          </p>
-          <a href="../projects/neostalgia/" class="inline-flex w-fit font-mono text-[11px] uppercase tracking-widest text-accent-amber hover:text-accent-cyan">관련 케이스 · Neostalgia <span aria-hidden="true" class="ml-2">&nearr;</span></a>
-
-          <div class="mt-1">
-            <div class="kicker kicker-amber mb-3">// demo <span class="text-text-muted">— 실제 시연 영상</span></div>
-            <div class="media-frame video"><iframe src="https://www.youtube-nocookie.com/embed/wz6HslgOnl8" title="Neostalgia 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          </div>
-
-          <!-- DEEP -->
-          <div data-deep class="mt-2 border-l border-accent-amber/30 pl-5 sm:pl-6">
-            <div class="deep-block">
-              <div class="deep-label" style="color:#F5C26B">// problem</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                라이브 전시는 관람객을 오래 기다리게 할 수 없습니다. 생성 AI는 응답 시간이 일정하지 않고 실패할 때도 있어, 각 단계가 늦어져도 체험 전체가 멈추지 않게 해야 했습니다.
-              </p>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label" style="color:#F5C26B">// approach</div>
-              <p class="mt-3 text-[14px] leading-[1.85] text-text-secondary kr-balance">
-                단계별 비동기 파이프라인에 <strong class="text-text-primary font-medium">시간 제한</strong>과 <strong class="text-text-primary font-medium">대체 자산</strong>을 넣었습니다. 시간 안에 끝나지 않으면 사전 생성 자산이나 기본 서사를 보여 주고, 운영자는 대시보드에서 진행 상태와 실패 원인을 확인합니다.
-              </p>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label" style="color:#F5C26B">// pipeline <span class="text-text-muted">— interview → content → xr</span></div>
-              <div class="mt-3 grid gap-2">
-                <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan mb-1">// input</div><div class="font-display font-bold text-text-primary">관람객 인터뷰</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">음성으로 회상·기억·장소를 수집.</p></div>
-                <div class="lane-arrow">↓</div>
-                <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan mb-1">// stt → narrative</div><div class="font-display font-bold text-text-primary">Whisper → GPT</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">음성→텍스트→서사 시드. 응답 시간 검증과 fallback 포함.</p></div>
-                <div class="lane-arrow">↓</div>
-                <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan mb-1">// visual</div><div class="font-display font-bold text-text-primary">Skybox + Meshy</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">서사 시드 → 환경·오브젝트 시각 자산 생성.</p></div>
-                <div class="lane-arrow">↓</div>
-                <div class="lane"><span class="lane-num">04</span><div class="kicker kicker-cyan mb-1">// xr</div><div class="font-display font-bold text-text-primary">Live XR + 운영 대시보드</div><p class="mt-1 text-[13px] text-text-secondary leading-relaxed kr-balance">생성 콘텐츠 즉시 배치, 운영자가 실시간 모니터링.</p></div>
-              </div>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label" style="color:#F5C26B">// viz <span class="text-text-muted">— 단계별 토큰 흐름 · 타임아웃 시 fallback 분기</span></div>
-              <figure class="mt-3" data-pipe-demo>
-                <div class="relative border border-hairline bg-bg-primary">
-                  <canvas data-pipe-canvas class="block w-full" style="aspect-ratio:16/9"></canvas>
-                </div>
-                <figcaption class="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-muted">generative pipeline · time-budget fallback (schematic)</figcaption>
-              </figure>
-            </div>
-            <div class="deep-block">
-              <div class="deep-label" style="color:#F5C26B">// result</div>
-              <ul class="mt-3 grid gap-2 text-[14px] leading-relaxed text-text-secondary">
-                <li class="check"><span class="mark" style="color:#F5C26B">[★]</span><span class="label">과학기술정보통신부 장관 표창</span></li>
-                <li class="check"><span class="mark" style="color:#F5C26B">[★]</span><span class="label">BIFAN XR 공식 선정</span></li>
-                <li class="check"><span class="mark">[x]</span><span class="label">실제 전시 운영 · 직접 참여자 130명 이상</span></li>
-              </ul>
-            </div>
+          <div class="eng-gallery" style="--count:3">
+            <figure>
+              <a class="eng-photo" href="../assets/images/neostalgia_object.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/neostalgia_object.png" width="1078" height="1080" alt="Meshy 오브젝트" loading="lazy"/>
+              </a>
+              <figcaption>Meshy 오브젝트</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/neostalgia_dialogue.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/neostalgia_dialogue.png" width="1078" height="1080" alt="이야기 대화창" loading="lazy"/>
+              </a>
+              <figcaption>이야기 대화창</figcaption>
+            </figure>
+            <figure>
+              <a class="eng-photo" href="../assets/images/neostalgia_drawing.png" target="_blank" rel="noopener" title="원본 이미지 열기">
+                <img src="../assets/images/neostalgia_drawing.png" width="1078" height="1080" alt="관람객 그림" loading="lazy"/>
+              </a>
+              <figcaption>관람객 그림</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- === CLOSING BAND === -->
-    <section class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:py-20">
-        <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">모듈 뒤의 전체 케이스.</h2>
-          <p class="mt-4 text-[15px] leading-8 text-text-secondary kr-balance">각 모듈이 실제로 돌아간 프로젝트와 시연 영상은 케이스 페이지에 있습니다.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="../projects/" class="btn-cyan">Industrial 아카이브 <span aria-hidden="true">&nearr;</span></a>
-          <a href="../about/" class="btn-ghost">프로필 <span aria-hidden="true">&nearr;</span></a>
-        </div>
+    <section class="eng-end">
+      <div class="eng-wrap">
+        <h2 class="display-section">참여한 프로젝트</h2>
+        <nav aria-label="관련 페이지">
+          <a href="../projects/">프로젝트 목록 <span aria-hidden="true">&rarr;</span></a>
+          <a href="../about/">프로필 <span aria-hidden="true">&rarr;</span></a>
+        </nav>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 font-mono text-[11px] uppercase tracking-widest text-text-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span>engineering · hard modules</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../" class="hover:text-accent-cyan">home</a>
-        <a href="../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../en/engineering/" class="hover:text-accent-cyan">en</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../print/resume/">이력서</a>
+        <a href="../print/ko-portfolio/">인쇄용 포트폴리오</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div>sys.version: engineering.dark.1</div>
     </div>
   </footer>
 </div>

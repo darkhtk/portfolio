@@ -1,0 +1,58 @@
+/* Smooth scrolling can land above a deep link while the albums are loading. */
+html:has(.godeok-case) { scroll-behavior: auto; }
+.godeok-case .case-section { padding-block: 52px; }
+.godeok-case .case-intro { max-width: 960px; }
+.godeok-case .case-intro h1 { font-size: 22px; line-height: 1.3; }
+.godeok-case .case-section__copy { max-width: 920px; }
+.godeok-case .case-section :is(h1, h2, h3, p):lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+.godeok-case .case-section__heading { text-wrap: balance; }
+.godeok-case .case-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+.godeok-case .case-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); font-size: 15px; }
+.godeok-case .case-links a:hover { text-decoration: underline; }
+.godeok-case .case-links .material-symbols-outlined { font-size: 18px; }
+.godeok-case #operating-data { scroll-margin-top: 120px; }
+.godeok-case .case-gallery__item figcaption { padding-top: 14px; }
+.godeok-case .case-gallery__item h3 { padding-right: 46px; }
+.godeok-case .case-capture__zoom { top: calc(100% + 10px); right: 0; width: 34px; height: 34px; }
+.godeok-case .case-capture:is(:hover, :focus-visible) .case-capture__zoom { color: var(--teal); border-color: currentColor; }
+.godeok-case .case-gallery__item p { font-size: 15px; margin-top: 5px; }
+.godeok-case .case-gallery--mobile .case-gallery__item { flex-basis: 272px; }
+.godeok-case .case-gallery--mobile .case-gallery__thumb img { height: 100px; }
+.godeok-case .case-gallery--mobile .case-gallery__thumb { flex-basis: 104px; }
+.godeok-case .case-gallery__thumb span { min-height: 0; }
+.godeok-case .case-gallery__thumb { align-self: stretch; display: flex; flex-direction: column; }
+
+/* The phone captures are panoramic, while the indoor views are nearly square. */
+@media screen {
+  .godeok-case :is(#first-person, #metaverse) .case-gallery__track { container-type: inline-size; }
+  .godeok-case :is(#first-person, #metaverse) .case-capture img { max-height: 59cqi; }
+  .godeok-case .case-gallery__thumb span:lang(ko) { word-break: keep-all; }
+}
+
+/* Keep the filmstrip beside wide screenshots so the controls stay in view. */
+@media screen and (min-width: 1024px) {
+  .godeok-album:has(.case-gallery__thumbs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 258px;
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+  }
+  .godeok-album .case-gallery__track { grid-row: span 2; }
+  .godeok-album .case-gallery__toolbar { margin-top: 0; }
+  .godeok-album .case-gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .godeok-case .case-section { padding-block: 36px; }
+  .godeok-case .case-intro h1 { font-size: 22px; }
+  .godeok-case .case-intro__lead { font-size: 16px; margin-top: 14px; }
+  .godeok-case .case-gallery { margin-top: 20px; }
+  .godeok-case .case-links { gap: 10px 18px; }
+  .godeok-case #operating-data .chapter-rule { flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .godeok-case #operating-data .chapter-rule .tag { white-space: nowrap; }
+  .godeok-case #operating-data .chapter-rule .line { display: none; }
+}

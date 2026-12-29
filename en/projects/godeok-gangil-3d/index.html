@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Godeok Gangil 3D Community · Case Study | Daeki Hong</title>
-<meta name="description" content="A live 1,305-home 3D community with 25 unit models, 105 furniture/appliance assets, WebAssembly airflow and temperature calculations, and traffic comparisons, operated on a NAS."/>
-<meta property="og:title" content="Godeok Gangil 3D Community · Case Study"/>
-<meta property="og:description" content="Explore 17 buildings and 1,305 homes, place 105 furniture/appliance assets, and compare airflow, temperature, and sunlight."/>
+<title>Godeok Gangil 3D Community | Daeki Hong</title>
+<meta name="description" content="I modeled 1,305 homes in 17 buildings from architectural drawings. On the web and Android, residents can compare sunlight, plan a layout with 115 furnishings, appliances and partitions, simulate airflow and share their layouts."/>
+<meta property="og:title" content="Godeok Gangil 3D Community | Daeki Hong"/>
+<meta property="og:description" content="I modeled 1,305 homes in 17 buildings from architectural drawings. On the web and Android, residents can compare sunlight, plan a layout with 115 furnishings, appliances and partitions, simulate airflow and share their layouts."/>
 <meta property="og:type" content="article"/>
-<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok-live-complex-focused.jpg"/>
+<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok/aerial.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/godeok-gangil-3d/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Godeok Gangil 3D Community"/>
-<meta name="twitter:description" content="A live 3D complex with 105 furniture/appliance assets and interactive airflow and temperature calculations."/>
-<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok-live-complex-focused.jpg"/>
+<meta name="twitter:title" content="Godeok Gangil 3D Community | Daeki Hong"/>
+<meta name="twitter:description" content="I modeled 1,305 homes in 17 buildings from architectural drawings. On the web and Android, residents can compare sunlight, plan a layout with 115 furnishings, appliances and partitions, simulate airflow and share their layouts."/>
+<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/godeok/aerial.png"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/godeok-gangil-3d/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/godeok-gangil-3d/"/>
 <link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/godeok-gangil-3d/"/>
@@ -23,221 +23,634 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/project-captures.css"/>
+<link rel="stylesheet" href="../../../assets/css/godeok-case.css"/>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
-<body class="font-body antialiased">
+<body class="project-case godeok-case font-body antialiased">
 <div class="relative">
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a><a href="../../projects/" class="nav-link is-active">industrial</a><a href="../../engineering/" class="nav-link">engineering</a><a href="../../ai-systems/" class="nav-link">ai</a><a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a><a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3"><div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase"><a href="../../../projects/godeok-gangil-3d/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a><span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span></div><button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button></div>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../projects/godeok-gangil-3d/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
+      </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline"><div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div><button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button></div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest"><a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span>→</span></a><a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span>→</span></a><a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span>→</span></a><a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span>→</span></a><a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span>→</span></a><a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span>→</span></a></div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest"><a href="../../../projects/godeok-gangil-3d/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a><span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span></div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/" aria-current="location">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// live service · three.js · community</div>
-          <h1 class="display-hero text-text-primary">Godeok Gangil 3.<br/><span class="text-accent-cyan">A 3D community for moving in.</span></h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">17 buildings · 1,305 homes · 25 unit types · self-hosted</p>
-          <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl border-l-2 border-accent-amber/40 pl-5">I turned public notices and floor plans into a service where residents can <strong class="text-text-primary font-semibold">walk through the complex, place furniture, and inspect airflow and temperature</strong>. I connected 25 unit models and 105 furniture/appliance assets to the editor and handle source research, calculation features, server development, and NAS operations.</p>
-          <div class="flex flex-wrap items-center gap-3"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan">Open live service <span>↗</span></a><a href="#video" class="btn-ghost">Watch video <span>↓</span></a><a href="#airflow" class="btn-ghost">Airflow and temperature</a></div>
-          <div class="ticker mt-2"><span class="dot"></span><span>Node.js 24 + SQLite</span><span class="dot"></span><span>Three.js / GLB</span><span class="dot"></span><span>WebAssembly / Worker</span><span class="dot"></span><span>Synology NAS</span></div>
-        </div>
-        <div class="lg:col-span-5"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>LIVE</span><span class="text-text-muted">COMPLEX VIEW</span></div><div class="media-frame aspect-[16/10] border-t border-hairline"><img src="../../../assets/images/godeok-live-complex-focused.jpg" alt="3D view of the 17-building Godeok Gangil complex and surrounding roads"/></div></div></div>
+    <section class="case-section" aria-labelledby="case-title">
+      <div class="case-intro">
+        <p class="kicker kicker-amber">Three.js · Live on the web · Google Play closed testing</p>
+        <h1 id="case-title" class="display-hero mt-4 text-text-primary">Godeok Gangil 3D Community</h1>
+        <p class="case-intro__lead">I wanted to know how to get home from the parking garage and whether the living room would get any sun on a winter afternoon. To find out before move-in, I built a 3D model from the site plan and 25 apartment floor plans.</p>
       </div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
-        <div class="grid grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-5"><div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">17</div><div class="kicker mt-1">buildings</div></div><div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">1,305</div><div class="kicker mt-1">unit instances</div></div><div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">25</div><div class="kicker mt-1">unit plans</div></div><div class="bg-bg-primary p-4"><div class="font-display text-2xl font-bold text-accent-cyan">50</div><div class="kicker mt-1">room layouts</div></div><div class="bg-bg-primary p-4 col-span-2 md:col-span-1"><div class="font-display text-2xl font-bold text-accent-cyan">105</div><div class="kicker mt-1">furniture/appliance GLBs</div></div></div>
-        <p class="mt-4 border-l-2 border-accent-amber/50 pl-4 text-[12px] leading-relaxed text-text-muted">This is a resident-community reference service, not an official SH site, official showroom, or as-built BIM. The 1,305-home scale is not a user count.</p>
-      </div>
-    </section>
-
-    <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ SOURCE TO SERVICE ]</span><span class="kicker text-text-secondary">OFFICIAL DATA / COMMUNITY TOOLS</span><span class="line"></span></div>
-      <div class="grid gap-8 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-5"><div class="kicker mb-4">// source work came first</div><h2 class="display-section text-text-primary">From corrected notices<br/>to usable screens.</h2><p class="mt-5 text-[15px] leading-[1.85] text-text-secondary">I organized prices, expansion costs, areas, schedules, notices, and 269 FAQ entries with original-source links and confidence labels. The same unit catalog feeds floor plans, 3D views, showrooms, and the planner.</p></div>
-        <div class="lg:col-span-7 card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>HOME</span><span class="text-text-muted">LIVE SERVICE</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../../assets/images/godeok-live-home.jpg" alt="Live home page showing move-in dates and official notices"/></div><div class="p-5 text-[13px] leading-relaxed text-text-secondary">The home page prioritizes official dates and important notices, then links directly to the 3D complex, showroom, planner, and traffic tools.</div></div>
-      </div>
-    </section>
-
-    <section class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 3D COMPLEX ]</span><span class="kicker text-accent-cyan">SITE / FLOOR / UNIT LOD</span><span class="line"></span></div>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>LOD 01</span><span class="text-text-muted">SITE</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../../assets/images/godeok-live-complex-overview.jpg" alt="Full 3D complex with surrounding buildings, roads, and the Han River context"/></div><div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary">17 buildings in context</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">The site view instances all 1,305 homes and includes nearby roads, buildings, park areas, the river, two basement levels, and ramps.</p></div></article>
-          <article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>LOD 02</span><span class="text-text-muted">FLOOR / UNIT</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../../assets/images/godeok-04-floor-cutaway-historical-qa.png" alt="Floor cutaway after selecting a building, floor, and unit"/></div><div class="p-5"><h3 class="font-display font-bold text-lg text-text-primary">Building, floor, and unit selection</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">A selected unit loads at its actual site position. Camera and selection state stay consistent while moving between exterior, floor cutaway, and unit detail.</p></div></article>
-        </div>
-        <div class="mt-6">
-          <div class="border-y border-hairline py-6">
-            <h3 class="font-display text-xl font-bold text-text-primary">One drawing-based layout for entrances and walking.</h3>
-            <p class="mt-3 max-w-4xl text-base leading-8 text-text-secondary">I reviewed 45 pedestrian approach paths across 17 buildings against approved drawings. The complex viewer and metaverse share entrance walls, doors, and openings. December work added canopies, ramps, tactile paving, and ground surfaces around the daycare. Door heights and finishes not established by the drawings remain display references.</p>
-          </div>
-          <article class="min-w-0 border-y border-hairline py-8">
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div class="lg:col-span-8"><div class="kicker kicker-cyan">// sunlight simulation</div><h3 class="mt-2 font-display text-2xl font-bold text-text-primary">Move the day, compare the whole site, then inspect one point.</h3><p class="mt-3 max-w-3xl text-[14px] leading-[1.8] text-text-secondary">Changing the date or time updates shadows across the complex and its neighbors. The daily heatmap compares direct-sun exposure on facades and ground, while point measurement shows ten-minute intervals and the longest continuous period.</p></div>
-              <div class="lg:col-span-4 lg:text-right"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/info/complex" target="_blank" rel="noopener noreferrer" class="btn-ghost">Open sunlight simulation <span class="material-symbols-outlined text-base">open_in_new</span></a></div>
-            </div>
-            <div class="h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="Sunlight simulation screen album">
-              <figure class="w-[88vw] max-w-[680px] shrink-0 border border-hairline bg-bg-primary sm:w-[70vw] lg:w-[600px]"><div class="media-frame aspect-[16/9] border-b border-hairline bg-white"><img loading="lazy" src="../../../assets/images/godeok-sunlight-shadow-live.png" alt="Time slider showing shadows from the complex and neighboring buildings"/></div><figcaption class="p-4"><div class="kicker kicker-cyan">01 / shadow playback</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Choose a date, scrub from 00:00 to 23:59, or press play to watch shadows follow the sun. Neighboring occluders can be included or excluded for comparison.</p></figcaption></figure>
-              <figure class="w-[88vw] max-w-[680px] shrink-0 border border-hairline bg-bg-primary sm:w-[70vw] lg:w-[600px]"><div class="media-frame aspect-[16/9] border-b border-hairline bg-white"><img loading="lazy" src="../../../assets/images/godeok-sunlight-heatmap-live.png" alt="Daily sunlight heatmap across the complex facades and ground"/></div><figcaption class="p-4"><div class="kicker kicker-cyan">02 / cumulative heatmap</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Ten-minute samples color facades and ground on a 0–16 hour scale. Blue marks shorter direct-sun exposure; yellow and red mark surfaces exposed for longer.</p></figcaption></figure>
-              <figure class="w-[88vw] max-w-[680px] shrink-0 border border-hairline bg-bg-primary sm:w-[70vw] lg:w-[600px]"><div class="media-frame aspect-[16/9] border-b border-hairline bg-white"><img loading="lazy" src="../../../assets/images/godeok-sunlight-point-live.png" alt="Point measurement showing total direct sunlight and sun shade night intervals"/></div><figcaption class="p-4"><div class="kicker kicker-cyan">03 / point measurement</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Selecting a point shows total direct sun, the longest continuous period, and its sun, shade, and night intervals from 00:00 to 24:00.</p></figcaption></figure>
-            </div>
-            <div class="mt-6 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">01 / sun position</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">NOAA/Meeus calculations supply KST solar altitude and azimuth to the Three.js lighting and shadow system.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">02 / surface sampling</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Facade samples are spaced about 3 m apart and ground samples about 4 m. A Worker processes ten-minute steps without blocking camera input.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">03 / nearby occlusion</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Occlusion can include all 17 buildings plus nearby buildings and shop volumes. Some surrounding heights and positions rely on public-data assumptions.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">04 / boundary</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">This is a pre-move comparison aid, not a legal sunlight, indoor daylight, weather, tree, terrain, irradiance, or energy assessment.</p></div>
-            </div>
-          </article>
-          <div class="mt-6 grid gap-6 md:grid-cols-2">
-            <article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="media-frame aspect-[16/10] border-b border-hairline"><img loading="lazy" src="../../../assets/images/godeok-03-complex-walk-minimap-local-qa.png" alt="First-person and drone navigation with a minimap"/></div><div class="p-5"><div class="kicker kicker-cyan">// walk / drone</div><h3 class="mt-2 font-display font-bold text-text-primary">Ground to B2 without a scene break</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Keyboard and touch input, collisions, ramp elevation, and a minimap support walking and drone movement on desktop and mobile.</p></div></article>
-            <article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="media-frame aspect-[9/16] border-b border-hairline bg-white"><img loading="lazy" class="object-contain" src="../../../assets/images/godeok-07-showroom-mobile-local-qa.png" alt="Rotating a 59B unit model on a mobile viewport"/></div><div class="p-5"><div class="kicker kicker-cyan">// mobile</div><h3 class="mt-2 font-display font-bold text-text-primary">The same model on a narrow screen</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Rotation, zoom, room presets, and first-person controls were adapted for touch input.</p></div></article>
-          </div>
+      <div class="case-links"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/" target="_blank" rel="noopener noreferrer">Visit the community<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a href="https://xn--3-9y5e2u86qrpal18gcld.com/info/complex" target="_blank" rel="noopener noreferrer">Explore in 3D<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a href="#android">Android app<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a><a href="#video">Watch tour<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div>
+      <div class="case-gallery" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Aerial view">
+          <figure class="case-gallery__item" data-capture="aerial">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/aerial.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/aerial.png" width="1200" height="585" loading="eager" alt="Apartment buildings, green spaces, playgrounds and perimeter roads seen from above the plaza at Godeok Gangil 3"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Godeok Gangil 3 from above</h3><p>The view from above the plaza shows the green spaces and playgrounds between buildings and the roads around the complex.</p></figcaption>
+          </figure>
         </div>
       </div>
+      <p class="case-status">I built this model from drawings for people preparing to move into the complex. It’s not an official SH model home or a survey of the finished buildings.</p>
     </section>
 
-    <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ MODEL PIPELINE ]</span><span class="kicker text-text-secondary">25 TYPES / GLB</span><span class="line"></span></div>
-      <div class="grid gap-8 lg:grid-cols-12"><div class="lg:col-span-5"><div class="kicker mb-4">// floorplan-3d</div><h2 class="display-section text-text-primary">Fix the source once,<br/>not 25 times downstream.</h2><p class="mt-5 text-[15px] leading-[1.85] text-text-secondary">AI-assisted and manual analysis produces structured JSON. Pydantic and geometry checks validate it, a floor-by-floor Tkinter view supports review, and Python emits GLB files and reports. The generator itself does not claim to read drawings or convert DWG automatically.</p></div><div class="lg:col-span-7 grid gap-px bg-hairline border border-hairline sm:grid-cols-2"><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">01 / input</div><div class="font-display font-bold text-text-primary">Structured JSON</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Rooms, walls, openings, fixtures, stairs, and inner dimensions.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">02 / review</div><div class="font-display font-bold text-text-primary">Pydantic · Shapely · Tkinter</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Missing data, intersections, and floor geometry are checked against the original plans.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">03 / build</div><div class="font-display font-bold text-text-primary">Trimesh · NumPy · Pillow</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Composite floors, wall openings, and embedded Korean labels are packaged as GLB.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">04 / delivery</div><div class="font-display font-bold text-text-primary">25-type catalog</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">The plan viewer, site instances, showroom, and planner share the same models.</p></div></div></div>
+    <nav class="case-contents" aria-label="In this project">
+      <div class="case-contents__inner">
+        <a href="#complex">3D site</a>
+        <a href="#walk">Parking and paths</a>
+        <a href="#first-person">First-person view</a>
+        <a href="#metaverse">Metaverse</a>
+        <a href="#sunlight">Sunlight</a>
+        <a href="#planner">Planner</a>
+        <a href="#sharing">Shared layouts</a>
+        <a href="#airflow">Airflow</a>
+        <a href="#community">Community</a>
+        <a href="#android">Android</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#operating-data">Usage</a>
+        <a href="#video">Video</a>
+      </div>
+    </nav>
+
+    <section id="complex" class="case-section">
+      <p class="kicker kicker-cyan mb-4">01 · Site and floor plans</p>
+      <h2 class="case-section__heading">Which way does the living room face?</h2>
+      <p class="case-section__copy">I could find a building on the site plan, but I couldn’t tell which street I’d see from the living room. I aligned the site plan, building floor plans and apartment drawings in a single coordinate system. I can now pick any of the 1,305 homes and see where its windows face in relation to the surrounding streets and buildings.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Site plan, apartments and model homes">
+          <figure class="case-gallery__item" data-capture="complex">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/complex.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/complex.png" width="1440" height="1060" loading="lazy" alt="3D site plan with access roads and neighboring buildings"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Roads into the complex</h3><p>I included the surrounding buildings and roads to show how to approach the complex. Selecting a building and floor moves the camera there.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="cutaway">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/cutaway.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/cutaway.png" width="1440" height="900" loading="lazy" alt="Exposed floor showing apartments facing the street and the courtyard"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>One floor at a time</h3><p>Hiding the floors above the one I picked reveals which homes face the street and which look into the courtyard.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="unit">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/unit.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/unit.png" width="1440" height="1060" loading="lazy" alt="Rooms with translucent walls and color-coded floors"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>From the front door to the living room</h3><p>Rooms overlap when viewed at an angle. I made the walls translucent and gave each room a different floor color so the route through the apartment stays visible.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="dimensions">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/dimensions.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/dimensions.png" width="1536" height="960" loading="lazy" alt="Overhead view of plan 59G with interior wall-to-wall measurements for each room"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Room dimensions in 59G</h3><p>To see whether furniture will fit, I need the distance between the inside faces of the walls. Those are the measurements I marked on the plan.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="showroom">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/showroom.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/showroom.png" width="1440" height="1060" loading="lazy" alt="A bed and dining table in a furnished 49A apartment for two"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>A 49A layout for two</h3><p>This example shows where a bed and dining table might fit. Residents can bring a furnished model home into the planner and rearrange the furniture.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="lod">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/lod.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/lod.png" width="1700" height="1300" loading="lazy" alt="Comparison of the outlines and window positions on two versions of Building 302 from two angles"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Building 302 at a distance</h3><p>I compared the outlines and window positions from two angles. Preserving the corners and projections in the simpler model helped me tell one building from another at a distance.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>One model per floor plan</h3><p>I recorded the walls, doors, windows, stairs and interior dimensions for each plan. I used Pydantic and Shapely in Python to catch omissions and overlaps, checked the geometry against the drawings and exported it as GLB. The site and apartment viewers, model homes and planner all use the same models.</p></div>
+        <div><h3>Keeping passageways in view</h3><p>When I drew distant buildings as boxes, a passage looked like a solid wall until I was almost at the entrance. I split the geometry into apartments, shared spaces and roofs. I batched the 1,128 shapes into a single draw call for distant buildings and loaded the detailed model only for the nearest one.</p></div>
+      </div>
     </section>
 
-    <section class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ MOVE-IN TOOLS ]</span><span class="kicker text-accent-cyan">SHOWROOM / PLANNER</span><span class="line"></span></div>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <article class="card ticks overflow-hidden lg:col-span-2"><span class="tr"></span><span class="bl"></span><div class="grid lg:grid-cols-2"><div class="media-frame aspect-[16/9] border-b border-hairline lg:border-b-0 lg:border-r"><img loading="lazy" src="../../../assets/images/godeok-live-showroom-49a-family.jpg" alt="Whole-home view of the 49A family showroom layout"/></div><div class="media-frame aspect-[16/9] border-b border-hairline lg:border-b-0"><img loading="lazy" src="../../../assets/images/godeok-live-showroom-49a-living.jpg" alt="First-person living-room view of the 49A showroom"/></div></div><div class="p-5"><div class="kicker kicker-cyan">// 25 types × 2 layouts</div><h3 class="mt-2 font-display font-bold text-lg text-text-primary">50 virtual showroom layouts</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Every unit type has family and two-person examples, with whole-home views, room presets, first-person movement, and evening lighting.</p></div></article>
-          <article class="min-w-0 lg:col-span-2 border-y border-hairline py-8">
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div class="lg:col-span-8"><div class="kicker kicker-amber">// my furniture</div><h3 class="mt-2 font-display text-2xl font-bold text-text-primary">My furniture planner, in the order people use it.</h3><p class="mt-3 max-w-3xl text-[14px] leading-[1.8] text-text-secondary">Choose a unit type and mirrored direction, create a document, enter real furniture dimensions, then check finishes and walking space. Guest work auto-saves in the current browser. Signed-in documents stay private in the account and can be edited from another device.</p></div>
-              <div class="lg:col-span-4 lg:text-right"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner" target="_blank" rel="noopener noreferrer" class="btn-ghost">Open furniture planner <span class="material-symbols-outlined text-base">open_in_new</span></a></div>
-            </div>
-            <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="Furniture planner screen album">
-              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" target="_blank" rel="noopener noreferrer" title="View original image"><img loading="lazy" width="1440" height="900" src="../../../assets/images/godeok-furniture-catalog-dec2026-local-qa.png" alt="Chair catalog beside the 59A plan, with separate cantilever, office, lounge, and compact lounge chair models"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h4 class="font-display text-lg font-bold text-text-primary">105 furniture and appliance assets</h4><p class="mt-2 text-base leading-7 text-text-secondary">Models from the left-hand catalog can be added to the plan. This screen shows part of the chair category; 105 is the total GLB count across furniture and appliances. All files passed browser decoding and the deployed-file comparison.</p><p class="mt-3 text-sm leading-6 text-text-muted">Local model-integration check, December 4, 2026.</p></figcaption></figure>
-              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-planner-editor-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the 3D editor screenshot" title="View original image"><img loading="lazy" width="1248" height="720" src="../../../assets/images/godeok-planner-editor-retake.jpg" alt="Complete 49A furniture layout with a bed wardrobe sofa dining table and desk, with the living-room sofa selected"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">01 / complete layout</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">The bed and wardrobe, living-room sofa, and small-room desk are visible together. The selected sofa outline and dimensions panel show which object is being edited.</p></figcaption></figure>
-              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-planner-properties-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the dimension-editing screenshot" title="View original image"><img loading="lazy" width="1248" height="720" src="../../../assets/images/godeok-planner-properties-retake.jpg" alt="Top view of the whole home beside the selected sofa dimensions of 2100 by 900 by 850 mm"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">02 / plan and dimensions</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Top view makes furniture spacing easier to inspect. This sofa is set to 2,100 × 900 × 850 mm; the properties panel accepts real product dimensions and position.</p></figcaption></figure>
-              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-planner-finishes-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the living-room finish screenshot" title="View original image"><img loading="lazy" width="1248" height="720" src="../../../assets/images/godeok-planner-finishes-retake.jpg" alt="Walnut wood finish applied to the selected living-room floor beside the material samples and color palette"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">03 / living-room finish</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Walnut is applied only to the living room, leaving the other rooms unchanged. Pattern and color can be edited separately, or the selection can expand to a floor or the whole home.</p></figcaption></figure>
-              <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-planner-library-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the two saved layouts screenshot" title="View original image"><img loading="lazy" width="1234" height="712" src="../../../assets/images/godeok-planner-library-retake.jpg" alt="Two browser-saved 49A layouts named for their light-oak and walnut living-room finishes"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">04 / two saved options</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">A copy keeps two living-room finishes as separate layouts. Either can be reopened or duplicated from the list, and JSON export carries the work to another browser.</p></figcaption></figure>
-              <figure class="planner-portrait border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-planner-mobile-retake.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the mobile properties screenshot" title="View original image"><img loading="lazy" width="390" height="844" src="../../../assets/images/godeok-planner-mobile-retake.jpg" alt="Live mobile planner with the living-room sofa selected and its dimensions visible in the properties sheet"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><div class="kicker kicker-cyan">05 / mobile properties</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">The same layout is open with the sofa selected. Its model, name, and dimensions can be edited below the 3D selection; closing the sheet restores the full workspace.</p></figcaption></figure>
-            </div>
-            <div class="mt-6 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">01 / documents</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Create a layout from 49A through the 59I duplex, including mirrored plans. Guests use browser storage; signed-in users keep private account documents.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">02 / editing</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Move, rotate, resize, enter dimensions, snap by 10 mm and 15°, multi-select, group, duplicate, lock, undo, and redo.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">03 / checks and finishes</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Placement rules catch invalid areas and collisions. Floors and walls can be finished by room, floor, or the whole home.</p></div>
-              <div class="bg-bg-primary p-5"><div class="kicker kicker-cyan">04 / continue elsewhere</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Walk through the layout, import or export JSON, and save PNG images. Recovery also covers network loss, sign-in renewal, and document conflicts.</p></div>
-            </div>
-          </article>
-          <article class="card ticks overflow-hidden lg:col-span-2"><span class="tr"></span><span class="bl"></span><div class="grid lg:grid-cols-2"><div class="media-frame aspect-[16/10] border-b border-hairline lg:border-b-0 lg:border-r"><img loading="lazy" src="../../../assets/images/godeok-06-metaverse-test-chat-local-qa.png" alt="Metaverse avatars and chat using synthetic QA data"/></div><div class="p-6 lg:p-8"><div class="kicker kicker-amber">// plaza / websocket</div><h3 class="mt-2 font-display font-bold text-lg text-text-primary">Complex metaverse</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Nickname entry, avatar position, and chat synchronize over WebSocket. Bambi answers from tagged FAQ data; Yoni helps users move to a building, floor, and unit. They are not generative AI or LLM chatbots.</p><p class="mt-3 text-[11px] leading-relaxed text-text-muted">Names and messages in this screenshot are synthetic QA data, not resident conversation.</p></div></div></article>
+    <section id="walk" class="case-section">
+      <p class="kicker kicker-cyan mb-4">02 · Parking and paths</p>
+      <h2 class="case-section__heading">From the garage to the building entrance</h2>
+      <p class="case-section__copy">From the drone view, the stairs looked fine. When I tried walking down, my character caught on a step. I kept the steps as drawn but gave the character a separate surface to walk on, with ramps between flat landings. The 3D viewer and the shared plaza use the same paths.</p>
+      <p class="case-section__copy">I mapped 47 connections from ground level to B1 and 29 from B1 to B2. In Building 310, a section of floor was missing from the model between the B2 elevator lobby and the garage. I checked the section drawings and filled in the gap.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Entrances and parking levels">
+          <figure class="case-gallery__item" data-capture="entrance">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/entrance.jpg" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/entrance.jpg" width="1200" height="612" loading="lazy" alt="Lane arrows, barriers and canopy at garage entrance 2 seen from the driver’s seat"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Garage entrance 2</h3><p>I lowered the camera to the driver’s eye level to check the view of the lane arrows and the barriers under the canopy.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="intersection">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/intersection.jpg" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/intersection.jpg" width="1200" height="612" loading="lazy" alt="Overhead view of the roundabout, crosswalks and entry lanes"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The roundabout and crossings</h3><p>I used the overhead view to line up the crosswalks with the sidewalks and the entry lanes where the roads meet.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="b1">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/b1.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/b1.png" width="2340" height="1080" loading="lazy" alt="Color-coded parking zones and aisles on the first underground level"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Parking on B1</h3><p>Selecting B1 hides the buildings above ground. I used color to distinguish the parking zones from the aisles between them.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="b2">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/b2.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/b2.png" width="2340" height="1080" loading="lazy" alt="Parking spaces, aisles and connecting ramps on the second underground level"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The ramps to B2</h3><p>The spaces and aisles follow a different layout on B2. Switching levels without moving the camera makes the connecting ramps easier to find.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="lobby">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/lobby.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/lobby.png" width="1200" height="585" loading="lazy" alt="Steps, railings and tactile paving outside the entrance to Building 302"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The entrance to Building 302</h3><p>At eye level, the individual steps and tactile paving by the door are visible. The character walks up a smooth ramp that follows the stairs.</p></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="airflow" class="relative mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ AIRFLOW ]</span><span class="kicker text-text-secondary">THREE.JS / WEBASSEMBLY / WORKER</span><span class="line"></span></div>
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8"><h2 class="display-section text-text-primary">Airflow and temperature,<br/>in the layout being edited.</h2><p class="mt-5 max-w-3xl text-base leading-8 text-text-secondary">I map the editor's 3D scene to a calculation grid and connect a WebAssembly solver inside a Web Worker. Air-conditioner and ceiling-fan settings, plus door and window openings, can change while the calculation runs. Results stay in the same scene, camera, and floor instead of a separate analysis screen.</p></div>
-        <div class="lg:col-span-4 lg:text-right"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner?tool=airflow" target="_blank" rel="noopener noreferrer" class="btn-ghost">Open airflow calculation <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span></a></div>
-      </div>
-      <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="Airflow and temperature screen album">
-        <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-airflow-ac-local-qa.png" target="_blank" rel="noopener noreferrer" title="View original image"><img loading="lazy" width="1536" height="960" src="../../../assets/images/godeok-airflow-ac-local-qa.png" alt="59A layout with two ceiling air conditioners, airflow particles, and temperature controls for a horizontal slice"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">Two air conditioners and a horizontal slice</h3><p class="mt-2 text-base leading-7 text-text-secondary">Air particles appear around the two ceiling units. The right panel shows temperature display, a horizontal slice at 1.1 m, and particle visibility enabled together.</p></figcaption></figure>
-        <figure class="border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-airflow-fan-local-qa.png" target="_blank" rel="noopener noreferrer" title="View original image"><img loading="lazy" width="1536" height="960" src="../../../assets/images/godeok-airflow-fan-local-qa.png" alt="Selected ceiling fan with upward high-speed settings and airflow particles around the model"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">Ceiling-fan direction and speed</h3><p class="mt-2 text-base leading-7 text-text-secondary">The selected fan runs upward at high speed. Its model label and property values appear beside the surrounding flow. The fan circulates air without adding heating or cooling output.</p></figcaption></figure>
-      </div>
-      <div class="planner-album h-scroll mt-8 flex w-full min-w-0 max-w-full gap-4 overflow-x-auto pb-4" data-h-drag aria-label="Mobile device settings and calculation results screen album">
-        <figure class="planner-portrait border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-airflow-mobile-settings-local-qa.png" target="_blank" rel="noopener noreferrer" title="View original image"><img loading="lazy" width="1080" height="2340" src="../../../assets/images/godeok-airflow-mobile-settings-local-qa.png" alt="Mobile four-way air-conditioner selection with outlet arrows and cooling settings of 26 degrees and medium airflow"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">Device settings on mobile</h3><p class="mt-2 text-base leading-7 text-text-secondary">Outlet arrows and the selected four-way unit's properties are visible together. This example uses cooling at 26°C and medium airflow of 840 m³/h.</p></figcaption></figure>
-        <figure class="planner-portrait border border-hairline bg-bg-primary"><a class="planner-capture" href="../../../assets/images/godeok-airflow-mobile-results-local-qa.png" target="_blank" rel="noopener noreferrer" title="View original image"><img loading="lazy" width="1080" height="2340" src="../../../assets/images/godeok-airflow-mobile-results-local-qa.png" alt="Mobile airflow calculation at four-times speed with simulated time, average temperature, temperature range, and maximum air speed"/><span class="capture-zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a><figcaption class="p-4"><h3 class="font-display text-lg font-bold text-text-primary">Elapsed simulation and results</h3><p class="mt-2 text-base leading-7 text-text-secondary">The 4× fast mode shows average temperature, temperature range, and maximum air speed. The displayed 28.4°C and 2.39 m/s are example calculations for this layout, not measurements or accuracy claims.</p></figcaption></figure>
-      </div>
-      <p class="mt-4 text-sm leading-7 text-text-muted">Desktop captures are from a November 24, 2026 local release candidate; mobile captures are from the December 4 model-integration check. The desktop images demonstrate calculation behavior; the December images show replacement assets and mobile controls.</p>
-      <div class="mt-8 grid gap-6 border-y border-hairline py-6 md:grid-cols-3">
-        <div><h3 class="font-display text-lg font-bold text-text-primary">Connect editing and calculation</h3><p class="mt-3 text-base leading-7 text-text-secondary">Furniture and opening states share the layout document. Runtime changes are confirmed by the Worker before the UI applies them; changes requiring a new grid use a separate calculation.</p></div>
-        <div><h3 class="font-display text-lg font-bold text-text-primary">Keep state when changing speed</h3><p class="mt-3 text-base leading-7 text-text-secondary">Switching between 1× precise and 4× fast preserves simulated time and the temperature field. Returning to furniture editing pauses the calculation; unchanged conditions allow it to resume.</p></div>
-        <div><h3 class="font-display text-lg font-bold text-text-primary">A reference for layout comparisons</h3><p class="mt-3 text-base leading-7 text-text-secondary">This compares the supplied room and device assumptions. Temperature-prediction accuracy has not been validated against indoor measurements. It does not replace product-performance verification or equipment design.</p></div>
+    <section id="first-person" class="case-section">
+      <p class="kicker kicker-cyan mb-4">03 · First-person view</p>
+      <h2 class="case-section__heading">Walking into apartment 706</h2>
+      <p class="case-section__copy">In the corridor, I need to know which apartment I’m standing in front of. Once inside, I need to know which room is ahead. I made the map switch when I step through the doorway, so it still shows the corridor while I look in from outside.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Walking on mobile and entering apartment 706 in Building 302 on desktop">
+          <figure class="case-gallery__item" data-capture="walk-street">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/walk-street.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/walk-street.png" width="2340" height="1080" loading="lazy" alt="First-person view of the buildings across the road, with a joystick on the left and a drone button on the right"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Walking on a phone</h3><p>I use the joystick on the left to walk. If I lose my bearings, the drone button on the right gives me a view of the whole complex.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="walk-706-door">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/walk-706-door.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/walk-706-door.png" width="1332" height="1079" loading="lazy" alt="The door to apartment 706 in Building 302 with an option to enter at the bottom of the screen"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Outside apartment 706</h3><p>At the end of the corridor in Building 302, looking at the door to apartment 706 brings up the option to enter.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="walk-706-open">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/walk-706-open.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/walk-706-open.png" width="1332" height="1079" loading="lazy" alt="Open apartment door with the entryway ahead and the shared corridor still on the map"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Looking in from the corridor</h3><p>I can see the entryway and the hall beyond it. The map in the upper right still shows the shared corridor because I haven’t stepped inside yet.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="walk-706-inside">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/walk-706-inside.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/walk-706-inside.png" width="1332" height="1079" loading="lazy" alt="Map of floor plan 49H with an arrow showing the direction of view inside the apartment"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Inside the 49H apartment</h3><p>As I cross the threshold, the map switches to the 49H floor plan. The arrow shows which room I’m facing.</p></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ SIMULATION ]</span><span class="kicker text-text-secondary">GATE / VEHICLE / PEDESTRIAN</span><span class="line"></span></div>
-      <div class="grid gap-8 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-7 card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>B0 vs G1</span><span class="text-text-muted">10 PAIRED RUNS</span></div><div class="media-frame aspect-[16/9] border-b border-hairline"><img loading="lazy" src="../../../assets/images/godeok-live-simulation-comparison.jpg" alt="Side-by-side B0 baseline and G1 gate setback traffic-assumption runs"/></div><div class="p-5 text-[12px] leading-relaxed text-text-muted">The QA screen compares baseline and alternative scenarios with the same synthetic demand schedule. It does not demonstrate a real traffic forecast or field improvement.</div></div>
-        <div class="lg:col-span-5"><div class="kicker mb-4">// independent browser experiment</div><h2 class="display-section text-text-primary">Change a gate assumption<br/>and run it again.</h2><p class="mt-5 text-[15px] leading-[1.85] text-text-secondary">Vehicle and pedestrian paths follow the drawing-based road and sidewalk geometry. A Web Worker computes gate service, merges, conflicts, and residual queues. B0 is compared with three alternatives: O1 pre-registration, G1 gate setback, and G2 entry separation, using identical demand across 10 or 30 paired runs. G3 pedestrian access is a concept scene, excluded from quantitative comparisons.</p><div class="mt-6 border border-accent-amber/30 bg-accent-amber/5 p-5"><div class="kicker kicker-amber">// scope</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">This is an explanatory assumption experiment based on design documents. It does not predict congestion, signals, accident probability, or a safety grade.</p></div></div>
+    <section id="metaverse" class="case-section">
+      <p class="kicker kicker-cyan mb-4">04 · Metaverse plaza</p>
+      <h2 class="case-section__heading">Two guides for visitors exploring on their own</h2>
+      <p class="case-section__copy">I used WebSockets to send avatar positions and chat messages so people could meet and walk around the complex together. For anyone exploring alone, I added two guides. Yoni helps visitors find an apartment, and Bambi answers questions about the complex.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Avatars, plaza guides and apartment selection">
+          <figure class="case-gallery__item" data-capture="plaza-android">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/plaza-android.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/plaza-android.png" width="2340" height="1080" loading="lazy" alt="An avatar between Yoni and Bambi in the Android plaza, with a map and level controls"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Yoni and Bambi on Android</h3><p>The two guides stand next to my avatar. I can check my position on the map and use the buttons at the bottom to switch between ground level, B1 and B2.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="plaza">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/plaza.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/plaza.png" width="1200" height="585" loading="lazy" alt="View from behind an avatar approaching Yoni beside the parking spaces"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Following my avatar</h3><p>The camera follows my avatar through the plaza. Here I’ve walked up to Yoni by the parking spaces.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="plaza-questions">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/plaza-questions.jpg" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/plaza-questions.jpg" width="1440" height="900" loading="lazy" alt="Bambi’s panel with four groups of common questions about the complex"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Questions for Bambi</h3><p>I grouped the questions into four topics: applications; payments, loans and taxes; floor plans, amenities and daily life; and rules on ownership, occupancy and resale.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="plaza-apartment">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/plaza-apartment.jpg" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/plaza-apartment.jpg" width="1440" height="900" loading="lazy" alt="Yoni’s menu for choosing a building, floor and apartment number"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Finding an apartment with Yoni</h3><p>To look around a home in another building, I talk to Yoni and pick the building, floor and apartment number. Yoni takes me there.</p></figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="mt-8 grid gap-6 lg:grid-cols-2"><article class="card ticks overflow-hidden"><span class="tr"></span><span class="bl"></span><div class="media-frame aspect-[9/16] max-h-[620px] border-b border-hairline bg-black"><img loading="lazy" class="object-contain" src="../../../assets/images/godeok-09-monthly-calculator-dark-local-qa.png" alt="Mobile monthly housing-cost calculator"/></div><div class="p-5"><div class="kicker kicker-cyan">// calculator</div><h3 class="mt-2 font-display font-bold text-text-primary">Housing-cost and asset references</h3><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Users can adjust sale and expansion cost, converted deposit, land rent, loan interest, and other monthly spending. It is not a final eligibility or lending decision.</p></div></article><article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="kicker kicker-cyan">// traffic information</div><h3 class="mt-3 font-display text-xl font-bold text-text-primary">Nearby traffic information</h3><p class="mt-3 text-[14px] leading-[1.8] text-text-secondary">MapLibre/OpenFreeMap presents road conditions, CCTV lists and official viewers, favorites, and shareable camera positions. Provider-specific adapters, shared cache, and monthly quota ledgers retain source timestamps and provenance.</p><div class="mt-6 grid gap-px border border-hairline bg-hairline sm:grid-cols-2"><div class="bg-bg-primary p-4"><div class="kicker">provider</div><div class="mt-2 font-display font-bold text-text-primary">TOPIS · ITS · GITS · UTIC</div></div><div class="bg-bg-primary p-4"><div class="kicker">boundary</div><div class="mt-2 text-[12px] leading-relaxed text-text-secondary">Where permitted, the browser receives video from the provider; the NAS is not a blanket video relay.</div></div></div></article></div>
+    </section>
+
+    <section id="sunlight" class="case-section">
+      <p class="kicker kicker-cyan mb-4">05 · Sunlight</p>
+      <h2 class="case-section__heading">Which building blocks the winter sun?</h2>
+      <p class="case-section__copy">I set the date to December 22 and picked apartment 101 in Building 314. The heatmap showed which parts of the complex got the least sun. Inside, I could see how far sunlight reached across the living room floor. Selecting a time when the window was in shade highlighted the building responsible in orange.</p>
+      <div class="case-links"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/info/complex" target="_blank" rel="noopener noreferrer">Open the 3D viewer<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Site and apartment heatmaps">
+          <figure class="case-gallery__item" data-capture="facade">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/facade.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/facade.png" width="1440" height="900" loading="lazy" alt="Heatmap of direct sunlight on exterior walls, shaded from blue to yellow"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Sun on the exterior walls</h3><p>The colors show how long each part of the wall gets direct sun over the course of a day. Yellow marks longer periods and blue marks shorter ones.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sun-floor">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/sun-floor.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/sun-floor.png" width="2880" height="2200" loading="lazy" alt="Sunlight heatmap across the living room floor of apartment 101 in Building 314"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>How far sunlight reaches indoors</h3><p>A reading at the center of the window tells me little about the back of the room. For apartment 101 in Building 314, I calculated sunlight at points across the floor separately.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sun-blocker">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/sun-blocker.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/sun-blocker.png" width="2400" height="1496" loading="lazy" alt="Building 313 highlighted in orange while it shades the south-facing window from 08:20 to 13:50"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The shadow from Building 313</h3><p>When I selected 08:20 to 13:50, Building 313 turned orange. It blocks the south-facing living room window throughout that interval.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <h3 class="mt-10 text-lg font-bold text-text-primary">The west window got 40 more minutes of sun</h3>
+      <p class="case-section__copy">In the model, the south-facing window got 3 hours 10 minutes of direct sun and the west-facing window in the same room got 3 hours 50 minutes. I added comparisons across floors and seasons for a given window. The browser generates a two-page PDF with the room totals and comparison tables.</p>
+      <div class="case-gallery case-gallery--mobile sun-reports" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Window comparisons and exported report">
+          <figure class="case-gallery__item" data-capture="south">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/south.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/south.png" width="1185" height="1527" loading="lazy" alt="December 22 sunlight times for the south-facing window and a list of buildings casting shadows"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The south-facing window</h3><p>On December 22, the center of this window gets 3 hours 10 minutes of direct sun in the model. The list shows which building casts each shadow and when.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="west">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/west.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/west.png" width="1185" height="1395" loading="lazy" alt="West-facing window with 3 hours 50 minutes of direct sun and 1 hour 50 minutes in the shadow of Building 313"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The west window in the same room</h3><p>The estimate rises to 3 hours 50 minutes of direct sun at the west-facing window. Building 313 blocks it for 1 hour 50 minutes.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="floors">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/floors.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/floors.png" width="1185" height="1257" loading="lazy" alt="Comparison of direct sunlight at the same window position on floors 1 and 8"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The same window on different floors</h3><p>Keeping the window position and orientation fixed, I got 3 hours 10 minutes of sun on floor 1 and 8 hours 40 minutes on floor 8.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="seasons">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/seasons.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/seasons.png" width="1185" height="906" loading="lazy" alt="Direct sun at the south-facing window on both equinoxes and both solstices"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Spring and summer sunlight</h3><p>I compared both equinoxes and solstices. Although the summer solstice has the longest day, this south-facing window gets more direct sun at the spring equinox.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sun-rooms">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/sun-rooms.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/sun-rooms.png" width="1323" height="1871" loading="lazy" alt="First PDF page with daylight scores, total sunlight and longest continuous exposure by room"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Sunlight by room</h3><p>Several short spells of sun can add up to one long stretch. I included both the daily total and the longest uninterrupted period alongside each room’s daylight score on the first page.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sun-summary">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/sun-summary.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/sun-summary.png" width="1323" height="1871" loading="lazy" alt="Second PDF page with the selected window, buildings casting shadows and comparisons by floor and season"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Comparing apartments</h3><p>The second page identifies the window and the buildings that shade it. It includes the floor and season tables so residents can compare two apartments side by side.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="case-status">The shadows move as I change the date or time. For the daily total, I calculate the sun’s position every ten minutes and check whether a building blocks it. I estimated the heights of some nearby buildings and left out weather and trees, so I use these figures to compare conditions within the model.</p>
+    </section>
+
+    <section id="planner" class="case-section">
+      <p class="kicker kicker-cyan mb-4">06 · Furniture planner</p>
+      <h2 class="case-section__heading">Walking through a furnished apartment</h2>
+      <p class="case-section__copy">I found it hard to judge where to put the first piece of furniture on an empty plan. I made two layouts for each of the 25 plans, one for two people and one for a family. From any of those 50 starting points, I can move the bed and dining table, open the entryway partition and walk in at eye level.</p>
+      <div class="case-links"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner" target="_blank" rel="noopener noreferrer">Open the planner<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Furniture, appliances and entryway partitions">
+          <figure class="case-gallery__item" data-capture="editor">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/editor.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/editor.png" width="1440" height="1060" loading="lazy" alt="Furniture color controls on the right and a wall opacity slider above the floor plan"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Seeing past a wall</h3><p>Selecting a piece opens its color controls on the right. If a wall blocks the view, I can make it transparent without moving the camera.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="catalog">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/catalog.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/catalog.png" width="1440" height="900" loading="lazy" alt="Catalog previews of side-by-side and stacked washers and dryers"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Where the washer and dryer fit</h3><p>Stacking the machines changes how much floor space they take up. The previews show both arrangements before I put them in the room.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="doors">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/doors.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/doors.png" width="1440" height="900" loading="lazy" alt="Six entryway partitions, including sliding, hinged and folding doors"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Six ways to divide the entryway</h3><p>Sliding, hinged and folding doors need different clearances. I can adjust the width and opening direction of each partition to fit the entrance.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="slide">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/slide.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/slide.png" width="1440" height="900" loading="lazy" alt="Sliding door panels gathered to one side of the entryway with the passage open"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Clearance with the door open</h3><p>I reversed the opening direction to see where the sliding panels would stack and how much room I’d have to walk through.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>115 items in the planner</h3><p>I set the dimensions and pivot point for each of the 109 furniture and appliance models. Entryways vary in width, so I wrote code that rebuilds the panels and frames for all six types of partition whenever the dimensions change.</p></div>
+        <div><h3>Checking the fit</h3><p>When a piece snaps to a wall, the editor checks whether it crosses a room boundary or overlaps other furniture. I can move pieces as a group, change the floor and wall finishes, then export an image or a JSON file I can edit later.</p></div>
+      </div>
+    </section>
+
+    <section id="sharing" class="case-section">
+      <p class="kicker kicker-cyan mb-4">07 · Shared layouts</p>
+      <h2 class="case-section__heading">What do neighbors see while I’m editing?</h2>
+      <p class="case-section__copy">I tested sharing with an L-shaped desk in plan 49I. I wanted the short side to switch ends while the long edge stayed against the wall. Rotating the desk would move both sides, so I flipped its local X axis instead. That kept its position and rotation intact.</p>
+      <p class="case-section__copy">Sharing saves a separate copy. If I move the desk again, verified neighbors still see the previous layout until I share it again. I tested this with two accounts. I mirrored the desk on a Galaxy A25, saved and shared the layout, then visited from the other account to check the orientation.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Mirroring a desk in 49I and visiting the shared apartment">
+          <figure class="case-gallery__item" data-capture="desk-before">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/desk-before.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/desk-before.png" width="2201" height="995" loading="lazy" alt="An L-shaped desk selected against a wall in plan 49I on a Galaxy A25"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The desk in 49I</h3><p>I selected the desk on a Galaxy A25. Rotating it to switch the short side would also pull the long edge away from the wall.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="desk-after">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/desk-after.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/desk-after.png" width="2201" height="995" loading="lazy" alt="Mirrored desk in 49I with its long edge still against the same wall"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The mirrored desk in 49I</h3><p>I tapped the mirror control at the bottom. The short side switched ends without changing the desk’s position or angle.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="desk-properties">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/desk-properties.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/desk-properties.png" width="2201" height="995" loading="lazy" alt="Mirror setting in the properties panel for the selected desk"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Saving the mirror setting</h3><p>I store the setting with each piece in the layout. It stays with the desk when I duplicate it or reopen the layout.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="visit">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/visit.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/visit.png" width="2201" height="995" loading="lazy" alt="The same mirrored desk in the shared 49I layout for apartment 809 in Building 302"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Visiting from another account</h3><p>I opened apartment 809 in Building 302 from the second test account. In the shared 49I layout, the short side of the desk was still on the same end.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="airflow" class="case-section">
+      <p class="kicker kicker-cyan mb-4">08 · Airflow and temperature</p>
+      <h2 class="case-section__heading">Would the air conditioner blow directly onto the bed?</h2>
+      <p class="case-section__copy">When I moved the bed, I wanted to see whether it was in the path of the cool air. I mapped the walls, furniture, doors and windows from the planner onto a simulation grid. With the AC and ceiling fan running, I can watch particles trace the airflow or check the temperature at a particular height.</p>
+      <div class="case-links"><a href="https://xn--3-9y5e2u86qrpal18gcld.com/planner?tool=airflow" target="_blank" rel="noopener noreferrer">Open the airflow simulator<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Equipment controls and calculation results">
+          <figure class="case-gallery__item" data-capture="climate">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/climate.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/climate.png" width="1440" height="1060" loading="lazy" alt="Indoor and outdoor temperature, wind speed and wind direction controls beside the apartment layout"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Initial conditions</h3><p>I set the starting indoor temperature, outdoor temperature, wind speed and wind direction in the panel on the right. The view stays where I left it in the planner.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ceiling-ac">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/ceiling-ac.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/ceiling-ac.png" width="1540" height="970" loading="lazy" alt="Arrows showing the direction of airflow from the ceiling-mounted AC unit"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Where the AC points</h3><p>The arrows follow the ceiling unit as I turn it, so I can tell when the outlets point toward the bed.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="fan">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/fan.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/fan.png" width="1540" height="970" loading="lazy" alt="Ceiling fan set to draw air upward"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Upward airflow</h3><p>The ceiling fan draws air up and mixes it through the room. I modeled that circulation without adding any cooling capacity.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="air-slice">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/air-slice.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/air-slice.png" width="1440" height="960" loading="lazy" alt="Overhead temperature map at a single height after a simulation at 4× speed"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Temperature at different heights</h3><p>I ran this simulation at 4× speed and took a horizontal slice through the result. Moving the slice up or down shows how the temperature varies with height in the same room.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>Opening a window during a run</h3><p>The WebAssembly solver runs in a Web Worker. If I open a window or door, or adjust the airflow, the solver uses the new conditions from that point on. Switching between 1× and 4× preserves both elapsed time and the temperature field.</p></div>
+        <div><h3>What the model can tell me</h3><p>I use it to compare AC positions and fan directions in the same apartment. I haven’t checked the predicted temperatures against measurements from a finished home.</p></div>
+      </div>
+    </section>
+
+    <section id="community" class="case-section">
+      <p class="kicker kicker-cyan mb-4">09 · Community</p>
+      <h2 class="case-section__heading">Keeping track of changes to housing notices</h2>
+      <p class="case-section__copy">Each revised notice sent me looking for dates, floor areas and costs all over again. I linked each item to its source document and grouped common questions by topic. On the discussion board, photos and PDFs open inside the post so readers can keep the discussion in view.</p>
+      <div class="case-gallery godeok-album" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Home, questions, costs and schools">
+          <figure class="case-gallery__item" data-capture="home">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/home.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/home.png" width="1440" height="1060" loading="lazy" alt="The 3D viewer and planner alongside notices and upcoming dates on the home page"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Notices and upcoming dates</h3><p>I put new notices and upcoming dates next to the links to the 3D viewer and planner so residents can check them on the way in.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="questions">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/questions.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/questions.png" width="1440" height="930" loading="lazy" alt="Topic, keyword and unread filters for common questions"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Questions I haven’t read</h3><p>I can pick a topic such as contracts or notices, search by keyword and hide questions I’ve already opened.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="cost">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/cost.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/cost.png" width="1440" height="1060" loading="lazy" alt="Monthly housing cost estimate for plan 49A using example prices and loan terms"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Monthly costs for 49A</h3><p>I can compare monthly expenses by changing the purchase price, extension costs, deposit, land rent and loan terms. The amounts shown are examples.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="schools">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/schools.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/schools.png" width="1440" height="1060" loading="lazy" alt="Map of nearby schools and childcare centers alongside a list of distances"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Schools and childcare</h3><p>Choosing a type of school or childcare center updates the map and the list together. The map shows the location and the list gives the distance from the complex.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>Who can share a layout</h3><p>Anyone can read the public information without signing in. Access to shared layouts and the marketplace depends on household verification. Neighbors can send each other messages, answer surveys and submit suggestions.</p></div>
+        <div><h3>Traffic and queues at the gate</h3><p>The map shows road conditions and links to the traffic camera providers. In a separate simulation, I kept vehicle and pedestrian demand fixed to compare preregistration, moving the barrier and separating incoming traffic into lanes.</p></div>
+      </div>
+    </section>
+
+    <section id="android" class="case-section">
+      <p class="kicker kicker-cyan mb-4">10 · Google Play closed testing</p>
+      <h2 class="case-section__heading">Godeok Gangil 3 for Android</h2>
+      <p class="case-section__copy">I built the app in Kotlin and used a WebView to load the same 3D models as the website. The app caches each model on first use. On later visits, it checks file versions and downloads only the files that changed. The app is in closed testing on Google Play.</p>
+      <p class="case-section__copy">On a Galaxy A25, I saved and reopened a guest layout and checked that it stayed on the phone after I signed out. I also started the app offline and tested how it recovered when the connection came back.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Galaxy A25 app screens">
+          <figure class="case-gallery__item" data-capture="guest">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/guest.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/guest.png" width="1080" height="2340" loading="lazy" alt="Android home screen with guest access to notices, the 3D viewer and the planner"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Before signing in</h3><p>Guests can read notices, walk around the complex in 3D and try the furniture planner without creating an account.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="app-3d">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/app-3d.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/app-3d.png" width="1080" height="2340" loading="lazy" alt="Portrait view of the complex with camera controls on the right and level controls below"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>The 3D view in portrait mode</h3><p>I left the center free for rotating and zooming. The camera controls sit on the right, and the buttons for switching between ground level and the garage sit at the bottom.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="app-chair">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/app-chair.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/app-chair.png" width="1080" height="2340" loading="lazy" alt="Chair options below the 59A floor plan on a phone"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Choosing a chair for 59A</h3><p>The furniture list opens below the plan, so I can keep the room in view while I pick a chair.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="app-editor">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/app-editor.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/app-editor.png" width="1080" height="2340" loading="lazy" alt="An empty 49A plan framed by the controls for adding, rotating and aligning furniture"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Starting a 49A layout</h3><p>I placed the controls along the edges so I could add furniture, rotate it and snap it to a wall with my thumb.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="guest-save">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/guest-save.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/guest-save.png" width="1080" height="2340" loading="lazy" alt="A guest layout for plan 49A listed as saved on the phone"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>A layout saved on the phone</h3><p>The list shows one 49A layout saved as a guest. I labeled the storage location to distinguish layouts on the device from those saved to an account.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="retry">
+            <a class="case-capture" data-capture-open href="../../../assets/images/godeok/retry.png" target="_blank" rel="noopener noreferrer" title="Enlarge screenshot">
+              <img src="../../../assets/images/godeok/retry.png" width="1080" height="2340" loading="lazy" alt="Startup screen explaining the connection problem and offering a retry button"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>Starting offline</h3><p>If the app can’t reach the server at startup, it explains why. Once the connection returns, I can retry without closing the app.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering" class="case-section">
+      <p class="kicker kicker-cyan mb-4">11 · Engineering and operations</p>
+      <h2 class="case-section__heading">Retracing steps on a phone</h2>
+      <p class="case-section__copy">People preparing to move in told me how they used the drone view to find their building or tried arranging furniture in the main bedroom. I repeated those steps on a phone to check the touch controls and camera movement.</p>
+      <div class="case-notes">
+        <div><h3>First and repeat visits to the plaza</h3><p>I tested both versions on one Galaxy A25 against the same local server. With two runs per version, the first load averaged 6.81 seconds after the change to distant buildings, down from 8.33 seconds. On repeat visits, the averages barely changed: 1.07 seconds before and 1.09 after, with four runs per version.</p></div>
+        <div><h3>Automated checks and phone tests</h3><p>I automated checks of the coordinates and drone camera transitions for all 1,305 homes. On the phone, I tested sequences of actions: walking, turning, editing a layout, saving it and visiting the shared apartment from a different account.</p></div>
+        <div><h3>Keeping the website and app in sync</h3><p>I run the Node.js service and SQLite database in Docker on a Synology NAS. I compare the files the website and app share before and after deployment. I also test restoring accounts and saved layouts from a database backup.</p></div>
+        <div><h3>Where a notification leads</h3><p>I use Firebase Cloud Messaging for notices, comments, direct messages and household verification approvals. With a test account on one phone, I received all four kinds of notification and tapped each one to check which screen opened.</p></div>
+      </div>
     </section>
 
     <section id="operating-data" data-audit-date="2026-12-08" aria-labelledby="operating-data-title" class="relative scroll-mt-24 border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ OPERATING DATA ]</span><span class="kicker text-accent-cyan">READ-ONLY AUDIT · 2026-12-08</span><span class="line"></span></div>
+        <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">Usage</span><span class="kicker text-accent-cyan">As of 2026-12-08</span><span class="line"></span></div>
         <div class="grid gap-8 lg:grid-cols-12">
-          <div class="lg:col-span-4"><div class="kicker mb-4">// read-only production query</div><h2 id="operating-data-title" class="display-section text-text-primary">Visits and editing activity.</h2><p class="mt-5 text-base leading-8 text-text-secondary">Snapshot at <time datetime="2026-12-08T00:07:42+09:00">December 8, 2026, 00:07:42 KST</time>. December 8 includes only the time up to this query. Visits count a browser once per day; editing, saving, and exporting count recorded events.</p></div>
+          <div class="lg:col-span-4"><div class="kicker mb-4">How I counted visits</div><h2 id="operating-data-title" class="display-section text-text-primary">Activity through December 8</h2><p class="mt-5 text-base leading-8 text-text-secondary">I checked the records on <time datetime="2026-12-08T00:07:42+09:00">December 8, 2026 at 00:07:42 KST</time>. For December 8, I included only the time from midnight to that point. I counted each browser once per day for visits and counted every recorded edit, save and export.</p></div>
           <div class="lg:col-span-8 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            <div data-metric="browser-days" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">9,946</div><div class="mt-2 font-display font-bold text-text-primary">Cumulative browser-days</div><p class="mt-2 text-sm leading-6 text-text-muted">Oct 26-Dec 8. One browser visiting on two days counts twice, not as one unique person.</p></div>
-            <div data-metric="last-seven-days" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">1,772</div><div class="mt-2 font-display font-bold text-text-primary">Last-seven-day visits</div><p class="mt-2 text-sm leading-6 text-text-muted">Dec 2-8 browser-days, including the partial day up to the query.</p></div>
-            <div data-metric="planner-visits" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">6,741</div><div class="mt-2 font-display font-bold text-text-primary">Planner screen visits</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8 screen-entry events, including repeat visits.</p></div>
-            <div data-metric="editor-opens" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">1,888</div><div class="mt-2 font-display font-bold text-text-primary">Editor opens</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. Includes new layouts and reopening existing documents, not a new-layout count.</p></div>
-            <div data-metric="save-revisions" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">37,294</div><div class="mt-2 font-display font-bold text-text-primary">Save-revision events</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. New saved versions in browser and account storage, including autosave, not distinct designs.</p></div>
-            <div data-metric="exports" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">89</div><div class="mt-2 font-display font-bold text-text-primary">JSON/PNG exports</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. 49 JSON exports and 40 PNG exports.</p></div>
-            <div data-metric="documents" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">40</div><div class="mt-2 font-display font-bold text-text-primary">Server-stored layouts</div><p class="mt-2 text-sm leading-6 text-text-muted">Current documents across 26 accounts. Excludes administrators, operators, browser-only storage, and deleted documents.</p></div>
-            <div data-metric="faq-tags" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">182</div><div class="mt-2 font-display font-bold text-text-primary">30-day FAQ tag selections</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 9-Dec 8. Repeated selections of the same tag by the same browser on one day count once. Not FAQ views.</p></div>
-            <div data-metric="complex-views" class="bg-bg-primary p-5"><div data-value class="font-display text-3xl font-bold text-accent-cyan">6,231</div><div class="mt-2 font-display font-bold text-text-primary">Complex 3D screen views</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 11-Dec 8 screen views, not sunlight-calculation runs or unique people.</p></div>
+            <div data-metric="browser-days" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">9,946</div><div class="mt-2 font-display font-bold text-text-primary">Total visits</div><p class="mt-2 text-sm leading-6 text-text-muted">Oct 26-Dec 8. A browser that visits on two different days counts twice. This is a count of visits, not unique visitors.</p></div>
+            <div data-metric="last-seven-days" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">1,772</div><div class="mt-2 font-display font-bold text-text-primary">Visits in the last seven days</div><p class="mt-2 text-sm leading-6 text-text-muted">Dec 2-8. I counted each browser once per day, including only the part of the final day up to the time shown.</p></div>
+            <div data-metric="planner-visits" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">6,741</div><div class="mt-2 font-display font-bold text-text-primary">Visits to the planner</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. Each visit to the planner counts, including repeat visits.</p></div>
+            <div data-metric="editor-opens" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">1,888</div><div class="mt-2 font-display font-bold text-text-primary">Times the editor opened</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. This includes both starting a layout and reopening an existing one.</p></div>
+            <div data-metric="save-revisions" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">37,294</div><div class="mt-2 font-display font-bold text-text-primary">Saves, including autosaves</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. Each new version saved in the browser or to an account counts separately. One layout can account for many saves.</p></div>
+            <div data-metric="exports" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">89</div><div class="mt-2 font-display font-bold text-text-primary">File exports</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 4-Dec 8. The total includes 49 JSON exports and 40 PNG exports.</p></div>
+            <div data-metric="documents" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">40</div><div class="mt-2 font-display font-bold text-text-primary">Layouts on the server</div><p class="mt-2 text-sm leading-6 text-text-muted">At the time of the count, 26 accounts held these layouts. I excluded administrator and operator accounts, deleted layouts and those saved only in a browser.</p></div>
+            <div data-metric="faq-tags" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">182</div><div class="mt-2 font-display font-bold text-text-primary">FAQ tag selections in 30 days</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 9-Dec 8. Selecting the same tag repeatedly in one browser on the same day counts once. This measures tag selections, not FAQ views.</p></div>
+            <div data-metric="complex-views" class="bg-bg-primary p-5"><div data-value class="font-display text-lg font-bold text-accent-cyan">6,231</div><div class="mt-2 font-display font-bold text-text-primary">Views of the 3D complex</div><p class="mt-2 text-sm leading-6 text-text-muted">Nov 11-Dec 8. These are screen views, not unique visitors or sunlight simulations.</p></div>
           </div>
         </div>
         <div class="mt-10">
-          <h3 class="font-display text-xl font-bold text-text-primary">Other 3D and planning tools</h3>
+          <h3 class="font-display text-lg font-bold text-text-primary">Other 3D views, traffic and airflow simulations</h3>
           <div class="mt-4 overflow-x-auto">
             <table class="w-full min-w-[640px] table-fixed border-collapse text-left text-sm leading-7 text-text-secondary">
-              <caption class="sr-only">Screen views and airflow runs with their reporting periods</caption>
-              <thead class="border-y border-hairline text-text-primary"><tr><th scope="col" class="w-1/4 py-3 pr-4 font-medium">Screen or function</th><th scope="col" class="w-1/4 py-3 pr-4 font-medium">Recorded activity</th><th scope="col" class="py-3 font-medium">Period and scope</th></tr></thead>
+              <caption class="sr-only">Screen views and airflow simulations by reporting period</caption>
+              <thead class="border-y border-hairline text-text-primary"><tr><th scope="col" class="w-1/4 py-3 pr-4 font-medium">Screen or feature</th><th scope="col" class="w-1/4 py-3 pr-4 font-medium">Count</th><th scope="col" class="py-3 font-medium">Dates and counting rules</th></tr></thead>
               <tbody class="divide-y divide-hairline">
-                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Unit-type 3D</th><td class="py-3 pr-4">2,561 views</td><td class="py-3">Nov 11-Dec 8</td></tr>
-                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Showroom details</th><td class="py-3 pr-4">3,540 views</td><td class="py-3">Nov 11-Dec 8. Excludes 3,532 gallery-list views.</td></tr>
-                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Traffic information</th><td class="py-3 pr-4">567 views</td><td class="py-3">Nov 12-Dec 8. Separate from CCTV playback.</td></tr>
-                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Planner airflow</th><td class="py-3 pr-4">179 mode opens<br/>79 calculation runs</td><td class="py-3">Nov 25-Dec 8. A run counts when the first physical calculation result is returned.</td></tr>
+                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">3D floor plans</th><td class="py-3 pr-4">2,561 views</td><td class="py-3">Nov 11-Dec 8</td></tr>
+                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Model home details</th><td class="py-3 pr-4">3,540 views</td><td class="py-3">Nov 11-Dec 8. Excludes 3,532 views of the model home list.</td></tr>
+                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Traffic map</th><td class="py-3 pr-4">567 views</td><td class="py-3">Nov 12-Dec 8. These are map views, not CCTV plays.</td></tr>
+                <tr><th scope="row" class="py-3 pr-4 font-medium text-text-primary">Airflow in the planner</th><td class="py-3 pr-4">Opened 179 times<br/>79 simulations</td><td class="py-3">Nov 25-Dec 8. I counted a run when the physics solver returned its first result.</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="mt-4 text-sm leading-7 text-text-muted">General screen tracking began on November 11 and retains only the last 30 days. Approved administrators, excluded browsers, and automated visits are filtered out; planner events exclude administrators and operators. Entrance-simulation tracking covers only some registered networks from December 5, so no all-user execution total is shown. Sunlight-calculation runs and CCTV plays remain separately unmeasured.</p>
+          <p class="mt-4 text-sm leading-7 text-text-muted">I began tracking general screen views on November 11 and keep only the last 30 days. These counts exclude approved administrators, browsers marked for exclusion and automated visits. Planner activity excludes administrators and operators. Since December 5, tracking for the vehicle and pedestrian simulation at the main gate has covered only some registered networks, so I don’t have a total for all users. I didn’t track sunlight simulations or CCTV plays separately.</p>
         </div>
       </div>
     </section>
 
-    <section id="video" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ VIDEO ]</span><span class="kicker text-text-secondary">12:38 WALKTHROUGH</span><span class="line"></span></div>
-      <div class="grid gap-8 lg:grid-cols-12 items-start"><div class="lg:col-span-8 overflow-hidden border border-hairline bg-black aspect-video"><iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/sKPbsD_hUYQ" title="Godeok Gangil 3 service walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="lg:col-span-4"><div class="kicker mb-4">// Daeki Hong</div><h2 class="display-section text-text-primary">A direct tour<br/>of the working service.</h2><p class="mt-5 text-[14px] leading-[1.8] text-text-secondary">The video moves from official information into the complex, showrooms, and resident tools using the actual interface.</p><div class="mt-6 grid gap-px border border-hairline bg-hairline"><div class="bg-bg-primary p-4"><div class="kicker">YouTube views</div><div class="mt-1 font-display text-2xl font-bold text-accent-cyan">1,110</div><div class="mt-1 text-[11px] text-text-muted">Public page checked Nov 9, 2026</div></div><div class="bg-bg-primary p-4"><div class="kicker">runtime</div><div class="mt-1 font-display text-2xl font-bold text-text-primary">12m 38s</div><div class="mt-1 text-[11px] text-text-muted">Stored provider metadata</div></div></div><a href="https://www.youtube.com/watch?v=sKPbsD_hUYQ" target="_blank" rel="noopener noreferrer" class="mt-5 btn-ghost">Open on YouTube <span>↗</span></a></div></div>
+    <section id="video" class="case-section">
+      <p class="kicker kicker-amber mb-4">Video · 12:38</p>
+      <h2 class="case-section__heading">A tour of the site and model homes</h2>
+      <div class="mt-6 aspect-video overflow-hidden bg-black"><iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/sKPbsD_hUYQ" title="Video tour of Godeok Gangil 3 and its model homes" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="case-links"><a href="https://www.youtube.com/watch?v=sKPbsD_hUYQ" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
     </section>
 
-    <section class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ FEEDBACK ]</span><span class="kicker text-accent-cyan">8 SELECTED MESSAGES</span><span class="line"></span></div>
-        <div class="max-w-3xl"><h2 class="display-section text-text-primary">The feedback names<br/>the features people tried.</h2><p class="mt-5 text-[13px] leading-relaxed text-text-muted">I selected eight anonymized messages with clear feature context from conversations saved through November 6, 2026. The speakers are confirmed only as conversation participants; resident or applicant status and permission for public quotation were not verified. These messages are not a satisfaction score or unique-user count. Quotes below are translated from Korean.</p></div>
-        <div class="mt-10 grid gap-4 md:grid-cols-2"><blockquote class="card p-5"><div class="kicker kicker-cyan">3D tour · Oct 28</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“The 3D tour you made is much better than the cyber showroom.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">FAQ · Oct 28</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“The site FAQ is so good. It is organized better than the official site.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">showroom · Oct 30</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“I am seeing the model home for the first time, and this is amazing.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">planner · Oct 30</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“I just finished arranging the bedroom furniture. Trying it this way made me excited.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">3D recommendation · Nov 4</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“Go to the site, open Complex Info → 3D Viewer, and use it to get a rough idea.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">drone mode · Nov 5</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“I used drone mode successfully.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">information sharing · Nov 5</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“You made such a good site that I am already getting attached to the place.”</p></blockquote><blockquote class="card p-5"><div class="kicker kicker-cyan">3D movement · Nov 5</div><p class="mt-3 text-[15px] leading-relaxed text-text-primary">“You can jump and see the view from the window. There are so many features.”</p></blockquote></div>
-      </div>
-    </section>
-
-    <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24"><div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ BUILD / OPERATE ]</span><span class="kicker text-text-secondary">BROWSER TO NAS</span><span class="line"></span></div><div class="grid gap-8 lg:grid-cols-12"><div class="lg:col-span-5"><div class="kicker mb-4">// ownership</div><h2 class="display-section text-text-primary">The work continued<br/>after the first render.</h2><p class="mt-5 text-[15px] leading-[1.85] text-text-secondary">I also handled session and CSRF boundaries, private user data, asynchronous and GPU resource lifetime, reproducible builds, selective deployment, database backup, and actual restore checks.</p></div><div class="lg:col-span-7 grid gap-px bg-hairline border border-hairline sm:grid-cols-2"><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">runtime</div><div class="font-display font-bold text-text-primary">Vanilla JS ESM · Three.js · GLB</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Shared rendering and catalog modules serve several public tools.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">server</div><div class="font-display font-bold text-text-primary">Node.js 24 · SQLite</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Public data, private documents, permissions, and operational records stay separated.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">realtime</div><div class="font-display font-bold text-text-primary">WebSocket · Web Worker</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Plaza synchronization and heavy calculations run outside the main rendering path.</p></div><div class="bg-bg-primary p-5"><div class="kicker kicker-cyan mb-2">operations</div><div class="font-display font-bold text-text-primary">Docker · Synology NAS · HTTPS</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Sealed builds, hash verification, serialized deployment, backup, and restore procedures support the live service.</p></div></div></div></section>
-
-    <section class="relative border-t border-hairline bg-bg-elevated"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20"><div class="kicker kicker-cyan mb-6">// related work</div><div class="grid gap-4 md:grid-cols-3"><a href="../watchbim/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">BIM RUNTIME</div><div class="mt-2 font-display font-bold text-text-primary">WatchBIM</div><p class="mt-2 text-[12px] leading-relaxed text-text-secondary">Large BIM interaction and runtime sections.</p></a><a href="../sems-erp/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">OPERATIONS</div><div class="mt-2 font-display font-bold text-text-primary">SEMS ERP</div><p class="mt-2 text-[12px] leading-relaxed text-text-secondary">Motor manufacturing MRP: parts, production, purchasing, and shipment.</p></a><a href="../vr-robot/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">REALTIME CONTROL</div><div class="mt-2 font-display font-bold text-text-primary">VR Robot</div><p class="mt-2 text-[12px] leading-relaxed text-text-secondary">Quest 3 teleoperation for an industrial robot.</p></a></div></div></section>
+    <section class="relative border-t border-hairline bg-bg-elevated"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20"><div class="kicker kicker-cyan mb-6">Related projects</div><div class="grid gap-4 md:grid-cols-3"><a href="../watchbim/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">BIM viewer</div><div class="mt-2 font-display font-bold text-text-primary">WatchBIM</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Explore large BIM models and inspect cross sections at any point.</p></a><a href="../sems-erp/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">OPERATIONS</div><div class="mt-2 font-display font-bold text-text-primary">SEMS ERP</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Motor manufacturing MRP: parts, production, purchasing, and shipment.</p></a><a href="../vr-robot/" class="card p-5 hover:border-accent-cyan/40"><div class="kicker">Real-time control</div><div class="mt-2 font-display font-bold text-text-primary">VR Robot</div><p class="mt-2 text-[13px] leading-relaxed text-text-secondary">Control an industrial robot remotely in real time with a Quest 3.</p></a></div></div></section>
   </main>
 
-  <footer class="border-t border-hairline"><div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 font-mono text-[11px] uppercase tracking-widest text-text-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span>godeok-gangil-3d.en</span></div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="../../" class="hover:text-accent-cyan">home</a><a href="../" class="hover:text-accent-cyan">industrial</a><a href="https://xn--3-9y5e2u86qrpal18gcld.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-cyan">live service</a><a href="../../../projects/godeok-gangil-3d/" class="hover:text-accent-cyan">ko</a></div><div>sys.version: community.3d.1</div></div></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
 </div>
 <script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/project-captures.js"></script>
 </body>
 </html>

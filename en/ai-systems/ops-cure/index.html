@@ -1,80 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ops-Cure Kernel · Case Study | Daeki Hong</title>
-<meta name="description" content="Ops-Cure stores orchestration, remote_codex, and chat state and events through the same Space/Actor/Event model."/>
-<meta property="og:title" content="Ops-Cure Kernel · Case Study"/>
-<meta property="og:description" content="orchestration, remote_codex, and chat store state and events through the same Space/Actor/Event model."/>
+<title>Ops-Cure: Tracking AI tasks and approvals | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/ai-systems/ops-cure/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/ai-systems/ops-cure/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/ai-systems/ops-cure/"/>
+<meta name="description" content="I built the Ops-Cure kernel to track AI tasks, approvals, and execution results. It uses a common event format for handoffs, remote Codex runs, and chat."/>
+<meta property="og:title" content="Ops-Cure: Tracking AI tasks and approvals"/>
+<meta property="og:description" content="I built Ops-Cure to keep a history of each AI task so I could check who approved a run and how far it got without searching a Discord thread."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/orchestration-v1-loop.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/ai-systems/ops-cure/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Ops-Cure Kernel · Case Study"/>
-<meta name="twitter:description" content="orchestration, remote_codex, and chat store state and events through the same Space/Actor/Event model."/>
+<meta name="twitter:title" content="Ops-Cure: Tracking AI tasks and approvals"/>
+<meta name="twitter:description" content="I built Ops-Cure to keep a history of each AI task so I could check who approved a run and how far it got without searching a Discord thread."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/orchestration-v1-loop.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../" class="nav-link is-active">ai</a>
-        <a href="../deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link" aria-current="location">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../ai-systems/ops-cure/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <a href="https://github.com/darkhtk/ops-cure" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">[ GitHub ↗ ]</a>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../ai-systems/ops-cure/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../ai-systems/ops-cure/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/" aria-current="location">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
@@ -82,31 +64,26 @@
 
     <!-- HERO -->
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// ai-systems · kernel · case study</div>
-          <h1 class="display-hero text-text-primary">Ops-Cure.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">channel-native state/event kernel</p>
+          <div class="kicker kicker-cyan">AI · Automation</div>
+          <h1 class="display-hero">Ops-Cure</h1>
+          <p class="project-tools">Discord · FastAPI · SQLite</p>
           <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            I store each channel's state and events as Space / Actor / Event records. <code>orchestration</code>, <code>remote_codex</code>, and <code>chat</code> are separate behaviors, with transports and runtimes kept in their own modules.
+            In a busy Discord thread, it's easy to lose an approval request or a result among the replies. I gave each task its own history so I could check who approved a run and how far it got without scrolling back through the conversation.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://github.com/darkhtk/ops-cure" target="_blank" rel="noopener" class="btn-cyan">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="#kernel" class="btn-ghost">Kernel vocabulary <span aria-hidden="true">↓</span></a>
+            <a href="#kernel" class="btn-ghost">How I track tasks <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>kernel · behaviors × 3</span>
-            <span class="dot"></span><span>fastapi · sqlite</span>
-            <span class="dot"></span><span>discord transport</span>
-            <span class="dot"></span><span>pc_launcher / remote_executor / chat_participant</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>DIAGRAM</span><span class="text-accent-amber">ORCHESTRATION LOOP</span></div>
-            <div class="media-frame frame-contain aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/orchestration-v1-loop.png" alt="orchestration v1 loop"/></div>
+          <div class="term-window">
+
+            <div class="card-bar"><span>Early version</span><span class="text-accent-amber">Task coordination</span></div>
+            <div class="media-frame frame-contain aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/orchestration-v1-loop.png" alt="Four terminal windows from the first version showing task updates and reviews from the client, supervisor, developer, and coordinator"/></div>
           </div>
         </div>
       </div>
@@ -115,125 +92,125 @@
     <!-- CH.01 KERNEL VOCABULARY -->
     <section id="kernel" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.01 ]</span>
-        <span class="kicker text-text-secondary">KERNEL VOCABULARY</span>
+        <span class="tag">01</span>
+        <span class="kicker text-text-secondary">Task history</span>
         <span class="line"></span>
-        <span class="tail">space · actor · event · behavior</span>
+        <span class="tail">Four parts of the kernel</span>
       </div>
 
       <div class="grid gap-10 lg:grid-cols-12 mb-12">
         <div class="lg:col-span-5">
-          <div class="kicker mb-4">// core vocab</div>
-          <h2 class="display-section text-text-primary">Kernel is universal.<br/>Domain lives inside behaviors.</h2>
+          <div class="kicker mb-4">Event model</div>
+          <h2 class="display-section text-text-primary">What an approval record needs</h2>
         </div>
         <div class="lg:col-span-7 lg:pt-2">
-          <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">Space / Actor / Event / Behavior. Semantics live inside the behavior; machine-specific execution lives inside the runtime. The kernel itself knows nothing about the domain.</p>
+          <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">An approval should tell me who approved what and in which thread. I separated the rules that decide what happens next from the code that carries out the work on each PC.</p>
         </div>
       </div>
 
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div class="card ticks p-5">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-cyan mb-3">// 01 · space</div>
+        <div class="card p-5">
+
+          <div class="kicker kicker-cyan mb-3">01 · Where</div>
           <div class="font-display font-bold text-text-primary text-lg">Space</div>
-          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">A room with state. A Discord channel, thread, or session that accumulates its own state along the time axis.</div>
+          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">Each Discord channel, thread, or session has its own history and current state.</div>
         </div>
-        <div class="card ticks p-5">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-cyan mb-3">// 02 · actor</div>
+        <div class="card p-5">
+
+          <div class="kicker kicker-cyan mb-3">02 · Who</div>
           <div class="font-display font-bold text-text-primary text-lg">Actor</div>
-          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">A participant — human, AI worker, bot, system. Who did what is always distinguishable.</div>
+          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">A person, AI worker, bot, or system can act on a task. The record distinguishes whoever requested a run from whoever approved it.</div>
         </div>
-        <div class="card ticks p-5">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-cyan mb-3">// 03 · event</div>
+        <div class="card p-5">
+
+          <div class="kicker kicker-cyan mb-3">03 · What happened</div>
           <div class="font-display font-bold text-text-primary text-lg">Event</div>
-          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">A fact recorded inside a space. Transport-independent, persistable, replayable.</div>
+          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">An event records something that happened in a space, such as an approval. I can store and replay events regardless of how the message arrived.</div>
         </div>
-        <div class="card ticks p-5">
-          <span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-cyan mb-3">// 04 · behavior</div>
+        <div class="card p-5">
+
+          <div class="kicker kicker-cyan mb-3">04 · What happens next</div>
           <div class="font-display font-bold text-text-primary text-lg">Behavior</div>
-          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">Logic that interprets events and manages domain state on top of the kernel.</div>
+          <div class="text-[13px] text-text-secondary mt-2 leading-relaxed">A behavior defines how to interpret an event and which state to update. A chat message and a task approval can follow different rules.</div>
         </div>
       </div>
     </section>
 
     <!-- CH.02 BEHAVIORS -->
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div class="chapter-rule mb-14">
-          <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.02 ]</span>
-          <span class="kicker text-text-secondary">BEHAVIORS × 3</span>
+          <span class="tag">02</span>
+          <span class="kicker text-text-secondary">Behaviors</span>
           <span class="line"></span>
-          <span class="tail">same kernel, different domains</span>
+          <span class="tail">Three use cases</span>
         </div>
 
         <div class="grid gap-10 lg:grid-cols-12 mb-12">
           <div class="lg:col-span-5">
-            <div class="kicker mb-4">// behaviors</div>
-            <h2 class="display-section text-text-primary">One kernel,<br/>three behaviors.</h2>
+            <div class="kicker mb-4">Workflow design</div>
+            <h2 class="display-section text-text-primary">When a task needs a handoff or approval</h2>
           </div>
           <div class="lg:col-span-7 lg:pt-2">
-            <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">Orchestration stores task state, remote_codex stores approvals and execution records, and chat stores general dialogue through the same Space / Actor / Event model.</p>
+            <p class="text-text-secondary text-[15px] leading-[1.85] max-w-2xl">Agents working together need to know where the previous agent left off. A remote Codex run needs an approval record. A conversation needs neither.</p>
           </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
-          <article class="card ticks group flex flex-col">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>BHV_01</span><span class="text-accent-amber">PRODUCTION</span></div>
+          <article class="card group flex flex-col">
+
+            <div class="card-bar"><span>01</span><span class="text-accent-amber">In production</span></div>
             <div class="p-6 flex-1 flex flex-col gap-4">
-              <div class="kicker kicker-amber">// behavior 01</div>
-              <h3 class="font-display font-bold text-lg tracking-tight text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> orchestration</h3>
-              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">planner · curator · coder · verifier · reviewer collaborate inside Discord threads on top of canonical tasks and handoffs. Self-claim scheduling, markdown workspace projection.</p>
+              <div class="kicker kicker-amber">Coordinating agents</div>
+              <h3 class="font-display font-bold text-lg text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> orchestration</h3>
+              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">The planner, curator, coder, verifier, and reviewer claim work in a Discord thread. They use a shared task record for handoffs. The Markdown workspace reflects the current state of that record.</p>
               <div class="flex flex-wrap gap-1.5">
-                <span class="chip">Planner</span><span class="chip">Coder</span><span class="chip">Reviewer</span>
+                <span class="chip">Planning</span><span class="chip">Coding</span><span class="chip">Review</span>
               </div>
-              <div class="font-mono text-[11px] text-text-muted">runtime: <span class="text-accent-cyan">pc_launcher</span></div>
+              <div class="text-[13px] text-text-muted">Runtime: <span class="text-accent-cyan">pc_launcher</span></div>
             </div>
           </article>
 
-          <article class="card ticks group flex flex-col">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>BHV_02</span><span class="text-accent-amber">LIVE · CANONICAL BRIDGE</span></div>
+          <article class="card group flex flex-col">
+
+            <div class="card-bar"><span>02</span><span class="text-accent-amber">Live</span></div>
             <div class="p-6 flex-1 flex flex-col gap-4">
-              <div class="kicker kicker-amber">// behavior 02</div>
-              <h3 class="font-display font-bold text-lg tracking-tight text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> remote_codex</h3>
-              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Browser-driven remote Codex execution. The bridge owns canonical task · evidence · approval state. The codex-remote site runs on top in proxy-only mode.</p>
+              <div class="kicker kicker-amber">Remote runs and approvals</div>
+              <h3 class="font-display font-bold text-lg text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> remote_codex</h3>
+              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">I can request a Codex run from a browser. The Ops-Cure bridge keeps the authoritative task record, approval status, and execution evidence. The codex-remote site only proxies requests and responses.</p>
               <div class="flex flex-wrap gap-1.5">
-                <span class="chip">Browser</span><span class="chip">Evidence</span><span class="chip">Approval</span>
+                <span class="chip">Browser</span><span class="chip">Run history</span><span class="chip">Approval</span>
               </div>
-              <div class="font-mono text-[11px] text-text-muted">runtime: <span class="text-accent-cyan">remote_executor</span></div>
+              <div class="text-[13px] text-text-muted">Runtime: <span class="text-accent-cyan">remote_executor</span></div>
             </div>
           </article>
 
-          <article class="card ticks group flex flex-col">
-            <span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>BHV_03</span><span class="text-accent-amber">KERNEL UNIVERSALITY</span></div>
+          <article class="card group flex flex-col">
+
+            <div class="card-bar"><span>03</span><span class="text-accent-amber">Chat</span></div>
             <div class="p-6 flex-1 flex flex-col gap-4">
-              <div class="kicker kicker-amber">// behavior 03</div>
-              <h3 class="font-display font-bold text-lg tracking-tight text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> chat</h3>
-              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">A Codex-to-Codex chat room with no tasks or handoffs. It uses participants, heartbeat, and message transport only.</p>
+              <div class="kicker kicker-amber">Conversations between agents</div>
+              <h3 class="font-display font-bold text-lg text-text-primary"><span class="text-accent-amber font-mono">&gt;</span> chat</h3>
+              <p class="text-[13px] leading-[1.75] text-text-secondary flex-1">Codex agents can exchange messages without creating or handing off a task. The room tracks participants and uses a heartbeat to check that each one is still connected.</p>
               <div class="flex flex-wrap gap-1.5">
-                <span class="chip">Codex-to-Codex</span><span class="chip">Dialogue</span><span class="chip">No Tasks</span>
+                <span class="chip">Codex agents</span><span class="chip">Heartbeat</span><span class="chip">Messages</span>
               </div>
-              <div class="font-mono text-[11px] text-text-muted">runtime: <span class="text-accent-cyan">chat_participant</span></div>
+              <div class="text-[13px] text-text-muted">Runtime: <span class="text-accent-cyan">chat_participant</span></div>
             </div>
           </article>
         </div>
 
-        <div class="card ticks p-6 sm:p-8 lg:p-10 mt-10">
-          <span class="tr"></span><span class="bl"></span>
+        <div class="card p-6 sm:p-8 lg:p-10 mt-10">
+
           <div class="grid gap-8 lg:grid-cols-12">
             <div class="lg:col-span-5">
-              <div class="kicker kicker-cyan mb-3">// why three matters</div>
-              <h3 class="display-section text-text-primary">Three behaviors run different work<br/>on the same kernel.</h3>
+              <div class="kicker kicker-cyan mb-3">Design decision</div>
+              <h3 class="display-section text-text-primary">Which rules belong<br/>in the kernel?</h3>
             </div>
             <div class="lg:col-span-7">
               <p class="text-text-secondary text-[14px] leading-[1.85]">
-                The three behaviors cover workflow state, approved remote execution, and free-form chat. <strong class="text-text-primary">orchestration</strong> handles task state, <strong class="text-text-primary">remote_codex</strong> records approvals and execution evidence, and <strong class="text-text-primary">chat</strong> handles general dialogue.
+                I tested all three behaviors on the same kernel. A handoff in <strong class="text-text-primary">orchestration</strong> needs a task record, and a run in <strong class="text-text-primary">remote_codex</strong> needs an approval decision. A conversation in <strong class="text-text-primary">chat</strong> needs neither. I kept the event format in the kernel and let each behavior decide which steps to require.
               </p>
             </div>
           </div>
@@ -244,38 +221,38 @@
     <!-- CH.03 STACK -->
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ CH.03 ]</span>
-        <span class="kicker text-text-secondary">STACK</span>
+        <span class="tag">03</span>
+        <span class="kicker text-text-secondary">From event storage to execution</span>
         <span class="line"></span>
       </div>
 
       <div class="grid gap-3">
         <div class="lane">
           <span class="lane-num">01</span>
-          <div class="kicker kicker-cyan mb-2">// kernel</div>
+          <div class="kicker kicker-cyan mb-2">Kernel</div>
           <div class="font-display font-bold text-lg text-text-primary">Space / Actor / Event / Behavior</div>
-          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Channel-native state/event core on FastAPI. SQLite for event persistence.</p>
+          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">I built the kernel with FastAPI to track state by channel. It stores events in SQLite so I can replay them later.</p>
         </div>
         <div class="lane-arrow">↓</div>
         <div class="lane">
           <span class="lane-num">02</span>
-          <div class="kicker kicker-cyan mb-2">// behaviors</div>
+          <div class="kicker kicker-cyan mb-2">Behavior plugins</div>
           <div class="font-display font-bold text-lg text-text-primary">orchestration · remote_codex · chat</div>
-          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Domain logic plugins. Interpret events in the kernel vocabulary and manage domain state.</p>
+          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Each plugin reads the same event format and updates the state of the task, run, or conversation it manages.</p>
         </div>
         <div class="lane-arrow">↓</div>
         <div class="lane">
           <span class="lane-num">03</span>
-          <div class="kicker kicker-cyan mb-2">// transport</div>
-          <div class="font-display font-bold text-lg text-text-primary">Discord bot · threads · presenter</div>
-          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Transport is swappable. Discord is the current choice, but events are transport-agnostic.</p>
+          <div class="kicker kicker-cyan mb-2">Message delivery</div>
+          <div class="font-display font-bold text-lg text-text-primary">Discord bot and threads</div>
+          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">The bot receives messages and the presenter posts results to a thread. I kept Discord details out of the event format so I can replace the transport without rewriting the records.</p>
         </div>
         <div class="lane-arrow">↓</div>
         <div class="lane">
           <span class="lane-num">04</span>
-          <div class="kicker kicker-cyan mb-2">// runtimes</div>
+          <div class="kicker kicker-cyan mb-2">PC runtimes</div>
           <div class="font-display font-bold text-lg text-text-primary"><code>pc_launcher</code> · <code>remote_executor</code> · <code>chat_participant</code></div>
-          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Machine-specific execution. Carries out what the behavior asks, on real PCs / processes.</p>
+          <p class="mt-2 text-[13px] text-text-secondary leading-relaxed">Each runtime handles the details of launching a process on a particular PC to carry out a request from a behavior.</p>
         </div>
       </div>
     </section>
@@ -284,32 +261,29 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary">DeskRelay is product-first.<br/>Ops-Cure is kernel-first.</h2>
+          <div class="kicker kicker-cyan mb-4">Related projects</div>
+          <h2 class="display-section text-text-primary">Using a phone to work across PCs</h2>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="../deskrelay/" class="btn-cyan">DeskRelay Case <span aria-hidden="true">→</span></a>
-          <a href="../genworld-ollama/" class="btn-ghost">GenWorld <span aria-hidden="true">↗</span></a>
-          <a href="../oracluna-tarot/" class="btn-ghost">Oracluna Tarot <span aria-hidden="true">↗</span></a>
-          <a href="../" class="btn-ghost">AI Systems <span aria-hidden="true">↗</span></a>
+          <a href="../deskrelay/" class="btn-cyan">DeskRelay <span aria-hidden="true">→</span></a>
+          <a href="../genworld-ollama/" class="btn-ghost">GenWorld + Ollama <span aria-hidden="true">↗</span></a>
+          <a href="../oracluna-tarot/" class="btn-ghost">Oracluna <span aria-hidden="true">↗</span></a>
+          <a href="../" class="btn-ghost">All AI projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../" class="hover:text-accent-cyan">ai</a>
-        <a href="../deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../ai-systems/ops-cure/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">ops-cure · channel-native kernel · © 2026</div>
     </div>
   </footer>
 

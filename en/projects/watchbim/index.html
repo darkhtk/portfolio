@@ -1,106 +1,85 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>WatchBIM · Case Study | Daeki Hong</title>
-<meta name="description" content="A Unity BIM runtime case study: large-model BIM interaction, cross-section generation, a 2D analysis viewer, and a custom camera system built in-house."/>
-<meta property="og:title" content="WatchBIM · BIM Runtime"/>
-<meta property="og:description" content="A Unity BIM runtime case study: large-model BIM interaction, cross-section generation, a 2D analysis viewer, and a custom camera system built in-house."/>
+<title>WatchBIM · Sectioning and measuring 3D BIM models | Daeki Hong</title>
+<link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/watchbim/"/>
+<link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/watchbim/"/>
+<link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/watchbim/"/>
+<meta name="description" content="I built a Unity viewer that lets engineers cut a BIM model at any angle and measure the section in 2D. I also wrote the picking and camera controls for large models."/>
+<meta property="og:title" content="WatchBIM · Sectioning and measuring 3D BIM models"/>
+<meta property="og:description" content="I built a Unity viewer that lets engineers cut a BIM model at any angle and measure the section in 2D. I also wrote the picking and camera controls for large models."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/watchbim_generated_crosssection.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/watchbim/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="WatchBIM · BIM Runtime"/>
-<meta name="twitter:description" content="A Unity BIM runtime case study: large-model BIM interaction, cross-section generation, a 2D analysis viewer, and a custom camera system built in-house."/>
+<meta name="twitter:title" content="WatchBIM · Sectioning and measuring 3D BIM models"/>
+<meta name="twitter:description" content="I built a Unity viewer that lets engineers cut a BIM model at any angle and measure the section in 2D. I also wrote the picking and camera controls for large models."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/watchbim_generated_crosssection.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../projects/watchbim/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../projects/watchbim/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../projects/watchbim/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <a href="./" class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</a>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/" aria-current="location">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
 
     <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
+
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// industrial · bim · runtime</div>
-          <h1 class="display-hero text-text-primary kr-balance">WatchBIM.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">unity bim runtime · custom hit engine · cross-section · 2d viewer</p>
-          <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">
-            I built runtime selection and arbitrary-plane section cutting for large BIM models, with the result linked to a 2D analysis view. A custom hit engine handles picks missed by the standard Raycast, and I added camera tools for on-site review.
-          </p>
+          <div class="kicker kicker-cyan">Unity · Design review</div>
+          <h1 class="display-hero">WatchBIM</h1>
+          <p class="project-tools">Unity · C# · BIM · 3D models and 2D sections</p>
+          <p class="text-text-secondary text-[15px] sm:text-base leading-[1.85] kr-balance max-w-2xl border-l-2 border-accent-amber/40 pl-5">During design reviews, engineers needed dimensions at the exact spot we were looking at. I linked a cutting plane in the 3D model to a 2D section where they could measure distances. On complex models, I added triangle-level picking to catch elements that Unity’s default raycast missed.</p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#features" class="btn-cyan">Features <span aria-hidden="true">↓</span></a>
-            <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+            <a href="#features" class="btn-cyan">Review tools <span aria-hidden="true">↓</span></a>
+            <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="ticker mt-2">
-            <span class="dot"></span><span>unity bim runtime</span>
-            <span class="dot"></span><span>custom hit engine</span>
-            <span class="dot"></span><span>cross-section generation</span>
-            <span class="dot"></span><span>2d analysis viewer</span>
-          </div>
+
         </div>
         <div class="lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>VIEWER</span><span class="text-text-muted">CROSS-SECTION</span></div>
-            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/watchbim_generated_crosssection.png" alt="WatchBIM cross-section"/></div>
+          <div class="term-window">
+            <div class="card-bar"><span>WatchBIM</span><span class="text-text-muted">Section placement</span></div>
+            <div class="media-frame aspect-[4/3] border-t border-hairline"><img src="../../../assets/images/watchbim_generated_crosssection.png" alt="A cut through a road and its embankment, with an arrow marking the section in the 3D model"/></div>
           </div>
         </div>
       </div>
@@ -108,53 +87,53 @@
 
     <section id="features" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ FEATURES ]</span>
-        <span class="kicker text-text-secondary">5 SUBSYSTEMS</span>
+        <span class="tag">Design review</span>
+        <span class="kicker text-text-secondary">Five tools for inspecting a model</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-6 md:grid-cols-2">
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SUB_01</span><span class="text-text-muted">HIT ENGINE</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_clipping.png" alt="WatchBIM clipping"/></div>
-          <div class="p-5"><div class="kicker kicker-cyan mb-2">// 01 · hit engine</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Custom hit engine</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">I calculate hover and selection on large BIM models directly. Triangle-level tests handle picks missed by the standard Unity Raycast.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>01</span><span class="text-text-muted">Selection</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_clipping.png" alt="Triangular surface mesh exposed across part of a 3D terrain model"/></div>
+          <div class="p-5"><div class="kicker kicker-cyan mb-2">Picking</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Identifying the element under the cursor</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">Unity’s standard raycast missed some elements on large models. I added triangle-level tests for both hover and click selection.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SUB_02</span><span class="text-text-muted">CROSS-SECTION</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_crosssection_highlight.png" alt="cross-section highlight"/></div>
-          <div class="p-5"><div class="kicker kicker-cyan mb-2">// 02 · cross-section</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Cross-section generation</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">I cut the model with an arbitrary runtime plane and highlight the new edges so operators can locate the section.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>02</span><span class="text-text-muted">Sectioning</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_crosssection_highlight.png" alt="Translucent blue cutting planes at several points along a road"/></div>
+          <div class="p-5"><div class="kicker kicker-cyan mb-2">Cutting planes</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Choosing where to cut</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">Engineers can place a plane at any angle. The highlighted edges show which elements the plane cuts through.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SUB_03</span><span class="text-text-muted">2D VIEWER</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_crosssection_Runtime2D.png" alt="2D viewer"/></div>
-          <div class="p-5"><div class="kicker kicker-cyan mb-2">// 03 · 2d viewer</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">2D analysis viewer</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">Measure and analyze section results in a dedicated 2D viewer. The 3D and 2D views stay linked on the same data model.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>03</span><span class="text-text-muted">2D view</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_crosssection_Runtime2D.png" alt="An outlined cross-section with dimensions on the left and colored profile lines on the right"/></div>
+          <div class="p-5"><div class="kicker kicker-cyan mb-2">Measurement</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">A section linked to the model</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">The 3D model and the 2D viewer share the same data. Engineers can open the section they just cut and measure it in the viewer.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SUB_04</span><span class="text-text-muted">VERTICAL GRAPH</span></div>
-          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_verticalgraph.png" alt="vertical graph"/></div>
-          <div class="p-5"><div class="kicker kicker-cyan mb-2">// 04 · graph</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Vertical graph analysis</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">The vertical graph plots elevation and structural distribution so operators can compare sections.</p></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>04</span><span class="text-text-muted">Elevation</span></div>
+          <div class="media-frame aspect-[16/10] border-b border-hairline"><img src="../../../assets/images/watchbim_verticalgraph.png" alt="A line graph of elevation changes below an overhead view of a road"/></div>
+          <div class="p-5"><div class="kicker kicker-cyan mb-2">Vertical profile</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Comparing elevations</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">I plotted elevation and the distribution of structures along the route so engineers could compare one stretch with another.</p></div>
         </article>
-        <article class="card ticks group flex flex-col"><span class="tr"></span><span class="bl"></span>
-          <div class="card-bar"><span>SUB_05</span><span class="text-text-muted">CAMERA SYSTEM</span></div>
-          <div class="p-5"><div class="kicker kicker-cyan mb-2">// 05 · camera</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Custom Camera System</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">Mouse-based viewpoint control for navigating BIM models. Implemented in-house as the HMMouseController component.</p><div class="mt-3 font-mono text-[11px] text-text-muted">component: <span class="text-accent-cyan">HMMouseController</span></div></div>
+        <article class="card group flex flex-col">
+          <div class="card-bar"><span>05</span><span class="text-text-muted">Navigation</span></div>
+          <div class="p-5"><div class="kicker kicker-cyan mb-2">Camera controls</div><h3 class="font-display font-bold text-lg text-text-primary mb-2">Positioning the view</h3><p class="text-[13px] text-text-secondary leading-relaxed kr-balance">I wrote the mouse controls so engineers could navigate the model and choose a viewing angle for the area under review.</p><div class="mt-3 text-[13px] text-text-muted">Unity component: <span class="text-accent-cyan">HMMouseController</span></div></div>
         </article>
       </div>
     </section>
 
     <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="chapter-rule mb-14">
-        <span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ MEDIA ]</span>
-        <span class="kicker text-accent-cyan">DEMO VIDEO</span>
+        <span class="tag">Demonstration</span>
+        <span class="kicker text-accent-cyan">Reviewing a large BIM model</span>
         <span class="line"></span>
       </div>
       <div class="grid gap-8">
         <div class="media-frame video order-2 mx-auto w-full max-w-6xl">
-          <iframe src="https://www.youtube-nocookie.com/embed/ajJKPro7008" title="WatchBIM demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/ajJKPro7008" title="Selecting a BIM element and measuring a cross-section in WatchBIM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="card ticks order-1 p-6 sm:p-8"><span class="tr"></span><span class="bl"></span>
-          <div class="kicker kicker-cyan mb-4">// proof</div>
-          <h2 class="display-section text-text-primary kr-balance">WatchBIM demo video.</h2>
-          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">This recording shows the large BIM model being selected, sectioned, and checked in the linked 2D view.</p>
-          <a href="https://youtu.be/ajJKPro7008" target="_blank" rel="noopener noreferrer" class="btn-ghost mt-6 w-fit">Open YouTube <span aria-hidden="true">↗</span></a>
+        <div class="card order-1 p-6 sm:p-8">
+          <div class="kicker kicker-cyan mb-4">WatchBIM</div>
+          <h2 class="display-section text-text-primary kr-balance">From selection to measurement</h2>
+          <p class="mt-4 text-[14px] leading-7 text-text-secondary kr-balance">I select an element in the 3D model, cut a section through it and check the dimensions in the linked 2D view.</p>
+          <a href="https://youtu.be/ajJKPro7008" target="_blank" rel="noopener noreferrer" class="btn-ghost mt-6 w-fit">Watch on YouTube <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -162,32 +141,29 @@
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <div class="kicker kicker-cyan mb-4">// next</div>
-          <h2 class="display-section text-text-primary kr-balance">Related work.</h2>
+          <div class="kicker kicker-cyan mb-4">Unity</div>
+          <h2 class="display-section text-text-primary kr-balance">Related projects</h2>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="../godeok-gangil-3d/" class="btn-ghost">Godeok Gangil 3D <span aria-hidden="true">↗</span></a>
-          <a href="../vr-robot/" class="btn-ghost">VR Robot <span aria-hidden="true">↗</span></a>
-          <a href="../dxcenter/" class="btn-ghost">DX Center <span aria-hidden="true">↗</span></a>
-          <a href="../../projects/" class="btn-ghost">Industrial <span aria-hidden="true">↗</span></a>
+          <a href="../vr-robot/" class="btn-ghost">VR robot teleoperation <span aria-hidden="true">↗</span></a>
+          <a href="../dxcenter/" class="btn-ghost">DXCenter <span aria-hidden="true">↗</span></a>
+          <a href="../../projects/" class="btn-ghost">All projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../projects/watchbim/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">watchbim · bim runtime · © 2026</div>
     </div>
   </footer>
 

@@ -1,22 +1,23 @@
-# Cover Letter (English)
+# Daeki Hong | Cover letter
 
 Dear Hiring Team,
 
-I am a senior Unity/XR systems engineer with 10 years of experience building real-time software across industrial XR, BIM runtime tooling, digital-twin authoring tools, robotics interfaces, and applied AI systems. The common thread in my work is practical ownership: I care about whether a system can survive real operators, delivery pressure, validation, maintenance, and repeated use in the field.
+I’m a Unity developer with ten years of experience building engineering tools and industrial simulators. I’m looking for a tech lead role where I can help a team choose a direction and still be one of the people building and testing the software.
 
-My Unity work has focused on systems that require deep runtime and tooling decisions, not just scene assembly. In **WatchBIM** and **Unity-CrossSection**, I worked on heavy-geometry interaction, cross-section generation, 2D analysis viewing, shader-based visualization, camera tooling, Burst/Job System processing, mesh caching, and reusable C# module structure for large BIM data. In **DXCenter**, I built a Unity 6 URP/WebGL authoring environment for industrial digital-twin content, applying ScriptableObject data flow, Service Locator, EventBus, Strategy-based state effects, and adapter-style device integration.
+My favorite part of a project is talking through a problem with the people who run into it. Once I understand what they’re trying to do, we can usually come up with a few ways to make the job easier. I like building one of those ideas and putting it back in their hands.
 
-I have also worked on networked and robotics-facing Unity systems. In **VR Robot Teleoperation** and **MetaArm**, I connected Quest 3 input, Unity runtime logic, coordinate conversion, smoothing, Flask APIs, TCP communication, RoboDK, and robot safety constraints into usable XR control pipelines. These projects required C# depth, Unity engine-level understanding, real-time input handling, server integration, and careful treatment of reliability and operator safety.
+On one exhibit team, changing the content meant waiting for a developer to reconnect data in Unity. The producers already knew what belonged in each scene. What they needed was a way to make the connections themselves, catch mistakes and undo a change. I built nine editor tools in DXCenter to handle that work, including asset registration and data mapping.
 
-More recently, I have been applying AI tools as an active development system rather than a simple code generator. **DeskRelay** is my clearest example: a self-host AI development control surface built through full-vibe coding with Claude Code. The project lets a browser or mobile surface operate Claude Code sessions running on local PCs, with server setup, registered connector daemons, LAN/Tailscale operation, WebSocket/SSE relays, bearer-token authorization, session queues, permissions, instructions, skills, update flow, diagnostics, and offline failure reporting.
+Working with road designers on WatchBIM taught me to pay attention to what happens right after someone uses a feature. As soon as the designers cut a section through a model, they wanted to measure it. Hiding part of the mesh would show the inside, but it wouldn’t give them an edge to measure. I calculated the intersections, highlighted the edges in 3D and sent the same coordinates to the 2D measuring tool. I later separated the calculations into a reusable C# module, Unity-CrossSection.
 
-What matters in DeskRelay is not that I delegated code to AI. It is that I used AI as a development organization: defining manager and worker roles, maintaining project instructions, challenging happy-path output, testing registration and recovery paths, refining product language, deciding what information should be hidden or shown, and repeatedly pulling surface bugs back into architecture, diagnostics, and operating flow. I use AI to amplify judgment, not to replace it.
+On a robot teleoperation project, the supplier, our partners and I discussed control modes and how often the robot should receive commands. A person can move a hand much faster than a robot arm should follow. I mapped Quest 3 input to the robot’s coordinates in Unity and limited speed and reach. We used RoboDK for a live demonstration at BEXCO. Afterward, I wrote an inverse kinematics solver to calculate the joint angles ourselves.
 
-I believe my strongest fit is with teams that need someone who can bridge implementation depth and delivery reality: Unity-based simulation, industrial XR, digital-twin software, robotics interfaces, geometry-heavy tooling, and AI-assisted development products where architecture and workflow matter as much as the model itself. I am most effective when I can take responsibility for both the technical core and the practical constraints around it.
+I also build tools for my own work. I wanted to pick up a Claude Code session on my phone when I was away from my desk, so I built DeskRelay. I used Claude Code to implement parts of it, wrote the project instructions and reviewed the results. I tested the experience myself, from registering a new PC to figuring out what a user could do from a phone when that PC went offline.
 
-Thank you for your time and consideration. I would be glad to discuss how my experience could support your team and the specific problems you are solving.
+I’d welcome a conversation about a problem your team keeps running into, the approaches you’ve tried and where I could help.
 
-Sincerely,
+Best regards,
+
 Daeki Hong
 
 ## Contact

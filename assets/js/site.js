@@ -125,12 +125,15 @@
       menu.classList.remove("hidden");
       document.body.classList.add("menu-open");
       toggle.setAttribute("aria-expanded", "true");
+      close.focus();
     }
 
     function closeMenu() {
+      if (menu.classList.contains("hidden")) return;
       menu.classList.add("hidden");
       document.body.classList.remove("menu-open");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.focus({ preventScroll: true });
     }
 
     function toggleMenu() {
@@ -145,6 +148,19 @@
     if (close) {
       close.addEventListener("click", closeMenu);
     }
+
+    menu.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab") return;
+      var links = menu.querySelectorAll("a");
+      var last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === close) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        close.focus();
+      }
+    });
 
     menu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeMenu);

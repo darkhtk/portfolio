@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Oracluna Tarot · 모바일 RAG 제품 | 홍대기</title>
-<meta name="description" content="Oracluna Tarot의 고민 선택, 셔플과 컷, 78장 카드 휠, Qdrant RAG 해석, 저장과 이미지 공유 구현."/>
-<meta property="og:title" content="Oracluna Tarot · 모바일 RAG 제품"/>
-<meta property="og:description" content="78장 카드 선택 UX와 질문 중심 RAG 해석, 저장·공유까지 직접 설계하고 구현한 모바일 타로 리딩 웹앱."/>
+<title>오라클루나 · 타로 리딩과 커뮤니티 | 홍대기</title>
+<meta name="description" content="오라클루나에서 타로를 뽑고, 풀이를 저장하고, 내 메모는 남겨 둔 채 친구에게 풀이를 보여 주는 과정을 담았습니다."/>
+<meta property="og:title" content="오라클루나 · 타로 리딩과 커뮤니티"/>
+<meta property="og:description" content="오라클루나에서 타로를 뽑고, 풀이를 저장하고, 내 메모는 남겨 둔 채 친구에게 풀이를 보여 주는 과정을 담았습니다."/>
 <meta property="og:type" content="article"/>
-<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna-three-card-reveal.jpg"/>
+<meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna/share-preview.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/ai-systems/oracluna-tarot/"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Oracluna Tarot · 모바일 RAG 제품"/>
-<meta name="twitter:description" content="질문 입력, 카드 선택, 질문과 카드 정보를 반영한 해석, 저장과 공유를 제공하는 모바일 타로 웹앱."/>
-<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna-three-card-reveal.jpg"/>
+<meta name="twitter:title" content="오라클루나 · 타로 리딩과 커뮤니티"/>
+<meta name="twitter:description" content="오라클루나에서 타로를 뽑고, 풀이를 저장하고, 내 메모는 남겨 둔 채 친구에게 풀이를 보여 주는 과정을 담았습니다."/>
+<meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/oracluna/share-preview.png"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/ai-systems/oracluna-tarot/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/ai-systems/oracluna-tarot/"/>
 <link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/ai-systems/oracluna-tarot/"/>
@@ -23,214 +23,319 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "bg-grid": "#0E141B",
-      "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F",
-      "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787",
-      "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] },
-    borderRadius: { DEFAULT: "0.5rem", xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem" }
-  } } }
-</script>
-<link rel="stylesheet" href="../../assets/css/portfolio-dark.css"/>
+<script src="../../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../../assets/css/project-captures.css"/>
+<link rel="stylesheet" href="../../assets/css/oracluna-case.css"/>
+<link rel="stylesheet" href="../../assets/css/portfolio.css"/>
 </head>
-<body class="overflow-x-hidden font-body antialiased">
+<body class="project-case oracluna-case font-body antialiased">
 <div class="relative">
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../" class="nav-link is-active">ai</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>홍대기<span class="signature">Daeki Hong</span></a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a href="../../" class="nav-link">홈</a>
+        <a href="../../projects/" class="nav-link">프로젝트</a>
+        <a href="../../engineering/" class="nav-link">기술 노트</a>
+        <a href="../../ai-systems/" class="nav-link" aria-current="location">AI</a>
+        <a href="../../about/" class="nav-link">프로필</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">KO</span>
-          <a href="../../en/ai-systems/oracluna-tarot/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">EN</a>
-        </div>
-        <a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] tracking-wide text-accent-cyan border border-accent-cyan/40 hover:bg-accent-cyan/10">[ oracluna.com <span aria-hidden="true">&nearr;</span> ]</a>
-        <button data-mobile-menu-toggle aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="언어"><span aria-current="true">KO</span><a href="../../en/ai-systems/oracluna-tarot/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="메인 메뉴">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="메뉴 닫기" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">&rarr;</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">industrial <span aria-hidden="true">&rarr;</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">&rarr;</span></a>
-        <a href="../" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">ai systems <span aria-hidden="true">&rarr;</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">KO</span>
-        <a href="../../en/ai-systems/oracluna-tarot/" class="px-3 py-2 text-text-secondary border border-hairline">EN</a>
-      </div>
-      <div class="mt-auto pt-6 border-t border-hairline"><a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan w-full justify-center normal-case tracking-normal">oracluna.com <span aria-hidden="true">&nearr;</span></a></div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="메뉴">
+      <div class="drawer-top">홍대기<button type="button" class="menu-button" data-mobile-menu-close aria-label="메뉴 닫기"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">홈</a>
+        <a href="../../projects/">프로젝트</a>
+        <a href="../../engineering/">기술 노트</a>
+        <a href="../../ai-systems/" aria-current="location">AI</a>
+        <a href="../../about/">프로필</a>
+        <a href="../../print/resume/" class="text-link">이력서</a>
+        <a href="../../print/ko-portfolio/" class="text-link">인쇄용 포트폴리오</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-60"></div>
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-        <div class="lg:col-span-7 flex flex-col gap-7">
-          <div class="kicker kicker-amber border border-accent-amber/30 bg-accent-amber/5 px-3 py-1.5 w-fit">// mobile tarot web app · rag · live</div>
-          <h1 class="display-hero text-text-primary kr-balance">Oracluna Tarot.</h1>
-          <p class="font-mono text-[12px] uppercase tracking-widest text-text-secondary">concern → cut → 78-card wheel → save / share</p>
-          <p class="max-w-2xl border-l-2 border-accent-cyan/40 pl-5 text-[15px] leading-[1.85] text-text-secondary sm:text-base kr-balance">
-            고민을 고르면 카드 수가 정해집니다. 카드를 섞고 자른 뒤 78장 휠에서 직접 뽑습니다. 질문, 배열 위치, 정·역방향과 검색된 카드 정보를 서버에 보내 해석을 받고, 결과는 저장하거나 이미지로 공유할 수 있습니다.
-          </p>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://oracluna.com/" target="_blank" rel="noopener noreferrer" class="btn-cyan normal-case tracking-normal">oracluna.com <span aria-hidden="true">&nearr;</span></a>
-            <a href="#demo-video" class="btn-ghost">영상 보기 <span aria-hidden="true">&darr;</span></a>
-            <a href="#experience" class="btn-ghost">사용 흐름 <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="chip chip-cyan">Mobile-first</span><span class="chip">Vanilla JavaScript</span><span class="chip">Qdrant RAG</span><span class="chip">Ollama / OpenAI</span><span class="chip">Docker · NAS</span>
-          </div>
+    <section class="case-section" aria-labelledby="case-title">
+      <div class="case-intro">
+        <p class="kicker kicker-amber">모바일 웹 · 한국어와 영어</p>
+        <h1 id="case-title" class="display-hero mt-4 text-text-primary">Oracluna</h1>
+        <p class="case-intro__lead">오라클루나는 고민을 적고 직접 카드를 뽑아 풀이를 읽는 곳입니다. 처음부터 개인적인 얘기를 꺼내긴 망설여질 수 있어, 질문을 쓰기 전에 먼저 열어 볼 예시를 다섯 가지 만들었습니다.</p>
+      </div>
+      <div class="case-links">
+        <a href="https://www.oracluna.com/?lang=ko" target="_blank" rel="noopener noreferrer">oracluna.com <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+        <a href="#experience">타로 예시 <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+        <a href="#engineering">구현과 성능 <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+      </div>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="홈에서 세 장을 공개하기까지">
+          <figure class="case-gallery__item" data-capture="ko-home">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-home.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-home.png" width="390" height="844" loading="eager" alt="오라클루나 홈"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>오라클루나 홈</h3><p>홈에서 타로를 시작합니다. 아래 탭에서는 다른 사람의 글을 읽거나 내 보관함과 피드를 열 수 있습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-cut">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-cut.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-cut.png" width="780" height="1688" loading="eager" alt="카드를 세 묶음으로 나누기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>카드를 세 묶음으로 나누기</h3><p>78장을 26장씩 세 묶음으로 나눕니다. 어떤 묶음을 고르느냐에 따라 카드를 다시 쌓는 순서가 달라집니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-two">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-two.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-two.png" width="780" height="1688" loading="lazy" alt="두 장을 고른 상태"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>두 장을 고른 상태</h3><p>고른 카드는 원을 따라 늘어선 카드들 사이에서 앞으로 나옵니다. 마음이 바뀌면 아래쪽에서 그 카드만 눌러 되돌릴 수 있습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-reveal">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-reveal.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-reveal.png" width="780" height="1688" loading="lazy" alt="현재, 흐름, 조언"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>현재, 흐름, 조언</h3><p>세 장은 차례로 현재, 흐름, 조언을 뜻합니다. 카드가 바로 놓였는지 거꾸로 놓였는지도 이름 아래에 표시하고 풀이에 반영합니다.</p></figcaption>
+          </figure>
         </div>
-        <div class="min-w-0 lg:col-span-5">
-          <div class="term-window ticks mx-auto max-w-[360px]"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>READING_03</span><span class="text-success-green">LIVE</span></div>
-            <div class="media-frame aspect-[456/856] border-t border-hairline"><img src="../../assets/images/oracluna-three-card-reveal.jpg" alt="Oracluna Tarot 3장 카드 공개 화면" loading="eager"/></div>
-          </div>
+      </div>
+      <p class="case-status">오늘의 운세는 한 장, 이달의 운세는 세 장을 뽑습니다. 직접 적은 질문에는 세 장이나 일곱 장을 씁니다. 화면의 잔액과 뽑은 카드는 시연용입니다.</p>
+    </section>
+
+    <nav class="case-contents" aria-label="프로젝트 목차">
+      <div class="case-contents__inner">
+        <a href="#experience">그림책 타로</a>
+        <a href="#samples">가상 체험</a>
+        <a href="#rag">질문과 해석</a>
+        <a href="#sharing">보관함·피드</a>
+        <a href="#engineering">개발·운영</a>
+      </div>
+    </nav>
+
+    <section id="experience" class="case-section">
+      <p id="demo-video" class="kicker kicker-cyan mb-4">01 / 타로 일곱 장</p>
+      <h2 class="case-section__heading">첫 그림책을 그리는데, 첫 장만 자꾸 고쳐요.</h2>
+      <p class="case-section__copy">첫 그림책을 끝내고 싶은데 첫 장만 자꾸 고치게 되는 작가를 떠올렸습니다. 이 작가의 고민으로 일곱 장짜리 타로 예시를 만들었습니다. 궁금한 카드부터 한 장씩 뒤집어 봐도 되고, 곧장 전체 풀이를 읽어도 됩니다.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="그림책 창작자의 일곱 장 가상 사례">
+          <figure class="case-gallery__item" data-capture="sample-intro">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-intro.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-intro.png" width="780" height="1688" loading="lazy" alt="다섯 분야 둘러보기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>다섯 분야 둘러보기</h3><p>타로, 사주, 별자리, 손금, 관상 중 하나를 고르면 질문과 풀이를 함께 볼 수 있습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-begin">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-begin.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-begin.png" width="780" height="1688" loading="lazy" alt="첫 장에서 멈춘 그림책"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>첫 장에서 멈춘 그림책</h3><p>몇 번이나 첫 장을 다시 그린 작가가 이번에는 어떻게 해야 마지막 장까지 그릴 수 있을지 묻습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-pick">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-pick.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-pick.png" width="780" height="1688" loading="lazy" alt="한 장씩 열어 보기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>한 장씩 열어 보기</h3><p>일곱 장 중 네 번째 카드인 컵 6부터 열었습니다. 같은 카드라도 어느 자리에 나왔는지에 따라 풀이가 달라집니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-answer">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-answer.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-answer.png" width="780" height="1688" loading="lazy" alt="마지막 장면부터 그려 보기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>마지막 장면부터 그려 보기</h3><p>종이를 여섯 칸으로 접고 첫 칸과 마지막 칸에 한 장면씩 그려 보라는 제안입니다. 가운데 네 칸은 나중에 채워도 됩니다.</p><a class="oracluna-result" href="../../assets/images/oracluna/export-reading.png" target="_blank" rel="noopener noreferrer">예시 결과지 보기 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="demo-video" class="relative scroll-mt-20 border-y border-hairline bg-bg-elevated">
-      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
-        <div class="lg:col-span-7">
-          <div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 00 · VIDEO ]</span><span class="line"></span><span class="tail">youtube shorts</span></div>
-          <div class="kicker kicker-cyan">// 실제 사용 영상</div>
-          <h2 class="display-section mt-4 text-text-primary kr-balance">휴대폰에서 질문을 고르고<br/>카드를 뽑는 모습을 녹화했습니다.</h2>
-          <p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary kr-balance">질문 선택부터 카드 공개와 해석 결과 확인까지 실제 휴대폰 화면으로 찍은 영상입니다.</p>
-          <a href="https://youtube.com/shorts/JqYMvm_Q4fc?feature=share" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-accent-amber hover:text-accent-cyan">YouTube에서 보기 <span aria-hidden="true">&nearr;</span></a>
+    <section id="samples" class="case-section">
+      <p class="kicker kicker-cyan mb-4">02 / 사주·별자리·손금·관상</p>
+      <h2 class="case-section__heading">손금처럼 가느다란 선을 휴대폰에서 고르려면</h2>
+      <p class="case-section__copy">작은 화면에서 손바닥의 선 하나를 정확히 누르기는 어렵습니다. 그래서 그림에서 선을 고르면 설명이 열리고, 반대로 설명을 고르면 그림에서 해당 부분이 눈에 띄도록 했습니다.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="사주, 별자리, 손금, 관상 예시">
+          <figure class="case-gallery__item" data-capture="sample-saju">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-saju.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-saju.png" width="780" height="1688" loading="lazy" alt="사주 · 네 기둥"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>사주 · 네 기둥</h3><p>네 기둥 가운데 월주를 고른 모습입니다. 표에 선택한 기둥을 표시하고, 아래에 오행별 개수와 월주 풀이를 보여 줍니다.</p><a class="oracluna-result" href="../../assets/images/oracluna/export-saju.png" target="_blank" rel="noopener noreferrer">예시 결과지 보기 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-astrology">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-astrology.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-astrology.png" width="780" height="1688" loading="lazy" alt="별자리 · 달의 위치"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>별자리 · 달의 위치</h3><p>사주와 같은 가상 인물의 출생 정보를 썼습니다. 별자리 차트에서 태양과 달, 상승궁을 하나씩 골라 설명을 읽을 수 있습니다.</p><a class="oracluna-result" href="../../assets/images/oracluna/export-astrology.png" target="_blank" rel="noopener noreferrer">예시 결과지 보기 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-palm">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-palm.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-palm.png" width="780" height="1688" loading="lazy" alt="손금 · 손바닥 가운데 선"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>손금 · 손바닥 가운데 선</h3><p>손금은 사진 대신 선으로 그렸습니다. 손바닥의 선과 아래쪽에 적힌 이름 중 어느 쪽을 눌러도 같은 풀이가 열립니다.</p><a class="oracluna-result" href="../../assets/images/oracluna/export-palm.png" target="_blank" rel="noopener noreferrer">예시 결과지 보기 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="sample-face">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/sample-face.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/sample-face.png" width="780" height="1688" loading="lazy" alt="관상 · 입꼬리"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>관상 · 입꼬리</h3><p>얼굴 그림에서 입꼬리를 고른 모습입니다. 눈썹이나 턱선도 따로 볼 수 있고 세 곳의 풀이를 한꺼번에 펼칠 수도 있습니다.</p><a class="oracluna-result" href="../../assets/images/oracluna/export-face.png" target="_blank" rel="noopener noreferrer">예시 결과지 보기 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></figcaption>
+          </figure>
         </div>
-        <figure class="mx-auto w-full max-w-[340px] lg:col-span-5">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span>
-            <div class="card-bar"><span>ORACLUNA_SHORTS</span><span class="text-success-green">PLAY</span></div>
-            <div class="media-frame video video-portrait border-t border-hairline">
-              <iframe src="https://www.youtube-nocookie.com/embed/JqYMvm_Q4fc?rel=0&amp;playsinline=1" title="Oracluna Tarot 실제 사용 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-sm leading-6 text-text-secondary kr-balance">Oracluna Tarot 모바일 웹앱을 세로 화면으로 촬영한 YouTube Shorts.</figcaption>
-        </figure>
+      </div>
+      <p class="case-status">다섯 가지 모두 가상 사례라 로그인하거나 사진을 올릴 필요가 없습니다. 저장한 결과지에도 예시라고 표시했습니다. 현재 일반 회원이 본인에 대한 풀이를 받을 수 있는 분야는 타로뿐입니다.</p>
+    </section>
+
+    <section id="rag" class="case-section">
+      <p class="kicker kicker-cyan mb-4">03 / 질문에 맞춰 카드 읽기</p>
+      <h2 class="case-section__heading">팀장을 맡아도 실무를 계속할 수 있을까?</h2>
+      <p class="case-section__copy">팀장 제안을 받은 사람이 궁금한 건 앞으로도 실무를 할 수 있느냐는 겁니다. 그래서 첫 화면에는 제안을 받아들이기 전에 확인할 조건부터 보여 줍니다. 왜 그런 답이 나왔는지는 카드별로 펼쳐 읽을 수 있습니다.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="팀장 제안에 대한 별도의 예시 리딩">
+          <figure class="case-gallery__item" data-capture="answer">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/answer.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/answer.png" width="780" height="1688" loading="lazy" alt="종합 리딩"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>종합 리딩</h3><p>제안을 받아들이기 전에 맡을 일과 결정할 수 있는 범위를 먼저 물어보라는 답입니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-present">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/detail-present.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/detail-present.png" width="780" height="1688" loading="lazy" alt="현재 · 소드 2"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>현재 · 소드 2</h3><p>두 역할 사이에서 결정을 미루고 있습니다. 지금 판단하려면 어떤 정보가 더 필요한지 짚습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-flow">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/detail-flow.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/detail-flow.png" width="780" height="1688" loading="lazy" alt="흐름 · 펜타클 8"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>흐름 · 펜타클 8</h3><p>그동안 직접 일하면서 익힌 기술 가운데 팀장이 된 뒤에도 계속 쓰고 싶은 게 무엇인지 돌아봅니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="detail-advice">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/detail-advice.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/detail-advice.png" width="780" height="1688" loading="lazy" alt="조언 · 절제"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>조언 · 절제</h3><p>관리와 실무 중 하나를 포기하기 전에 각각에 얼마나 시간을 쓸 수 있을지 의논해 보라는 조언입니다.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case-notes">
+        <div><h3>카드 순서와 방향을 풀이에 반영하는 법</h3><p>질문을 보낼 때 카드의 순서와 자리, 정방향인지 역방향인지도 담습니다. 서버에서는 Cloudflare Vectorize로 관련 자료를 찾고 중복을 덜어 냅니다. 이 자료와 질문을 OpenAI에 보내 전체 풀이와 카드별 설명을 만듭니다.</p></div>
+        <div><h3>영상보다 풀이가 먼저 도착하면</h3><p>카드는 직접 고르되 섞거나 뒤집는 영상은 건너뛸 수 있게 했습니다. 선택한 카드와 영상 재생 상태를 따로 관리하기 때문에, 풀이가 먼저 도착하면 영상이 끝나기 전에도 바로 읽을 수 있습니다.</p></div>
       </div>
     </section>
 
-    <section id="experience" class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 01 · EXPERIENCE ]</span><span class="line"></span><span class="tail">지금 할 일만 표시</span></div>
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-7">
-          <div class="kicker kicker-cyan">// 시작 화면</div>
-          <h2 class="display-section mt-4 text-text-primary kr-balance">고민에 따라 질문과 카드 수를 정했습니다.</h2>
-          <p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary kr-balance">오늘·이달 운세는 바로 시작합니다. 다른 고민은 질문을 한 줄 받고 1·3·7장 중 알맞은 배열을 엽니다. 사용 중인 단계 외의 버튼과 선택지는 화면에서 숨겼습니다.</p>
-          <div class="mt-8 grid gap-px border border-hairline bg-hairline sm:grid-cols-3 font-mono text-[11px] uppercase tracking-widest">
-            <div class="bg-bg-primary p-4"><div class="text-text-muted">spread</div><div class="mt-1 text-accent-cyan">1 · 3 · 7 cards</div></div>
-            <div class="bg-bg-primary p-4"><div class="text-text-muted">target viewport</div><div class="mt-1 text-accent-cyan">390 × 844</div></div>
-            <div class="bg-bg-primary p-4"><div class="text-text-muted">horizontal overflow</div><div class="mt-1 text-success-green">0</div></div>
-          </div>
+    <section id="sharing" class="case-section">
+      <p class="kicker kicker-cyan mb-4">04 / 보관함과 피드</p>
+      <h2 class="case-section__heading">친구에게 풀이를 보여 주고 싶을 때</h2>
+      <p class="case-section__copy">풀이를 다시 볼 수 있는 시간은 24시간입니다. 더 오래 두고 싶으면 보관함에 저장합니다. 피드에 올릴 때는 원본에서 전체 풀이와 카드 그림만 가져옵니다. 처음 적은 질문과 나중에 남긴 메모는 보관함에만 남습니다.</p>
+      <p class="case-section__copy">풀이 자체에 사적인 얘기가 나올 수도 있어 게시 전에 다른 사람에게 보일 글과 그림을 미리 보여 줍니다. 게시물을 지워도 보관함의 원본은 남습니다. 아래 계정과 글은 시연용입니다.</p>
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="게시물 작성, 보관함 선택, 공개 범위와 피드">
+          <figure class="case-gallery__item" data-capture="ko-post">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-post.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-post.png" width="780" height="1688" loading="lazy" alt="글을 쓰는 동안은 비공개"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>글을 쓰는 동안은 비공개</h3><p>새 글은 ‘나만 보기’로 시작합니다. 글과 사진을 올리거나 보관함에서 풀이를 고를 수 있고, 여기서 새로 카드를 뽑을 수도 있습니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-picker">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-picker.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-picker.png" width="390" height="844" loading="lazy" alt="공유할 풀이 고르기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>공유할 풀이 고르기</h3><p>최근 24시간 안에 받은 풀이와 따로 저장한 풀이를 나눠 뒀습니다. 공유할 풀이 하나를 고르면 미리보기가 열립니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-audience">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-audience.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-audience.png" width="780" height="1688" loading="lazy" alt="공개 범위 선택"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>공개 범위 선택</h3><p>글을 다 쓴 뒤 나만 볼지, 친구에게만 보여 줄지, 회원 모두에게 공개할지 정합니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-feed">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-feed.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-feed.png" width="390" height="844" loading="lazy" alt="내 피드"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>내 피드</h3><p>내가 올린 글은 공개 범위에 상관없이 한곳에 모입니다. 사진으로 찾을 때는 격자로, 글을 읽을 때는 목록으로 볼 수 있습니다.</p></figcaption>
+          </figure>
         </div>
-        <figure class="lg:col-span-5 mx-auto w-full max-w-[330px]">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_01</span><span class="text-text-muted">CONCERN</span></div><div class="media-frame aspect-[456/856]"><img src="../../assets/images/oracluna-question.jpg" alt="오늘·이달·다른 고민·깊은 고민을 고르는 Oracluna 시작 화면"/></div></div>
-          <figcaption class="mt-3 text-sm leading-6 text-text-secondary kr-balance">첫 화면에서 고른 고민에 따라 질문 입력 여부와 카드 수가 달라집니다.</figcaption>
-        </figure>
+      </div>
+      <div class="case-notes">
+        <div><h3>이미지와 링크로 공유할 때</h3><p>휴대폰에서 공유 버튼을 누른 뒤에야 이미지를 만들면 공유 창이 뜨지 않는 경우가 있었습니다. 그래서 풀이가 도착할 때 이미지를 미리 만듭니다. 링크로 보내면 질문과 풀이만 보이고 메모는 빠집니다. 링크는 24시간 뒤에 만료되며 그전에도 공유를 끊을 수 있습니다.</p></div>
+        <div><h3>사진을 올리다 그만뒀을 때</h3><p>브라우저에서 사진을 다시 그려 원본 파일명과 촬영 정보를 뺍니다. 올리기 전까지 사진은 작성자만 볼 수 있습니다. 글에 쓰지 않은 사진은 지우고 게시한 사진은 따로 백업합니다.</p></div>
       </div>
     </section>
 
-    <section class="relative bg-grid-dots">
-      <div class="absolute inset-0 bg-grid-lines pointer-events-none opacity-50"></div>
-      <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div class="chapter-rule mb-14"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 02 · RITUAL ]</span><span class="line"></span><span class="tail">shuffle / cut / choose</span></div>
-        <div class="grid gap-10 lg:grid-cols-2">
-          <article class="grid gap-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center">
-            <figure class="mx-auto w-full max-w-[260px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_03</span><span class="text-text-muted">CUT</span></div><div class="media-frame aspect-[456/856]"><img src="../../assets/images/oracluna-cut.jpg" alt="선택한 묶음부터 다시 쌓는 3분할 카드 컷 화면"/></div></div></figure>
-            <div><div class="kicker kicker-amber">// three-way cut</div><h2 class="mt-3 font-display text-2xl font-bold text-text-primary kr-balance">고른 묶음부터 세 묶음을 다시 쌓습니다.</h2><p class="mt-4 text-sm leading-7 text-text-secondary kr-balance">세 묶음 중 하나를 고르면 선택한 묶음부터 차례로 재결합합니다. 화면에 놓인 카드를 그대로 이어 움직여 셔플과 선택 단계가 갑자기 끊기지 않게 했습니다.</p></div>
-          </article>
-          <article class="grid gap-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center">
-            <figure class="mx-auto w-full max-w-[260px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>STEP_04</span><span class="text-text-muted">CARD WHEEL</span></div><div class="media-frame aspect-[456/856]"><img src="../../assets/images/oracluna-card-wheel.jpg" alt="78장을 부채꼴로 펼친 Oracluna 카드 휠"/></div></div></figure>
-            <div><div class="kicker kicker-cyan">// draggable card wheel</div><h2 class="mt-3 font-display text-2xl font-bold text-text-primary kr-balance">78장을 부채꼴 휠에서 직접 고릅니다.</h2><p class="mt-4 text-sm leading-7 text-text-secondary kr-balance">손가락으로 휠을 돌리고 카드 자체를 누르면 앞으로 빠져나와 선택 칸에 놓입니다. 카드 수가 달라져도 같은 조작을 유지하도록 휠의 회전 범위와 선택 위치를 함께 맞췄습니다.</p></div>
-          </article>
+    <section id="engineering" class="case-section">
+      <p class="kicker kicker-cyan mb-4">05 / 개발과 운영</p>
+      <h2 class="case-section__heading">그사이 글쓴이가 공개 범위를 바꿨다면?</h2>
+      <p class="case-section__copy">피드에서 커뮤니티로 돌아갈 때마다 방금 읽은 글까지 새로 내려받고 있었습니다. 그렇다고 이전 화면을 그대로 띄우면 그사이 비공개로 바뀐 글이 보일 수 있습니다. 전체 회원에게 공개된 목록만 잠시 보관하고, 다시 보여 주기 전에 서버에 한 번 더 물어보도록 했습니다.</p>
+      <div class="oracluna-operations">
+      <div class="case-gallery case-gallery--mobile" data-case-gallery>
+        <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="로그인과 커뮤니티 예시">
+          <figure class="case-gallery__item" data-capture="ko-login">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-login.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-login.png" width="390" height="844" loading="lazy" alt="회원 로그인"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>회원 로그인</h3><p>Google, 카카오, 네이버로 로그인할 수 있습니다. 서로 다른 계정에서 같은 이름을 쓰더라도 풀이와 잔액은 따로 관리합니다.</p></figcaption>
+          </figure>
+          <figure class="case-gallery__item" data-capture="ko-community">
+            <a class="case-capture" data-capture-open href="../../assets/images/oracluna/ko-community.png" target="_blank" rel="noopener noreferrer" title="화면 확대">
+              <img src="../../assets/images/oracluna/ko-community.png" width="390" height="844" loading="lazy" alt="커뮤니티 다시 열기"/>
+              <span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span>
+            </a>
+            <figcaption><h3>커뮤니티 다시 열기</h3><p>‘둘러보기’에는 모든 회원이 볼 수 있는 글만 나옵니다. 친구가 올린 글은 별도 탭에서 불러옵니다.</p></figcaption>
+          </figure>
         </div>
       </div>
-    </section>
-
-    <section class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 03 · PROBLEMS ]</span><span class="line"></span><span class="tail">직접 풀어낸 문제들</span></div>
-      <div class="grid gap-5 md:grid-cols-3">
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">01</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary kr-balance">애니메이션과 상태를 분리</h2><p class="mt-4 text-sm leading-7 text-text-secondary kr-balance">셔플, 컷, 휠 선택과 공개를 각각 별도 상태로 뒀습니다. 움직이는 카드는 원본과 분리했고, 애니메이션이 끝나지 않으면 watchdog이 화면에 남은 레이어를 치웁니다.</p></article>
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">02</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary kr-balance">공유 지연을 앞에서 처리</h2><p class="mt-4 text-sm leading-7 text-text-secondary kr-balance">공유 버튼을 누른 뒤 포스터를 만들면 모바일의 사용자 제스처 유효 시간이 끝날 수 있었습니다. 결과가 완성될 때 제한된 크기의 Blob을 미리 만들어 즉시 전달합니다.</p></article>
-        <article class="card ticks p-6"><span class="tr"></span><span class="bl"></span><div class="font-mono text-2xl text-accent-cyan">03</div><h2 class="mt-4 font-display text-xl font-bold text-text-primary kr-balance">iOS 오디오 정책 대응</h2><p class="mt-4 text-sm leading-7 text-text-secondary kr-balance">첫 사용자 제스처에서 AudioContext를 활성화하고 동작별 재생과 중복 방지 시간을 나눴습니다. 셔플과 카드 공개 피드백이 iOS에서도 끊기지 않게 했습니다.</p></article>
+      <div class="case-notes">
+        <div><h3>서버가 확인한 목록만 재사용하기</h3><p>같은 탭에서만 목록을 최대 2분간 보관합니다. 서버는 로그인 상태와 공개 범위를 확인한 뒤 목록에 변화가 없으면 HTTP 304로 답합니다. 글을 고치거나 탭을 숨기면 사본을 지웁니다. 친구에게만 보이는 글과 비공개 글은 캐시에서 제외합니다.</p></div>
+        <div><h3><span class="oracluna-delta">578 → 371 ms</span></h3><p>피드에서 커뮤니티로 돌아와 같은 글이 다시 보일 때까지 걸린 시간의 중앙값입니다. PC 한 대의 Chrome에서 화면 크기를 390 × 844로 맞추고, 변경 전후 각각 한국어 5회와 영어 5회씩 측정했습니다. 첫 방문은 제외했습니다.</p></div>
+        <div><h3>문스톤 잔액을 한 곳에서 관리한 이유</h3><p>Cloudflare Workers에서 웹 화면과 API를 제공하고 D1에는 계정과 풀이를, R2에는 사진을 저장합니다. 회원 기능을 합치면서 문스톤 잔액을 두 곳에 복사하지 않고 기존 결제 기록을 기준으로 구매와 환불을 처리했습니다.</p></div>
       </div>
-    </section>
-
-    <section id="rag" class="relative border-y border-hairline bg-bg-elevated">
-      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
-        <div class="lg:col-span-7">
-          <div class="chapter-rule mb-10"><span class="tag text-accent-amber border-accent-amber/40 bg-accent-amber/5">[ 04 · RAG ]</span><span class="line"></span></div>
-          <h2 class="display-section text-text-primary kr-balance">질문과 카드 정보를 함께 전달합니다.</h2>
-          <p class="mt-5 max-w-2xl text-[15px] leading-8 text-text-secondary kr-balance">모델에 질문, 배열 위치, 카드, 정·역방향, 검색된 카드 정보를 함께 전달합니다. 중복된 검색 결과는 합치고, 현재 선택과 다음 행동을 설명하도록 출력 규칙을 정했습니다.</p>
-          <div class="mt-8 grid gap-3">
-            <div class="lane"><span class="lane-num">01</span><div class="kicker kicker-cyan">context</div><div class="mt-2 font-display font-bold text-text-primary">질문 · 주제 · 배열 위치 · 정역방향</div></div>
-            <div class="lane-arrow">↓</div>
-            <div class="lane"><span class="lane-num">02</span><div class="kicker kicker-cyan">retrieval</div><div class="mt-2 font-display font-bold text-text-primary">Qdrant 카드 지식 검색과 중복 근거 병합</div></div>
-            <div class="lane-arrow">↓</div>
-            <div class="lane"><span class="lane-num">03</span><div class="kicker kicker-cyan">provider</div><div class="mt-2 font-display font-bold text-text-primary">로컬 Ollama 개발 · OpenAI API 배포</div></div>
-          </div>
-        </div>
-        <figure class="lg:col-span-5 mx-auto w-full max-w-[350px]">
-          <div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>RESULT</span><span class="text-text-muted">QUESTION + CARD DATA</span></div><div class="media-frame aspect-[456/856]"><img src="../../assets/images/oracluna-rag-reading.jpg" alt="질문과 카드 근거를 반영한 Oracluna 카드별 해석 화면"/></div></div>
-          <figcaption class="mt-3 text-sm leading-6 text-text-secondary kr-balance">결과 화면에서는 일반적인 카드 뜻보다 사용자가 적은 질문에 먼저 답하도록 했습니다.</figcaption>
-        </figure>
       </div>
-    </section>
-
-    <section class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div class="chapter-rule mb-14"><span class="tag text-accent-cyan border-accent-cyan/40 bg-accent-cyan/5">[ 05 · DELIVERY ]</span><span class="line"></span><span class="tail">save / restore / share / verify</span></div>
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-        <figure class="lg:col-span-5 mx-auto w-full max-w-[350px]"><div class="term-window ticks"><span class="tr"></span><span class="bl"></span><div class="card-bar"><span>COMPLETE</span><span class="text-success-green">SAVE · SHARE</span></div><div class="media-frame aspect-[456/856]"><img src="../../assets/images/oracluna-save-share.jpg" alt="저장하기·공유하기·처음으로 동작이 보이는 Oracluna 결과 화면"/></div></div></figure>
-        <div class="lg:col-span-7">
-          <div class="kicker kicker-cyan">// 저장 · 복원 · 공유</div>
-          <h2 class="display-section mt-4 text-text-primary kr-balance">결과를 저장하고 다시 열거나 공유할 수 있습니다.</h2>
-          <p class="mt-5 text-[15px] leading-8 text-text-secondary kr-balance">해석 결과를 저장하고 다시 열거나 삭제할 수 있으며, 이미지로 공유할 수도 있습니다. Node 서버는 요청 검증, 속도 제한, 정적 캐시, health endpoint를 담당하고 Docker와 NAS 리버스 프록시에서 실행합니다.</p>
-          <div class="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4">
-            <div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">78</div><div class="mt-2 text-xs text-text-muted">카드 카탈로그</div></div>
-            <div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">156</div><div class="mt-2 text-xs text-text-muted">정·역방향 지식 행</div></div>
-            <div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-accent-cyan">170</div><div class="mt-2 text-xs text-text-muted">검색 레코드</div></div>
-            <div class="bg-bg-primary p-4"><div class="font-mono text-2xl text-success-green">0</div><div class="mt-2 text-xs text-text-muted">누락 카드 자산</div></div>
-          </div>
-          <p class="mt-5 font-mono text-[11px] uppercase tracking-widest text-text-muted">78 png · 78 svg · 78 metadata · data validation · api/ui smoke test</p>
-        </div>
+      <div class="case-notes">
+        <div><h3>연결이 끊긴 뒤 같은 질문을 다시 보냈을 때</h3><p>같은 질문을 다시 보내면 요청 번호로 이미 끝난 풀이가 있는지 먼저 찾습니다. 맞춤 풀이를 만들지 못해 기본 해설만 보여 줬다면 그 요청에 잡아 둔 문스톤을 다시 쓸 수 있게 돌려놓습니다.</p></div>
+        <div><h3>환불과 재충전이 겹칠 때</h3><p>환불한 요청의 처리가 뒤늦게 끝나도 새로 충전한 문스톤이 빠져나가면 안 됩니다. 토스페이먼츠의 주문 상태와 문스톤 기록을 대조하고, 환불과 충전, 풀이 완료 순서를 바꿔 가며 확인했습니다.</p></div>
       </div>
     </section>
 
     <section class="relative border-y border-hairline bg-bg-elevated">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 flex flex-col lg:flex-row gap-8 lg:items-end lg:justify-between">
-        <div class="max-w-2xl"><div class="kicker kicker-cyan mb-4">// next</div><h2 class="display-section text-text-primary kr-balance">관련 작업.</h2></div>
-        <div class="flex flex-wrap gap-3"><a href="../genworld-ollama/" class="btn-cyan">GenWorld + Ollama <span aria-hidden="true">&rarr;</span></a><a href="../ops-cure/" class="btn-ghost">Ops-Cure <span aria-hidden="true">&nearr;</span></a><a href="../" class="btn-ghost">AI Systems <span aria-hidden="true">&nearr;</span></a></div>
+        <div class="max-w-2xl"><div class="kicker kicker-cyan mb-4">다른 작업</div><h2 class="display-section text-text-primary kr-balance">관련 프로젝트</h2></div>
+        <div class="flex flex-wrap gap-3"><a href="../genworld-ollama/" class="btn-cyan">GenWorld + Ollama <span aria-hidden="true">&rarr;</span></a><a href="../ops-cure/" class="btn-ghost">Ops-Cure <span aria-hidden="true">&nearr;</span></a><a href="../" class="btn-ghost">AI 프로젝트 <span aria-hidden="true">&nearr;</span></a></div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span>· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2"><a href="../../" class="hover:text-accent-cyan">home</a><a href="../../projects/" class="hover:text-accent-cyan">industrial</a><a href="../" class="hover:text-accent-cyan">ai</a><a href="../../about/" class="hover:text-accent-cyan">profile</a><a href="../../en/ai-systems/oracluna-tarot/" class="hover:text-accent-cyan">en</a></div>
-      <div>oracluna tarot · mobile rag product · © 2026</div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../print/resume/">이력서</a>
+        <a href="../../print/ko-portfolio/">인쇄용 포트폴리오</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
+      </div>
     </div>
   </footer>
 </div>
 <script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/project-captures.js"></script>
 </body>
 </html>

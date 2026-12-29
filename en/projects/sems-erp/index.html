@@ -1,97 +1,81 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SEMS ERP · Case Study | Daeki Hong</title>
-<meta name="description" content="Motor manufacturing MRP linking order specifications and BOM to production, purchasing, outsourcing, material issue, actuals, receipts, and shipping. Vanilla JS, Node.js, PostgreSQL. Screens use fictional demonstration data."/>
-<meta property="og:title" content="SEMS ERP · Case Study"/>
-<meta property="og:description" content="Motor manufacturing MRP linking order specifications and BOM to production, purchasing, outsourcing, material issue, actuals, receipts, and shipping. Vanilla JS, Node.js, PostgreSQL. Screens use fictional demonstration data."/>
+<title>SEMS ERP · Motor manufacturing | Daeki Hong</title>
+<meta name="description" content="See how SEMS ERP calculates shortages and tracks production, purchasing and shipment for a fictional order of two motors."/>
+<meta property="og:title" content="SEMS ERP · Motor manufacturing"/>
+<meta property="og:description" content="See how SEMS ERP calculates shortages and tracks production, purchasing and shipment for a fictional order of two motors."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://darkhtk.github.io/portfolio/assets/images/sems-v4/erp-v4-01-planning-overview.png"/>
 <meta property="og:url" content="https://darkhtk.github.io/portfolio/en/projects/sems-erp/"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="SEMS ERP · Case Study"/>
-<meta name="twitter:description" content="Motor manufacturing MRP linking order specifications and BOM to production, purchasing, outsourcing, material issue, actuals, receipts, and shipping. Vanilla JS, Node.js, PostgreSQL. Screens use fictional demonstration data."/>
+<meta name="twitter:title" content="SEMS ERP · Motor manufacturing"/>
+<meta name="twitter:description" content="See how SEMS ERP calculates shortages and tracks production, purchasing and shipment for a fictional order of two motors."/>
 <meta name="twitter:image" content="https://darkhtk.github.io/portfolio/assets/images/sems-v4/erp-v4-01-planning-overview.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = { darkMode: "class", theme: { extend: {
-    colors: { "bg-primary": "#0B0F14", "bg-elevated": "#11161D", "text-primary": "#E6EDF3", "text-secondary": "#8A94A6", "text-muted": "#76818F", "accent-cyan": "#6FE3FF", "accent-amber": "#F5C26B", "success-green": "#6EE787", "danger-red": "#FF7B72", "hairline": "rgba(230,237,243,0.08)", "hairline-strong": "rgba(230,237,243,0.16)" },
-    fontFamily: { display: ["Space Grotesk", "Noto Sans KR", "sans-serif"], body: ["Noto Sans KR", "sans-serif"], mono: ["JetBrains Mono", "ui-monospace", "monospace"] }
-  } } }
-</script>
-<link rel="stylesheet" href="../../../assets/css/portfolio-dark.css"/>
+<script src="../../../assets/js/theme.js"></script>
 <link rel="stylesheet" href="../../../assets/css/project-captures.css"/>
 <link rel="canonical" href="https://darkhtk.github.io/portfolio/en/projects/sems-erp/"/>
 <link rel="alternate" hreflang="ko" href="https://darkhtk.github.io/portfolio/projects/sems-erp/"/>
 <link rel="alternate" hreflang="en" href="https://darkhtk.github.io/portfolio/en/projects/sems-erp/"/>
+<link rel="stylesheet" href="../../../assets/css/portfolio.css"/>
 </head>
 <body class="project-case font-body antialiased">
 <div class="relative">
 
-  <header data-mobile-menu-root class="sticky-nav fixed top-0 left-0 right-0 z-50">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <a href="../../" class="font-mono text-[13px] font-bold text-accent-cyan flex items-center">daeki.hong<span class="caret"></span></a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../../" class="nav-link">home</a>
-        <a href="../../projects/" class="nav-link is-active">industrial</a>
-        <a href="../../engineering/" class="nav-link">engineering</a>
-        <a href="../../ai-systems/" class="nav-link">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="nav-link">deskrelay</a>
-        <a href="../../about/" class="nav-link">profile</a>
+  <header data-mobile-menu-root class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../"><i class="brand-mark" aria-hidden="true"></i>Daeki Hong</a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="../../" class="nav-link">Home</a>
+        <a href="../../projects/" class="nav-link" aria-current="location">Projects</a>
+        <a href="../../engineering/" class="nav-link">Engineering</a>
+        <a href="../../ai-systems/" class="nav-link">AI</a>
+        <a href="../../about/" class="nav-link">Profile</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-1 font-mono text-[11px] tracking-widest uppercase">
-          <a href="../../../projects/sems-erp/" class="px-2 py-1 text-text-muted border border-hairline hover:text-accent-cyan hover:border-accent-cyan">KO</a>
-          <span class="px-2 py-1 text-bg-primary bg-accent-cyan">EN</span>
-        </div>
-        <button data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">menu</span></button>
+      <div class="site-actions">
+        <div class="languages" role="group" aria-label="Language"><a href="../../../projects/sems-erp/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><span aria-current="true">EN</span></div>
+        <button type="button" class="menu-button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button>
       </div>
     </div>
-    <div id="mobile-menu" data-mobile-menu class="mobile-drawer fixed inset-0 hidden flex-col px-4 pt-6 pb-10 md:hidden" role="dialog" aria-modal="true" aria-label="Main menu">
-      <div class="flex items-start justify-between pb-4 border-b border-hairline">
-        <div><div class="kicker">// menu</div><div class="mt-3 font-mono text-lg text-accent-cyan">daeki.hong<span class="caret"></span></div></div>
-        <button data-mobile-menu-close aria-label="Close menu" class="p-2 border border-hairline-strong text-accent-cyan"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <div class="mt-6 grid gap-2 font-mono text-[12px] uppercase tracking-widest">
-        <a href="../../" class="flex items-center justify-between p-4 border border-hairline text-text-primary">home <span aria-hidden="true">→</span></a>
-        <a href="../../projects/" class="flex items-center justify-between p-4 border border-hairline text-accent-cyan">industrial <span aria-hidden="true">→</span></a>
-        <a href="../../engineering/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">engineering <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">ai systems <span aria-hidden="true">→</span></a>
-        <a href="../../ai-systems/deskrelay/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">deskrelay <span aria-hidden="true">→</span></a>
-        <a href="../../about/" class="flex items-center justify-between p-4 border border-hairline text-text-primary">profile <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-6 flex gap-2 font-mono text-[11px] uppercase tracking-widest">
-        <a href="../../../projects/sems-erp/" class="px-3 py-2 text-text-secondary border border-hairline">KO</a>
-        <span class="px-3 py-2 text-bg-primary bg-accent-cyan">EN</span>
-      </div>
+    <div id="mobile-menu" class="mobile-drawer hidden" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer-top">Daeki Hong<button type="button" class="menu-button" data-mobile-menu-close aria-label="Close menu"><span aria-hidden="true" class="material-symbols-outlined">close</span></button></div>
+      <nav>
+        <a href="../../">Home</a>
+        <a href="../../projects/" aria-current="location">Projects</a>
+        <a href="../../engineering/">Engineering</a>
+        <a href="../../ai-systems/">AI</a>
+        <a href="../../about/">Profile</a>
+        <a href="../../../print/resume-en/" class="text-link">Resume</a>
+        <a href="../../../print/portfolio/" class="text-link">Print portfolio</a>
+      </nav>
     </div>
   </header>
 
   <main class="relative pt-16">
     <section class="case-section" aria-labelledby="case-title">
       <div class="case-intro">
-        <p class="kicker kicker-amber">MANUFACTURING MRP · FULL-STACK</p>
-        <h1 id="case-title" class="display-hero mt-4 text-text-primary">SEMS ERP.</h1>
-        <p class="case-intro__lead">Motor manufacturing MRP, from order to shipment.</p>
-        <p class="case-intro__body">I built the rules, UI, API, and storage for calculating shortages and deciding what to make and buy.</p>
+        <p class="kicker kicker-amber">Manufacturing · Material requirements planning (MRP)</p>
+        <h1 id="case-title" class="display-hero mt-4 text-text-primary">SEMS ERP</h1>
+        <p class="case-intro__lead">An order comes in for two motors. Can the shop assemble both today?</p>
+        <p class="case-intro__body">I built the screens, calculations, API and database behind that decision. The system compares the parts list with available stock and identifies what the shop needs to make or buy.</p>
       </div>
-      <p class="case-status">Screens show a demonstration with fictional orders.</p>
-      <div class="ticker mt-6"><span>Vanilla JS</span><span>Node.js</span><span>PostgreSQL / JSONB</span><span>Cloud Run / Cloud SQL</span></div>
+      <p class="case-status">All orders and customer details shown here are fictional.</p>
+      <p class="project-tools">Vanilla JS · Node.js · PostgreSQL / JSONB · Cloud Run / Cloud SQL</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="01-planning-overview">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-01-planning-overview.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-01-planning-overview.png" width="2160" height="1500" loading="eager" alt="Order-based planning overview"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Order-based planning overview</h3><p>An independent role example with multiple fictional orders, showing due dates, shortages, the planning queue, and issued work together.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-01-planning-overview.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-01-planning-overview.png" width="2160" height="1500" loading="eager" alt="Planning by order"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Planning by order</h3><p>This view puts due dates and shortages next to planned and issued work, across several sample orders.</p></figcaption>
     </figure>
   </div>
 </div>
@@ -100,8 +84,8 @@
     <nav class="case-contents" aria-label="Project contents"><div class="case-contents__inner"><a href="#workflow">Workflow</a><a href="#orders">Orders and BOM</a><a href="#planning">Planning</a><a href="#supply">Purchasing</a><a href="#production">Actuals and stock</a><a href="#shipping">Shipping</a><a href="#mobile">Mobile</a><a href="#engineering">Engineering</a></div></nav>
 
     <section id="workflow" class="case-section">
-      <h2 class="case-section__heading">Follow the plan through to actual quantities.</h2>
-      <p class="case-section__copy">Demand is expanded from order specifications and BOM. Available stock is separated from additional production and purchasing needs. Once a plan becomes a work order or purchase, material issue, actuals, receipts, and shipments update the associated stock and document records.</p>
+      <h2 class="case-section__heading">Following two motors from order to shipment</h2>
+      <p class="case-section__copy">I start with the order specifications and the bill of materials (BOM). For each part, the system works out how much stock can cover and what remains to make or buy. Each movement, from issuing raw materials to shipping the motors, has a document behind it.</p>
       <ol class="case-process">
         <li><strong>Order and BOM</strong><span>Specification, due date, configuration, demand</span></li>
         <li><strong>Plan and issue</strong><span>Allocate stock; decide production, purchasing, and outsourcing</span></li>
@@ -111,213 +95,213 @@
     </section>
 
     <section id="orders" class="case-section">
-      <h2 class="case-section__heading">Start with the order specification and its BOM.</h2>
-      <p class="case-section__copy">The example is a fictional order for two M2040-4P-7.5 motors. Voltage, frequency, phase, and due date are recorded before the quantity is checked against the BOM for one motor. The demo uses a draft BOM.</p>
+      <h2 class="case-section__heading">What goes into one motor?</h2>
+      <p class="case-section__copy">A fictional customer orders two M2040-4P-7.5 motors. The order records voltage, frequency, phase count and delivery date. The demo uses a draft BOM for one motor to calculate what the shop needs for two.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="23-order-entry">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-23-order-entry.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-23-order-entry.png" width="2160" height="1500" loading="lazy" alt="Enter the order specification"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Enter the order specification</h3><p>Two motors for the fictional customer Sample Hydraulics, before registration. Output, voltage, frequency, phase, and due date are entered.</p></figcaption>
+      <figcaption><h3>Enter the order specification</h3><p>The motor output, voltage, frequency, phase count and due date are filled in. The order hasn’t been submitted yet.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="02-sales-order">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-02-sales-order.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-02-sales-order.png" width="2160" height="1500" loading="lazy" alt="The registered order and current shipment status"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>The registered order and current shipment status</h3><p>Order SD260903-1 shows the specification and demand for two motors alongside the configuration and missing components at registration.</p></figcaption>
+      <figcaption><h3>The registered order and current shipment status</h3><p>Order SD260903-1 shows the original specifications, the parts needed for two motors and the shortages at the time of entry.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="03-bom-tree">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-03-bom-tree.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-03-bom-tree.png" width="2160" height="1500" loading="lazy" alt="The BOM for one motor"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>The BOM for one motor</h3><p>Component roles and quantities per M2040-4P-7.5 motor. The draft BOM lists the required quantity of each component.</p></figcaption>
+      <figcaption><h3>The BOM for one motor</h3><p>The draft BOM lists the components of one M2040-4P-7.5, what each does and how many the motor needs.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="planning" class="case-section">
-      <h2 class="case-section__heading">Decide what to make and what to buy.</h2>
-      <p class="case-section__copy">The order view focuses on the items sold on that order; the type view exposes lower-level parts and materials. The application separates what can be assembled now from what is still needed, then collects production, purchase, and outsourcing decisions in a queue for review.</p>
+      <h2 class="case-section__heading">How many motors can the shop assemble now?</h2>
+      <p class="case-section__copy">The order view starts with the motors. The part view lets a planner follow the requirements down to individual components and raw materials, then schedule production, a purchase or outside machining.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="04-order-planning">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-04-order-planning.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-04-order-planning.png" width="2160" height="1500" loading="lazy" alt="Start with zero motors ready to assemble"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Start with zero motors ready to assemble</h3><p>Frames are available, but two stators and two rotors are missing. The order still has zero motors ready for assembly.</p></figcaption>
+      <figcaption><h3>Start with zero motors ready to assemble</h3><p>The frames are in stock. With two stators and two rotors missing, neither motor can be assembled yet.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="05-item-planning">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-05-item-planning.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-05-item-planning.png" width="2160" height="1500" loading="lazy" alt="Plan two shafts"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Plan two shafts</h3><p>The part view chooses machining for two shafts and shows the order and rotors that need them. Queued quantities remain separate from additional decisions.</p></figcaption>
+      <figcaption><h3>Plan two shafts</h3><p>The plan calls for machining two shafts. Each shaft traces back to a rotor and a customer order. The screen distinguishes what’s already planned from what’s left to schedule.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="06-scheduled-orders">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-06-scheduled-orders.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-06-scheduled-orders.png" width="2160" height="1500" loading="lazy" alt="Three production lines and one purchase line"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Three production lines and one purchase line</h3><p>Three part-production lines and a bar-stock purchase line are queued. Dates and quantities are reviewed before issue.</p></figcaption>
+      <figcaption><h3>Three production lines and one purchase line</h3><p>The queue contains three manufacturing jobs and one request for bar stock. The planner can review dates and quantities before issuing anything.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="22-review">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-22-review.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-22-review.png" width="2160" height="1500" loading="lazy" alt="Review the effect before issuing"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Review the effect before issuing</h3><p>The review dialog shows work, materials, and the resulting order state before confirmation.</p></figcaption>
+      <figcaption><h3>Review the effect before issuing</h3><p>This is the last check before issuing work. It shows the jobs, the materials and how the order status will change.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="07-released-work">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-07-released-work.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-07-released-work.png" width="2160" height="1500" loading="lazy" alt="Print the issued team work orders"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Print the issued team work orders</h3><p>A print preview groups confirmed part work by production team. Printing remains separate from issuing work.</p></figcaption>
+      <figcaption><h3>Print the issued team work orders</h3><p>Issued jobs appear on printable sheets grouped by production team. Reprinting a sheet doesn’t issue another job.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="supply" class="case-section">
-      <h2 class="case-section__heading">Keep purchasing plans separate from issued material.</h2>
-      <p class="case-section__copy">Reviewing and issuing the queue creates work orders and purchase requests. A buyer chooses the supplier and schedule before confirming the purchase separately. Outsourcing also tracks material sent to the supplier and material already held there.</p>
-      <p class="case-section__copy">The bar-stock purchase and receipt belong to the example motor order. The twelve outsourced frames and the other outside-material dispatch are separate demonstrations, not before-and-after states of that order.</p>
+      <h2 class="case-section__heading">Buying bar stock and sending parts out for machining</h2>
+      <p class="case-section__copy">Issuing the plan creates work orders and purchase requests. A buyer still has to choose a supplier and a delivery date. For subcontracted work, the warehouse also needs to know how much material the supplier already holds.</p>
+      <p class="case-section__copy">The bar stock is for the two motors. The twelve frames and the dispatch of two other items are separate subcontracting examples.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="08-purchasing">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-08-purchasing.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-08-purchasing.png" width="2160" height="1500" loading="lazy" alt="Supplier and schedule for bar stock"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Supplier and schedule for bar stock</h3><p>Two pieces of bar stock for the shafts in the example order. The buyer selects supplier and receipt date before confirming the purchase.</p></figcaption>
+      <figcaption><h3>Supplier and schedule for bar stock</h3><p>The two shafts call for two pieces of bar stock. The buyer chooses a supplier and an expected receipt date before confirming the purchase.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="13-receiving">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-13-receiving.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-13-receiving.png" width="2160" height="1500" loading="lazy" alt="Check the two-piece receipt"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Check the two-piece receipt</h3><p>Remaining purchase quantity, actual receipt quantity, and storage location for the same purchase, before confirmation.</p></figcaption>
+      <figcaption><h3>Check the two-piece receipt</h3><p>The receiving team checks the outstanding quantity and selects a storage location for the two pieces. The receipt is still pending.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="09-outsourcing">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-09-outsourcing.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-09-outsourcing.png" width="2160" height="1500" loading="lazy" alt="Separate outsourcing example: twelve frames"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Separate outsourcing example: twelve frames</h3><p>Fictional purchase PO260824-2 compares castings needed for twelve machined frames with supplier-held material. This is not part of the two-motor order.</p></figcaption>
+      <figcaption><h3>Separate outsourcing example: twelve frames</h3><p>Purchase order PO260824-2 covers twelve machined frames. The planner compares the castings needed with stock at the supplier. This order is separate from the motors.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="19-outsource-issue">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-19-outsource-issue.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-19-outsource-issue.png" width="2160" height="1500" loading="lazy" alt="Additional material to send outside"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Additional material to send outside</h3><p>Required dispatch and available warehouse quantities by supplier. The two items here are separate from the preceding frame purchase.</p></figcaption>
+      <figcaption><h3>Additional material to send outside</h3><p>Two other items need additional material. The warehouse checks how much each supplier needs and how much it can send.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="10-outsource-issue-return">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-10-outsource-issue-return.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-10-outsource-issue-return.png" width="2160" height="1500" loading="lazy" alt="Good and defective outside receipts"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Good and defective outside receipts</h3><p>Remaining quantity and due date before saving an outsourced receipt. The first M3114-M item belongs to the twelve-frame purchase.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-10-outsource-issue-return.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-10-outsource-issue-return.png" width="2160" height="1500" loading="lazy" alt="Inspecting parts from a subcontractor"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Inspecting parts from a subcontractor</h3><p>The first row, M3114-M, is the order for twelve frames. The screen shows the balance and due date before the accepted and rejected quantities are saved.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="production" class="case-section">
-      <h2 class="case-section__heading">Receipts and production actuals change inventory.</h2>
-      <p class="case-section__copy">A planned quantity is not treated as current stock. Transfers from the warehouse to a production team or outside supplier are recorded by location. Good and defective production quantities and actual receipts are recorded separately. Assembly actuals consume components and add finished goods.</p>
-      <p class="case-section__copy">After the three part jobs finish, the same order's assembly availability changes from zero to two. Assembly instructions and component issue precede entry of the two finished motors.</p>
+      <h2 class="case-section__heading">Three component jobs make two motors ready for assembly</h2>
+      <p class="case-section__copy">The stock count changes when parts move or production is recorded. I tracked where materials went, how many parts passed inspection and how many failed. Recording assembly consumes the parts and adds finished motors to stock.</p>
+      <p class="case-section__copy">Once the shop completes all three component jobs, the assembly count goes from zero to two. The team can now issue the assembly order, draw the parts and record the finished motors.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="12-actual-production">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-12-actual-production.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-12-actual-production.png" width="2160" height="1500" loading="lazy" alt="Record part-production actuals first"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Record part-production actuals first</h3><p>Two good shafts, rotors, and stators are entered. Shaft work is processed before it is consumed by rotor work. This screen is before saving.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-12-actual-production.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-12-actual-production.png" width="2160" height="1500" loading="lazy" alt="Recording finished parts"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Recording finished parts</h3><p>The shafts come first because the rotors need them. Two good units of each part have been entered but not yet saved.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="27-completed-parts">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-27-completed-parts.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-27-completed-parts.png" width="2160" height="1500" loading="lazy" alt="All three part jobs complete for the order"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>All three part jobs complete for the order</h3><p>Issued work filtered by the order confirms two completed rotors, stators, and shafts.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-27-completed-parts.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-27-completed-parts.png" width="2160" height="1500" loading="lazy" alt="Three component jobs completed"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Three component jobs completed</h3><p>Looking up the issued jobs by order number confirms that the team finished two shafts, two rotors and two stators.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="17-assembly-ready">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" width="2160" height="1500" loading="lazy" alt="Assembly availability changes from zero to two"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Assembly availability changes from zero to two</h3><p>The same order as the earlier assembly plan, after part actuals. Two motors can now be assembled; the assembly order has not yet been issued.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-17-assembly-ready.png" width="2160" height="1500" loading="lazy" alt="Two motors ready for assembly"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Two motors ready for assembly</h3><p>This is the same order that couldn’t be assembled earlier. Both motors are ready for assembly, but the assembly order hasn’t been issued yet.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="25-assembly-paper">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-25-assembly-paper.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-25-assembly-paper.png" width="2160" height="1500" loading="lazy" alt="Assembly instructions and component issue list"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Assembly instructions and component issue list</h3><p>A paper preview after issuing assembly work for two motors, including the warehouse component list.</p></figcaption>
+      <figcaption><h3>Assembly instructions and component issue list</h3><p>The printed assembly order for two motors includes a pick list for the warehouse.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="11-material-issue">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-11-material-issue.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-11-material-issue.png" width="2160" height="1500" loading="lazy" alt="Check seven component lines for assembly"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Check seven component lines for assembly</h3><p>Source location and quantity for the seven component lines in the assembly-team order, before confirming material issue.</p></figcaption>
+      <figcaption><h3>Check seven component lines for assembly</h3><p>The warehouse checks the source locations and quantities for seven lines of material before confirming the issue.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="28-assembly-results">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-28-assembly-results.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-28-assembly-results.png" width="2160" height="1500" loading="lazy" alt="Enter actuals for two finished motors"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Enter actuals for two finished motors</h3><p>The finished-goods work order is loaded with two good motors entered. This is the check before saving assembly actuals.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-28-assembly-results.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-28-assembly-results.png" width="2160" height="1500" loading="lazy" alt="Recording two finished motors"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Recording two finished motors</h3><p>The operator has entered two finished motors that passed inspection. The production record hasn’t been saved yet.</p></figcaption>
     </figure>
   </div>
 </div>
       <h3 class="case-section__heading mt-12">Use inventory history to explain a quantity change.</h3>
-      <p class="case-section__copy">These are independent inventory, stock-count, and actuals-history examples. They show recorded and counted quantities and the original entry that could be corrected. Captions distinguish unsaved entries from completed actions.</p>
+      <p class="case-section__copy">These separate stock and production examples show how to compare the book balance with a physical count and trace a discrepancy to its original entry.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="20-stock">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-20-stock.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-20-stock.png" width="2160" height="1500" loading="lazy" alt="Current, reserved, and available stock"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Current, reserved, and available stock</h3><p>An independent inventory view comparing physical quantity with shipment reservations and usable stock.</p></figcaption>
+      <figcaption><h3>Current, reserved, and available stock</h3><p>The stock view separates what’s on hand, what’s reserved for shipment and what’s available to use.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="14-inventory-ledger">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-14-inventory-ledger.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-14-inventory-ledger.png" width="2160" height="1500" loading="lazy" alt="Trace the document behind a stock movement"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Trace the document behind a stock movement</h3><p>An administrator's independent view of which document changed the quantity at each location.</p></figcaption>
+      <figcaption><h3>Trace the document behind a stock movement</h3><p>The administrator can trace each change in quantity back to a storage location and the document that caused it.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="21-count">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-21-count.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-21-count.png" width="2160" height="1500" loading="lazy" alt="Compare counted and recorded quantities"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Compare counted and recorded quantities</h3><p>A stock-count entry comparing quantities and defects by location, before saving.</p></figcaption>
+      <figcaption><h3>Compare counted and recorded quantities</h3><p>The team has entered counts and defects for each location to compare them with the stock records. The count is still unsaved.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="18-recovery-validation">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-18-recovery-validation.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-18-recovery-validation.png" width="2160" height="1500" loading="lazy" alt="The original actual and its correction actions"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>The original actual and its correction actions</h3><p>An independent history for WO260831-7 with ten of twenty completed. Correction and cancellation controls are visible but were not executed in this capture.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-18-recovery-validation.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-18-recovery-validation.png" width="2160" height="1500" loading="lazy" alt="Reviewing a production entry before correcting it"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Reviewing a production entry before correcting it</h3><p>A separate work order, WO260831-7, has ten of twenty units complete. The original record is open for review. No correction or cancellation has been made.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="shipping" class="case-section">
-      <h2 class="case-section__heading">Check what can ship and what remains on order.</h2>
-      <p class="case-section__copy">Registering an order or planning production does not create shippable stock. Current inventory and reservations determine the quantity that can leave now. Shipment records retain the cumulative shipped quantity, the remaining order, and linked documents.</p>
+      <h2 class="case-section__heading">What shipped and what’s still on order</h2>
+      <p class="case-section__copy">Neither a sales order nor a production plan makes a motor available to ship. The shipping team checks finished stock and reservations before deciding how many units can leave and how many will remain on order.</p>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="15-shipping">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-15-shipping.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-15-shipping.png" width="2160" height="1500" loading="lazy" alt="Check the shipment after assembly"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Check the shipment after assembly</h3><p>The example order is selected to verify two motors and the current shippable quantity, before processing shipment.</p></figcaption>
+      <figcaption><h3>Check the shipment after assembly</h3><p>Back on the original order, the shipping team checks that both motors are available. The shipment is awaiting confirmation.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="26-shipment-paper">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-26-shipment-paper.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-26-shipment-paper.png" width="2160" height="1500" loading="lazy" alt="The confirmed shipment slip"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>The confirmed shipment slip</h3><p>Shipment slip SH260903-1 after confirming two motors, showing recipient, specification, and quantity.</p></figcaption>
+      <figcaption><h3>The confirmed shipment slip</h3><p>Shipment slip SH260903-1 records the destination, motor specifications and two units shipped.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="16-shipped-order">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-16-shipped-order.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-16-shipped-order.png" width="2160" height="1500" loading="lazy" alt="Shipped: two of two"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Shipped: two of two</h3><p>The example order after shipment of both motors, showing completed status and a cumulative quantity of 2/2.</p></figcaption>
+      <figcaption><h3>Shipped: two of two</h3><p>The order now shows two of two shipped, with nothing outstanding.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="29-linked-documents">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-29-linked-documents.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-29-linked-documents.png" width="2160" height="1500" loading="lazy" alt="Six linked documents for the example order: three part jobs, one assembly job, one purchase, and one shipment"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Six documents linked to the same order</h3><p>The order detail scrolled to its document list. Three part jobs, one assembly job, the bar-stock purchase, and one shipment retain their quantities and processing status under the same order.</p></figcaption>
+      <figcaption><h3>Six documents linked to the same order</h3><p>The order links to three component jobs, one assembly job, one bar-stock purchase and one shipment. Each row shows the quantity and status.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="mobile" class="case-section">
-      <h2 class="case-section__heading">Different views for the office and the shop floor.</h2>
-      <p class="case-section__copy">Default shop-floor views focus on stock and issued work. Production actuals, receipts, and material issue require separately granted permissions. The design retains office tables, printed team work orders, and work-log entry while making authorized field actions available on a phone.</p>
-      <p class="case-section__copy">The first capture is the example order's rotor work. The others are independent role and task examples. These were checked at a 390×844 CSS-pixel mobile viewport, not captured from a physical phone.</p>
+      <h2 class="case-section__heading">From the planner’s desk to the shop floor</h2>
+      <p class="case-section__copy">Office staff still use desktop tables, printed work orders and team logs. On a phone, workers can look up stock and assigned jobs. Recording production, receiving goods and issuing materials require separate permissions.</p>
+      <p class="case-section__copy">The first screen shows the rotor job from the two-motor order. The remaining screens use other orders and roles. I captured these in a browser at 390 × 844 CSS pixels, not on a physical phone.</p>
       <div class="case-gallery case-gallery--mobile" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="m05-sent">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m05-sent.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m05-sent.png" width="780" height="1688" loading="lazy" alt="The example order's rotor work on a phone"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>The example order's rotor work on a phone</h3><p>The operator checks the two-rotor order issued by the office, before part production.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m05-sent.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m05-sent.png" width="780" height="1688" loading="lazy" alt="The rotor work order on a phone"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>The rotor work order on a phone</h3><p>Before production starts, the operator can see the office’s work order for two rotors.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m01-worker-work">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m01-worker-work.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m01-worker-work.png" width="780" height="1688" loading="lazy" alt="A field home with explicitly granted actions"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>A field home with explicitly granted actions</h3><p>This demo account has individual permissions for actuals, issue, receipt, and shipment. It is not the default worker permission set.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m01-worker-work.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m01-worker-work.png" width="780" height="1688" loading="lazy" alt="An operator with additional permissions"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>An operator with additional permissions</h3><p>This demo account has extra permissions to record output, issue materials, receive goods and ship orders. A standard worker account does not.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m02-worker-actual">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m02-worker-actual.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m02-worker-actual.png" width="780" height="1688" loading="lazy" alt="Check a good-quantity entry before saving"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Check a good-quantity entry before saving</h3><p>An independent operator example with one actuals line, totals, and material-shortage checks before save.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m02-worker-actual.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m02-worker-actual.png" width="780" height="1688" loading="lazy" alt="Checking the accepted quantity"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Checking the accepted quantity</h3><p>An operator reviews the totals and material shortages before saving a production entry for another job.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m03-material-issue">
-      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m03-material-issue.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m03-material-issue.png" width="780" height="1688" loading="lazy" alt="Remaining issue and this quantity"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Remaining issue and this quantity</h3><p>An independent example with storage location and thirteen units entered for issue, before save.</p></figcaption>
+      <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m03-material-issue.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m03-material-issue.png" width="780" height="1688" loading="lazy" alt="Issuing material from a location"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
+      <figcaption><h3>Issuing material from a location</h3><p>The operator has selected a storage location and entered thirteen units to issue. The entry is still pending.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m06-receiving">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m06-receiving.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m06-receiving.png" width="780" height="1688" loading="lazy" alt="A purchase receipt on mobile"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>A purchase receipt on mobile</h3><p>A separate example selecting receipt location and quantity for fifty bearings.</p></figcaption>
+      <figcaption><h3>A purchase receipt on mobile</h3><p>This separate purchase records where fifty bearings will go when they arrive.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m07-shipment">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m07-shipment.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m07-shipment.png" width="780" height="1688" loading="lazy" alt="Confirm a mobile shipment"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Confirm a mobile shipment</h3><p>A separate one-motor order SD260730-1, before shipment, showing remaining quantity and storage location.</p></figcaption>
+      <figcaption><h3>Confirm a mobile shipment</h3><p>The shipping team checks the warehouse location and the remaining motor on order SD260730-1 before dispatch.</p></figcaption>
     </figure>
     <figure class="case-gallery__item" data-capture="m04-office-planning">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-m04-office-planning.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-m04-office-planning.png" width="780" height="1688" loading="lazy" alt="Office sales-order lookup on mobile"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Office sales-order lookup on mobile</h3><p>Search orders to check due dates, shippable quantity, and competing stock demand before selecting an order.</p></figcaption>
+      <figcaption><h3>Office sales-order lookup on mobile</h3><p>The search results show due dates, quantities ready to ship and orders competing for the same stock.</p></figcaption>
     </figure>
   </div>
 </div>
     </section>
 
     <section id="engineering" class="case-section">
-      <h2 class="case-section__heading">The same quantity needs different rules in different jobs.</h2>
-      <p class="case-section__copy">Planning in the browser is separate from committing a business change on the server. Calculations can be reused during a render, but a write checks current permissions and data version again and stores the change with its audit record.</p>
-      <div class="case-notes"><div><h3>Planning does not create physical stock</h3><p>Defects and shipment reservations are deducted from physical stock, and components needed by issued assembly work are accounted for. Future production and stock that can ship now are not presented as the same quantity.</p></div><div><h3>Partial receipts differ from partial shipments</h3><p>In the relevant inventory workflow, receiving seven of ten and finishing that operation closes the line while retaining planned and actual quantities. The later three use a separate receipt entry. Shipping seven of a customer's ten leaves three outstanding on the sales order.</p></div><div><h3>Interrupted responses and concurrent edits</h3><p>Browser and Node.js server share business calculations. The server checks current permissions and data version, then stores the business change, audit event, and request result in one PostgreSQL transaction. Retrying the same request returns the saved result.</p></div><div><h3>Avoid recalculating the same demand</h3><p>Demand calculations are reused while rendering a search result. Internal issue compares only lines with remaining demand against stock. Inventory and issue-history tables render visible rows and nearby rows.</p></div><div><h3>Keep the BOM used when work was issued</h3><p>Changing the current configuration does not silently change an issued job. Orders and work retain their revision reference so historical quantities are not reinterpreted against today's BOM.</p></div><div><h3>Hiding a menu is not authorization</h3><p>Role defaults and per-user allow/deny settings determine the view, but the server checks permission again. Default workers are primarily read-only; field-entry actions require separate grants.</p></div></div>
+      <h2 class="case-section__heading">Why receiving seven of ten is different from shipping seven of ten</h2>
+      <p class="case-section__copy">Someone else can use the same stock while a planner is reviewing an order. The browser can reuse a calculation, but the server rechecks permissions and the data version before saving the change and its audit record.</p>
+      <div class="case-notes"><div><h3>Planning does not create physical stock</h3><p>I subtract defects and shipping reservations from on-hand stock and account for parts committed to issued assembly jobs. Future production stays separate from what the warehouse can ship today.</p></div><div><h3>Partial receipts differ from partial shipments</h3><p>If a receiver closes a line after accepting seven of ten units, we keep both figures. The last three need a new receipt when they arrive. Ship seven of ten to a customer, though, and the same sales order still owes them three.</p></div><div><h3>Interrupted responses and concurrent edits</h3><p>The browser and Node.js share the calculation code. After checking permissions and versions, the server saves the change, audit entry and result in one PostgreSQL transaction. A retry returns the saved result.</p></div><div><h3>Avoid recalculating the same demand</h3><p>I reuse the demand calculation while drawing each search result. When issuing materials, I check only lines that still need stock. The inventory and issue history tables draw just the visible rows and a few nearby.</p></div><div><h3>Keep the BOM used when work was issued</h3><p>Each order and job keeps the BOM revision it used. Editing the latest revision doesn’t rewrite the quantities on a work order that’s already out on the shop floor.</p></div><div><h3>Hiding a menu is not authorization</h3><p>Role defaults and individual permissions control the menu. The server checks permission again before accepting a change. Workers can look up records by default but need a separate grant to enter quantities.</p></div></div>
       <div class="case-gallery" data-case-gallery>
   <div class="case-gallery__track" data-gallery-track tabindex="0" role="region" aria-label="Project screenshots">
     <figure class="case-gallery__item" data-capture="24-roles">
       <a class="case-capture" data-capture-open href="../../../assets/images/sems-v4/erp-v4-24-roles.png" target="_blank" rel="noopener noreferrer" title="View original size"><img src="../../../assets/images/sems-v4/erp-v4-24-roles.png" width="2160" height="1500" loading="lazy" alt="Role defaults and individual permissions"/><span class="case-capture__zoom material-symbols-outlined" aria-hidden="true">zoom_in</span></a>
-      <figcaption><h3>Role defaults and individual permissions</h3><p>An independent administrator example of per-user allow/deny settings over role defaults, not a change to a real account.</p></figcaption>
+      <figcaption><h3>Role defaults and individual permissions</h3><p>An administrator can override a role for one demo account. No real account was changed.</p></figcaption>
     </figure>
   </div>
 </div>
@@ -336,33 +320,29 @@
       <p class="case-status">These are local demo screen-opening times. The implementation covers manufacturing MRP, production, inventory, and shipping; accounting and automatic machine scheduling are outside its scope.</p>
       <div class="case-notes">
         <div><h3>Implementation</h3><p>HTML · CSS · Vanilla JavaScript<br/>Node.js · PostgreSQL (JSONB)<br/>Cloud Run · Cloud SQL<br/>Stock-count photos: private Cloud Storage</p></div>
-        <div><h3>Capture provenance</h3><p>Functional build a2b40403. Captured December 17, 2026 in an isolated local static demo with synthetic history. Original captures use 1440×1000 @1.5 on desktop and 390×844 @2 on mobile. Dates, documents, customers, and item codes are examples.</p></div>
+        <div><h3>About the demo</h3><p>I captured the local demo on December 17, 2026 at 1440 × 1000 (1.5×) on desktop and 390 × 844 (2×) for mobile. Dates, documents, customer names and item codes are examples.</p></div>
       </div>
     </section>
 
     <section class="case-section border-t border-hairline">
-      <h2 class="case-section__heading">Related work</h2>
+      <h2 class="case-section__heading">Related projects</h2>
       <div class="mt-6 grid gap-4 md:grid-cols-3">
-        <a href="../watchbim/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">WatchBIM</h3><p class="mt-2 text-sm leading-7 text-text-secondary">Large-model interaction and runtime section analysis.</p></a>
-        <a href="../dxcenter/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">DXCenter</h3><p class="mt-2 text-sm leading-7 text-text-secondary">Unity EditorWindow tools for repeated configuration and validation.</p></a>
-        <a href="../godeok-gangil-3d/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">Godeok Gangil 3D Community</h3><p class="mt-2 text-sm leading-7 text-text-secondary">A resident service connecting models, planning, and browser calculations.</p></a>
+        <a href="../watchbim/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">WatchBIM</h3><p class="mt-2 text-sm leading-7 text-text-secondary">Pick a point on a road model and measure a cross-section in 2D.</p></a>
+        <a href="../dxcenter/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">DXCenter</h3><p class="mt-2 text-sm leading-7 text-text-secondary">Exhibit teams can connect data and check their work in the Unity editor.</p></a>
+        <a href="../godeok-gangil-3d/" class="card p-5"><h3 class="font-display text-lg font-bold text-text-primary">Godeok Gangil 3D Community</h3><p class="mt-2 text-sm leading-7 text-text-secondary">Explore 1,305 homes, compare sunlight by floor and try a furniture layout.</p></a>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-hairline">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-      <div class="flex items-center gap-3"><span class="text-accent-cyan">daeki.hong<span class="caret"></span></span><span class="text-text-muted">· 2026</span></div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
-        <a href="../../" class="hover:text-accent-cyan">home</a>
-        <a href="../../projects/" class="hover:text-accent-cyan">industrial</a>
-        <a href="../../engineering/" class="hover:text-accent-cyan">engineering</a>
-        <a href="../../ai-systems/" class="hover:text-accent-cyan">ai</a>
-        <a href="../../ai-systems/deskrelay/" class="hover:text-accent-cyan">deskrelay</a>
-        <a href="../../about/" class="hover:text-accent-cyan">profile</a>
-        <a href="../../../projects/sems-erp/" class="hover:text-accent-cyan">ko</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="text-link" href="mailto:darkhtk@gmail.com">darkhtk@gmail.com</a>
+      <div class="foot-links">
+        <a href="../../../print/resume-en/">Resume</a>
+        <a href="../../../print/portfolio/">Print portfolio</a>
+        <a href="https://github.com/darkhtk">GitHub</a>
+        <a href="https://www.linkedin.com/in/daeki-hong-041947182">LinkedIn</a>
       </div>
-      <div class="text-text-muted">sems erp · manufacturing mrp · © 2026</div>
     </div>
   </footer>
 
