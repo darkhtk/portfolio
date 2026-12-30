@@ -3,6 +3,20 @@ html:has(.godeok-case) { scroll-behavior: auto; }
 .godeok-case .case-section { padding-block: 52px; }
 .godeok-case .case-intro { max-width: 960px; }
 .godeok-case .case-intro h1 { font-size: 22px; line-height: 1.3; }
+.godeok-case .usage-summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--copy);
+}
+.godeok-case .usage-summary > span { white-space: nowrap; }
+.godeok-case .usage-summary strong { color: var(--teal); font-size: 18px; }
+.godeok-case .usage-summary > span:last-child { color: var(--teal); font-size: 14px; }
+.godeok-case .usage-summary:hover > span:last-child { text-decoration: underline; }
+.godeok-case .usage-summary .material-symbols-outlined { font-size: 16px; }
 .godeok-case .case-section__copy { max-width: 920px; }
 .godeok-case .case-section :is(h1, h2, h3, p):lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 .godeok-case .case-section__heading { text-wrap: balance; }
@@ -50,6 +64,17 @@ html:has(.godeok-case) { scroll-behavior: auto; }
   .godeok-case .case-section { padding-block: 36px; }
   .godeok-case .case-intro h1 { font-size: 22px; }
   .godeok-case .case-intro__lead { font-size: 16px; margin-top: 14px; }
+  .godeok-case .usage-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .godeok-case .usage-summary > span { white-space: normal; }
+  .godeok-case .usage-summary strong { display: block; }
+  .godeok-case .usage-summary > span:last-child { grid-column: 1 / -1; }
   .godeok-case .case-gallery { margin-top: 20px; }
   .godeok-case .case-links { gap: 10px 18px; }
   .godeok-case #operating-data .chapter-rule { flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
